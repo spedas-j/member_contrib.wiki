@@ -45,14 +45,14 @@ User Interface (GUI)ツールを使う場合は、 thm_gui コマンドのみを
 
 ### CDFファイル読込のための修正パッチの適用
 
-
+詳細はCDFの本家サイト[http://cdf.gsfc.nasa.gov/html/cdf_patch_for_idl.html](http://cdf.gsfc.nasa.gov/html/cdf_patch_for_idl.html) を参照のこと。特にVAPデータを扱う場合、version 3.4.1 以降のCDF_TT2000 形式の時刻データに対応したバージョンが必須である。
 
 ### IDL_GEOPACKをインストールする
 
 JHU/APL のHaje Korth氏より、Tsyganenko model計算およびGEOPACK(地球物理系の座標変換、磁力線トレースツール)をIDL上で動かすためのdynamic link module (DLM) が提供されており、これをインストールするとTDASの中のTsyganenko model関係のprocedureが使用できるようになる。Tsyganenko model計算をするつもりがなければ、インストールする必要はない。
 このDLMを使うと、座標変換等の演算がIDL native版のプログラムを使う場合と比較して数十倍(!)速くなるので、必ずインストールするべし。
 
-Windows PC, Mac, Linuxマシーンどれでも簡単にインストールできる。以下のzipファイルをダウンロードして、適当な場所に展開する。
+Windows PC, Mac, Linuxマシーンどれでも簡単にインストールできる。以下のサイトに置かれているzipファイルをダウンロードして、適当な場所に展開する。
 
 [http://ampere.jhuapl.edu/code/idl_geopack.html](http://ampere.jhuapl.edu/code/idl_geopack.html) 
 
