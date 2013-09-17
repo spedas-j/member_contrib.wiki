@@ -10,29 +10,65 @@ IDLのメモリー上に読み込んだ各種データを **”tplot変数”と
 
 またTHEMISプロジェクトに合わせて、データファイルをネットワーク越しに自動でdownloadするprocedureが整備された。この恩恵は絶大で、データの在処を人づてに聞いたり、または計算機で検索したり、またそこからデータファイルをダウンロードしてローカルな計算機に整理整頓して置く(つまりDB化)という作業、さらにそこからデータを読み出すプログラムを自作するなど、データ解析にはいつも付きまとっていた一連の作業からユーザーを解放してくれる。
 
-## TDASを自分のPCにインストールする
+## インストールのやり方
+TDAS を使うには、TDAS本体のインストールだけでなく、最近ではCDF形式のデータファイルを読み込むための修正パッチを適用する必要がある。さらに地球磁気圏・電離圏のデータを取り扱う場合には、便利な座標変換・磁力線トレースライブラリを収録した IDL_GEOPACK モジュールを一緒にインストールした方がよい。
 
-TDASは単なるIDL procedure群なので、IDL ver.6.3以降が動くWindows PC, Mac, Linux, Sunなら、どの環境でも動かすことができる。UCBのサーバーにあるzipファイルをダウンロードして解凍すればよいが、最近のversionのzipファイルは以下にも置いてある:
+### TDAS本体のインストール
 
-[http://gemsis01.stelab.nagoya-u.ac.jp/data/SATELLITE/themis/software/tdas/](http://gemsis01.stelab.nagoya-u.ac.jp/data/SATELLITE/themis/software/tdas/) 
+TDASは単なるIDL procedure群なので、IDL ver.6.3以降が動くWindows PC, Mac, Linux, Sunなら、どの環境でも動かすことができる。TDASには公式版(半年～1年に1回リリースされる安定版)と開発版(bleeding edgeと呼ばれる。ほぼ毎日更新)の２種類がある。それぞれ、
+* 公式版: [http://themis.ssl.berkeley.edu/data/themis/socware/](http://themis.ssl.berkeley.edu/data/themis/socware/) の tdas_?_?? というフォルダ
+* 開発版: [http://themis.ssl.berkeley.edu/data/themis/socware/bleeding_edge/](http://themis.ssl.berkeley.edu/data/themis/socware/bleeding_edge/)のthmsw_r????_yyyy-mm-dd.zip
+　日付が最新のものが最も新しいバージョン
 
-ここにある最新のthmsw_current.zip というファイルがそれ。これを自分のPC上の適当なdirectoryに展開して、その中の”idl” directory以下がIDL_PATH に含まれるように設定するだけ。
-なお、まったく新規にTDASをインストールする場合、Windows XP + IDL 7.0 の環境へインストールに関しては以下のURLに簡単なマニュアルがあるので、参考にするとよい。
+開発版は最新のライブラリが収録されるが、デバッグが十分されていないこともある。初心者は公式版をインストールした方がいいだろう。ただしVan Allen Probes (VAP)のデータを解析したい場合は、VAPデータ用のプログラムが日々更新されている開発版を使うようにし、さらに定期的に最新のものに入れ替える方がいいだろう。
 
-[http://gemsis01.stelab.nagoya-u.ac.jp/data/SATELLITE/themis/doc/tdas_install_for_WinXP_STEL.pdf](http://gemsis01.stelab.nagoya-u.ac.jp/data/SATELLITE/themis/doc/tdas_install_for_WinXP_STEL.pdf) 
+公式版をインストールする場合、上記の tdas_?_?? (?_?? の部分がバージョン番号)というフォルダのうち一番新しいものインストールする。2013年9月現在、最新は tdas_8_00　となっている。 tdas_?_??.zip をダウンロードして、自分のPC上の適当なディレクトリ・フォルダの中で解凍する。解凍すると出てくる **idl** というディレクトリ以下が **再帰的に(つまりその下のサブディレクトリが全て)含まれるようにコマンド検索パスを設定** するだけ。コマンド検索パスはUnix版およびMac版IDLの場合は IDL_PATH という環境変数にディレクトリパスを書くことで設定するが、Windows版の場合はスタートメニューの中のIDLフォルダにあるIDL Workbench を起動し、[ウィンドウ]→[設定]→[IDL]→[パス] のところのIDLパスとして上記の **idl** フォルダを指定する。
 
+その後IDLを起動してから、IDLのプロンプトのところで thm_init (テミス・イニットと呼ばれる)コマンドを実行する。
 
-その後 idl [ENTER] でIDL起動、TDASをCUIで使う場合はthm_init [ENTER]、GUIを起動する場合は thm_gui [ENTER] (thm_initはthm_guiの中で自動実行される)。
+    IDL> thm_init 
+    % Compiled module: THM_INIT.
+    % Compiled module: FILE_RETRIEVE.
+    % Compiled module: ROOT_DATA_DIR.
+    % Compiled module: STRSPLIT.
+    ......
+    (中略)
+    ...
+    THM_INIT(141): 
+    THEMIS countdown:2404 Days, 01 Hours, 56 Minutes, 51 Seconds since launch
+    THEMIS> 
+
+このようにTHEMIS衛星が打ち上がってからの総時間が出てプロンプトが **THEMIS>** となれば
+コマンド検索パスは正しく設定されており、そのままTDASを使うことができる。Graphical 
+User Interface (GUI)ツールを使う場合は、 thm_gui コマンドのみを実行してGUIウィンドウ
+を起動すればよい。
+
+### CDFファイル読込のための修正パッチの適用
+
 
 
 ### IDL_GEOPACKをインストールする
 
-JHU/APL のHaje Korth氏より、Tsyganenko model計算およびGEOPACK(地球物理系の座標変換、磁力線トレースツール)をIDL上で動かすためのdynamic library module (DLM) が提供されており、これをインストールするとTDASの中のTsyganenko model関係のprocedureが使用できるようになる。Tsyganenko model計算をするつもりがなければ、インストールする必要はない。
-gemsis01には既にインストール済みであるが、自分のPC, Mac, Linuxマシーンにも簡単にインストールできる。以下のzipファイルをダウンロードして、適当な場所に展開する。
+JHU/APL のHaje Korth氏より、Tsyganenko model計算およびGEOPACK(地球物理系の座標変換、磁力線トレースツール)をIDL上で動かすためのdynamic link module (DLM) が提供されており、これをインストールするとTDASの中のTsyganenko model関係のprocedureが使用できるようになる。Tsyganenko model計算をするつもりがなければ、インストールする必要はない。
+このDLMを使うと、座標変換等の演算がIDL native版のプログラムを使う場合と比較して数十倍(!)速くなるので、必ずインストールするべし。
 
-[http://gemsis01.stelab.nagoya-u.ac.jp/data/SATELLITE/themis/software/idl_geopack/current/idl_geopack_all_67.zip](http://gemsis01.stelab.nagoya-u.ac.jp/data/SATELLITE/themis/software/idl_geopack/current/idl_geopack_all_67.zip) 
+Windows PC, Mac, Linuxマシーンどれでも簡単にインストールできる。以下のzipファイルをダウンロードして、適当な場所に展開する。
 
-中にはWindows, Mac-PPC, Mac-x86, Sun, Sun64, Linux32, Linux64 用のファイルが置いてあるので、自分の計算機環境用のidl_geopack.dlm, idl_geopack.so (Windowsの場合はidl_geopack.dll)を、IDL_PATHが通っている場所に置いておくだけでよい。Sun64の場合は一緒にlibfsu.so.1 とlibsunmath.so.1 もコピーしないとうまく動かない。IDLが起動した状態で geopack_help [ENTER]と入力して、コマンドの使い方が表示されればインストールは成功している。
+[http://ampere.jhuapl.edu/code/idl_geopack.html](http://ampere.jhuapl.edu/code/idl_geopack.html) 
+
+Mac-PPC, Mac-x86, Sun, Sun64, Linux32, Linux64 用のファイルが置いてあるので、自分の計算機環境用のidl_geopack.dlm, idl_geopack.so (Windowsの場合はidl_geopack.dll)を、環境変数 IDL_DLM_PATH通っている場所に置いておくだけでよい。Sun64の場合は一緒にlibfsu.so.1 とlibsunmath.so.1 もコピーしないとうまく動かないらしい(未確認)。DLMファイルを置いたディレクトリパスを /AAA/BB とすれば、Unix版及びMac版IDLでは、環境変数 IDL_DLM_PATH の内容を、
+
+    IDL_DLM_PATH = "+/AAA/BB:<IDL_DEFAULT>" 
+
+となるように設定する。<IDL_DEFAULT>はIDLのシステムディレクトリを意味し、これより先に/AAA/BB 下を見に行くようにしている。Windows の場合はコマンド検索パスと同様に、[ウィンドウ]→[設定]→[IDL]→[パス] のところのDLMパスで設定する。
+
+上記のインストール及びDLM検索パスを設定した上で、 
+
+    IDL> geopack_help 
+
+と入力して、GEOPACK DLMのバージョンとコマンドの使い方が表示されればインストールは成功している。
+
+
 
 ### TDASのマニュアル等
 
