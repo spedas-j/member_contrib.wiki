@@ -66,8 +66,29 @@ Mac-PPC, Mac-x86, Sun, Sun64, Linux32, Linux64 用のファイルが置いてあ
 
     IDL> geopack_help 
 
-と入力して、GEOPACK DLMのバージョンとコマンドの使い方が表示されればインストールは成功している。
+    % IDL_GEOPACK Version 7.5. DLM Interface Copyright (c) 2010 Haje Korth, JHU/APL.
+    % Disclaimer: This free software comes with ABSOLUTELY NO WARRANTY. Please refer to the documentation     for "Rules of the Road".
+    % Loaded DLM: GEOPACK.
+    % IDL Geopack Routines:
+    % GEOPACK_RECALC, year, doy, hh, mm, ss.
+    % GEOPACK_IGRF_GEO, r, theta, phi, br, btheta, bphi.
+    % GEOPACK_IGRF_GSM, x, y, z, bx, by, bz.
+    % GEOPACK_DIP, x, y, z, bx, by, bz.
+    % GEOPACK_SPHCAR, r, theta, phi, x, y, z.
+    % GEOPACK_BSPCAR, theta, phi, br, btheta, bphi, bx, by, bz.
+    % GEOPACK_BCARSP, x, y, z, bx, by, bz, br, btheta, bphi.
+    % GEOPACK_CONV_COORD, x0, y0, z0, x1, y1, z1.
+    % GEOPACK_TRACE, xi, yi, zi, dir, par, xf, yf, zf.
+    % GEOPACK_T89, iopt, x, y, z, bx, by, bz.
+    % GEOPACK_T96, parmod, x, y, z, bx, by, bz.
+    % GEOPACK_T01, parmod, x, y, z, bx, by, bz.
+    % GEOPACK_TS04, parmod, x, y, z, bx, by, bz.
+    % GEOPACK_GETG, vsw, by, bz, w.
+    % GEOPACK_GETW, nsw, vsw, bz, w.
+    % GEOPACK_EPOCH, epoch, year, month, day, hour, minute, sec, msec.
+    IDL> 
 
+と入力して、GEOPACK DLMのバージョンとコマンドの使い方が表示されればインストールは成功している。
 
 
 ### TDASのマニュアル等
