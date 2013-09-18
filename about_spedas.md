@@ -93,30 +93,26 @@ Mac-PPC, Mac-x86, Sun, Sun64, Linux32, Linux64 用のファイルが置いてあ
 
 ### TDASのマニュアル等
 
-UCBに置いてあるdocumentのコピーが以下にある:
+#### UCBのWebサイトにあるTDASの公式ドキュメント
+TDASの公式サイト [http://themis.ssl.berkeley.edu/software.shtml](http://themis.ssl.berkeley.edu/software.shtml) の To begin: の 3. のところにあるQuick Reference Guide とUser's Guide。TDASを使う際には面倒でも一度目を通しておきたい。特にTHEMISデータ取り扱いを例にして書かれているので、THEMISデータを扱う場合は必読。
 
-[http://gemsis01.stelab.nagoya-u.ac.jp/data/SATELLITE/themis/doc/](http://gemsis01.stelab.nagoya-u.ac.jp/data/SATELLITE/themis/doc/)  
+#### IUGONETの解析講習会で使用された資料
+IUGONETプロジェクトが定期的に開催しているデータ解析講習会の資料には、TDASの初歩的な使い方を説明した講習資料がある。TDASの概要や、データ読込・プロット・加工のステップなどが平易に説明されている。以下のサイトから入手できる。
 
-またここにMay2008のGEMSIS meetingで堀が発表したTHEMIS analyais@STEL 2008年5月版のpptファイルも置いてある。
+[http://www.iugonet.org/software/install.html#usage](http://www.iugonet.org/software/install.html#usage)
 
-TDASの各IDL procedureの説明はTDAS distribution内のhtmlファイルに書いてある。gemsis01にインストールされているTDASのものは、以下のURLから参照可能:
+### TDASでプロットを作る際の標準的な手順
 
-[http://gemsis01.stelab.nagoya-u.ac.jp/data/SATELLITE/themis/socware/tdas/current/idl/_thmsw_doc.html](http://gemsis01.stelab.nagoya-u.ac.jp/data/SATELLITE/themis/socware/tdas/current/idl/_thmsw_doc.html) 
-
-
-{{anchor anchor_4}}
-!!TDASでプロットを作る際の標準的な手順
-
-1.	日時を指定
+**1.	日時を指定**
 (GUI: time range をクリック, CUI: timespan )
 
-2.	データを指定、ロード
+**2.	データを指定、ロード**
 (GUI: Data Choices &#61664; Load Data, CUI: thm_load_xxx, “xxx”は観測器の略称)
 
-3.	プロットする
+**3.	プロットする**
 (GUI: Active Data欄に対象tplot var.を入れてDraw Plot, CUI: tplot, vars)
 
-## Tplot var. (tplot変数)とは
+### Tplot var. (tplot変数)とは
 
 スカラー量またはベクトル量の時系列データと、そのデータについての情報(作成日時、作成者、単位、データ構造、プロット属性など)が入った構造体を指すタグのようなもの。IDL上では単なる文字列であるが、tplot var.を引数にとるIDL procedure (subroutineとかfunction、例えばtplot )に与えると、その文字列が指す構造体を参照して処理を行う。またIDL のメモリー上にある全てのtplot var.には通し番号が振られており、tplot var.を引数にとるprocedureはその通し番号を引数としてとることもできる。
 
@@ -124,11 +120,11 @@ TDASの各IDL procedureの説明はTDAS distribution内のhtmlファイルに書
 
 Tplot var.を文字列でtplot 等の引数にする場合case-sensitiveになるので、大文字・小文字を正確に書く必要がある。また*, ? などのワイルドカードが使える。例えばtha_dens, tha_temp, tha_vel_x, tha_vel_y, tha_vel_z という5つのtplot var.がある場合:
 
-tplot, ‘tha*’ 	;; 全てプロット
+    tplot, ‘tha*’ 	;; 全てプロット
 
-tplot,’tha_vel_?’	;; tha_vel_x, tha_vel_y, tha_vel_z の3つをプロット
+    tplot,’tha_vel_?’	;; tha_vel_x, tha_vel_y, tha_vel_z の3つをプロット
 
-## メモリー上のtplot var.をリスト表示: tplot_names, tnames()
+### メモリー上のtplot var.をリスト表示: tplot_names, tnames()
 
 tplot_names はそのまま実行すると、メモリー上にあるtplot var. 全部のリストを通し番号付きで表示する。またこれもワイルドカード付きの文字列を引数にとることができ、例えばtplot_names, ‘tha*’ とやることで、THEMIS-A probeに関するtplot var.のみをリストアップしたりできる。またtplot_names, /current とすると、直前のtplot commandでプロットされたtplot var.をリストアップする。さらにtplot_names, ‘tplot_var’,/verbose とすることで、tplot_varの詳細な情報(配列構造、データ属性など)が表示される。
 
@@ -136,31 +132,23 @@ tnames()も同様だが、これは文字列を返す関数なので、str = tna
 
 ## Tplot var.の中身をIDLの通常の変数に代入する
 
-get_data, 'tplot_var', data=d 
+    get_data, 'tplot_var', data=d 
 
 d はX, Yという2つの要素を持つ構造体になる。粒子スペクトルのようなデータ(時間のほかに2次元、計3次元)ではさらにVという要素も付け加わる。
 
-d.x: 時系列の時刻ラベルが入った倍精度小数値の配列
+**d.x** : 時系列の時刻ラベルが入った倍精度小数値の配列
 
-d.y: 各時刻でのデータ値が入った配列。データがスカラー量ならXと同じ数の1-D配列、ベクトル量なら[時刻ラベルの数] x 3という2-D配列、さらにenergy spectrum のようなデータの場合、[時刻ラベルの数] x [energy channel数] という2-D配列になる
+**d.y** : 各時刻でのデータ値が入った配列。データがスカラー量ならXと同じ数の1-D配列、ベクトル量なら[時刻ラベルの数] x 3という2-D配列、さらにenergy spectrum のようなデータの場合、[時刻ラベルの数] x [energy channel数] という2-D配列になる
 
-d.v: データのうちの第２次元目が物理量を伴う場合、その値がこの配列に入る。具体的には粒子のenergy spectrumの場合、各energy channelのエネルギーの値がここに入る
+**d.v** : データのうちの第２次元目が物理量を伴う場合、その値がこの配列に入る。具体的には粒子のenergy spectrumの場合、各energy channelのエネルギーの値がここに入る
 
 例えば時刻N個分の30 energy channelのエネルギースペクトルデータの場合、d.x はN個の1次元配列、d.y はN×30の2次元配列となり、d.vもN×30の2次元配列となる。
 
-## IDL上の変数から新たなtplot var.を生成する
+### IDL上の変数から新たなtplot var.を生成する
 
-store_data, ‘tplot_var’, data=d      (tplot_var は新しい変数の名前を指す文字列)
+    store_data, ‘tplot_var’, data=d      (tplot_var は新しい変数の名前を指す文字列)
 
 d は上記のget_data のところで書いたようなX, Yの要素を持つ構造体。Xは時刻ラベルであるがTDAS内部の時刻表記にする必要がある。
 また”data”の後ろにIDLの構造体定義式をそのまま書くこともできる。例えば時刻ラベルが入った1440個のdouble配列、tlbl (dblarr(1440)) と、3-Dベクトル量のデータが入った配列、vec (fltarr(1440,3))を作成したあと、以下のようなcommandでtplot var.を生成することができる。
 
-store_data, ‘tplot_var’, data={ x:tlbl, y:vec } 
-
-### TDAS distributionに含まれるprocedures
-
-置き場所: /data/SATELLITE/themis/software/tdas/current/idl/ 以下
-
-[http://gemsis01.stelab.nagoya-u.ac.jp/data/SATELLITE/themis/software/tdas/current/idl/](http://gemsis01.stelab.nagoya-u.ac.jp/data/SATELLITE/themis/software/tdas/current/idl/) からアクセス可能
-
-crib sheet は以下のdirectory、またはその配下のdirectoryのいたる所に散らばっている
+    store_data, ‘tplot_var’, data={ x:tlbl, y:vec } 
