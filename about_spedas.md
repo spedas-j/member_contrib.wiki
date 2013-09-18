@@ -91,7 +91,7 @@ Mac-PPC, Mac-x86, Sun, Sun64, Linux32, Linux64 用のファイルが置いてあ
 と入力して、GEOPACK DLMのバージョンとコマンドの使い方が表示されればインストールは成功している。
 
 
-### TDASのマニュアル等
+## TDASのマニュアル等
 
 #### UCBのWebサイトにあるTDASの公式ドキュメント
 TDASの公式サイト [http://themis.ssl.berkeley.edu/software.shtml](http://themis.ssl.berkeley.edu/software.shtml) の To begin: の 3. のところにあるQuick Reference Guide とUser's Guide。TDASを使う際には面倒でも一度目を通しておきたい。特にTHEMISデータ取り扱いを例にして書かれているので、THEMISデータを扱う場合は必読。
@@ -101,7 +101,7 @@ IUGONETプロジェクトが定期的に開催しているデータ解析講習�
 
 [http://www.iugonet.org/software/install.html#usage](http://www.iugonet.org/software/install.html#usage)
 
-### TDASでプロットを作る際の標準的な手順
+## TDASでプロットを作る際の標準的な手順
 
 **1.	日時を指定**
 (GUI: time range をクリック, CUI: timespan )
@@ -112,7 +112,9 @@ IUGONETプロジェクトが定期的に開催しているデータ解析講習�
 **3.	プロットする**
 (GUI: Active Data欄に対象tplot var.を入れてDraw Plot, CUI: tplot, vars)
 
-### Tplot var. (tplot変数)とは
+## tplot変数について
+
+#### tplot変数とはなんぞや？
 
 スカラー量またはベクトル量の時系列データと、そのデータについての情報(作成日時、作成者、単位、データ構造、プロット属性など)が入った構造体を指すタグのようなもの。IDL上では単なる文字列であるが、tplot var.を引数にとるIDL procedure (subroutineとかfunction、例えばtplot )に与えると、その文字列が指す構造体を参照して処理を行う。またIDL のメモリー上にある全てのtplot var.には通し番号が振られており、tplot var.を引数にとるprocedureはその通し番号を引数としてとることもできる。
 
@@ -124,13 +126,13 @@ Tplot var.を文字列でtplot 等の引数にする場合case-sensitiveにな�
 
     tplot,’tha_vel_?’	;; tha_vel_x, tha_vel_y, tha_vel_z の3つをプロット
 
-### メモリー上のtplot var.をリスト表示: tplot_names, tnames()
+### メモリー上のtplot変数をリスト表示: tplot_names, tnames()
 
 tplot_names はそのまま実行すると、メモリー上にあるtplot var. 全部のリストを通し番号付きで表示する。またこれもワイルドカード付きの文字列を引数にとることができ、例えばtplot_names, ‘tha*’ とやることで、THEMIS-A probeに関するtplot var.のみをリストアップしたりできる。またtplot_names, /current とすると、直前のtplot commandでプロットされたtplot var.をリストアップする。さらにtplot_names, ‘tplot_var’,/verbose とすることで、tplot_varの詳細な情報(配列構造、データ属性など)が表示される。
 
 tnames()も同様だが、これは文字列を返す関数なので、str = tnames() のようにして使う。str にはtplot var.の名前(文字列)が代入される。tnames()が返すtplot var.が複数あれば、str は文字列配列になる。またキーワードセットとして/tplotを加えると，直前のtplot commandで描画されたtplot変数名のみがstrに格納される。
 
-## Tplot var.の中身をIDLの通常の変数に代入する
+### tplot変数の中身を吸いだしてIDLの通常の変数に代入する
 
     get_data, 'tplot_var', data=d 
 
@@ -144,9 +146,9 @@ d はX, Yという2つの要素を持つ構造体になる。粒子スペクト�
 
 例えば時刻N個分の30 energy channelのエネルギースペクトルデータの場合、d.x はN個の1次元配列、d.y はN×30の2次元配列となり、d.vもN×30の2次元配列となる。
 
-### IDL上の変数から新たなtplot var.を生成する
+### IDL上の変数・配列から新たなtplot変数を生成する
 
-    store_data, ‘tplot_var’, data=d      (tplot_var は新しい変数の名前を指す文字列)
+    store_data, ’tplot_var’, data=d      (tplot_var は新しい変数の名前を指す文字列)
 
 d は上記のget_data のところで書いたようなX, Yの要素を持つ構造体。Xは時刻ラベルであるがTDAS内部の時刻表記にする必要がある。
 また”data”の後ろにIDLの構造体定義式をそのまま書くこともできる。例えば時刻ラベルが入った1440個のdouble配列、tlbl (dblarr(1440)) と、3-Dベクトル量のデータが入った配列、vec (fltarr(1440,3))を作成したあと、以下のようなcommandでtplot var.を生成することができる。
