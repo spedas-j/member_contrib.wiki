@@ -1,0 +1,139 @@
+# よく使うprocedure, 関数
+
+
+## min(), max(), minmax()
+
+min(), max()は以下のように使うことができる。
+
+rslt= min( array, idx, /NAN )
+rslt= max( array, idx, /NAN )
+
+ここで配列arrayに最小値/最大値がrsltという変数に入るが、2つ目の引数を入れておくと、それぞれ最小/最大の値となる配列番号が格納される。またNAN keywordをオン(/NANと書く)にしておくと、NAN, Inf 等の値を除外して最小/最大を調べる。
+
+またTDASにはminmax() という関数があり、配列を引数に与えると、その配列中の最小値と最大値からなる1次元配列を返す。
+
+	Ex) arr= [ 0, 1, 2, 3, 4, 5, 6,7 ]
+	val= minmax( arr )
+	->	valには[ 0, 7] という要素数２つの1次元配列が入る。
+
+## total()
+
+引数にarrayのみ与えると全ての要素の合計を返すが、2つ目の引数としてスカラー整数(ここではN)を与えると、N次元目に対して足し合わせを実行し、結果として元のarrayより1次元少なくなった配列を返す。Arrayの要素数が大きくなればなるほど、total()を使って計算した方が、処理がずっと速くなる。
+
+## n_elements()
+
+配列の要素数を調べるための関数。非常に頻繁に使う。
+
+## where()
+
+配列の中から、引数として与えられる条件式を満たす要素の番号を、配列として返す関数。where()関数は割と高速で動くので、同じ処理をfor + if文でやるよりずっと速い。
+
+	IDL> arr= [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ]
+	IDL> idx= where( arr GT 2  and  arr LT 7, cnt ) 
+	IDL> print, cnt     ;;条件に該当した要素数が格納される。つまりn_elements(idx)
+	  4
+	IDL> print, arr[idx]
+	3 4 5 6
+
+条件を満たす要素が無かったことをチェックするには、cnt がゼロかどうか(if cnt gt 0)を調べてもよいし、該当要素が無いとidxに-1が入ることを利用して、if idx[0] NE -1 とやってもよい。
+
+## sort()
+
+配列を引数に与えると、sortした配列ではなく、昇べきの順に並ぶような順番に並べた要素番号の配列を返す。つまり、
+
+	IDL> arr= [ 20, 80, 40, 70, 50, 10, 30, 60 ]
+	IDL> idx= sort( arr )
+	IDL> print, arr
+	1 7 3 6 4 0 2 5
+	IDL> print, arr[ idx ]
+	10 20 30 40 50 60 70 80
+
+
+### 1つのパネルの中に複数のtplot var.をプロットする
+
+store_dataで複数のtplot var.を1つにまとめたtplot var.を作ってtplotに渡す。
+
+	Ex) 	store_data, ‘dens’, data=[ ‘tha_peir_density’,‘tha_peer_density’ ]
+	tplot, ‘dens’  ;;1つのパネルにプロット
+	tplot, [‘tha_peir_density’,’tha_peer_density’]  ;;2つパネルに別々にプロット
+
+ちなみにtplot変数名が長ったらしいときは，tplot変数のindex番号を用いて，以下のように書けばほんの少し楽に同じことができる。
+
+	THEMIS> tplot_names
+	     1 tha_peir_density
+	     2 tha_peer_density
+	THEMIS> store_data, 'dens', data=tnames([1,2], /index)
+
+### プロットの底のmajor ticksの下に軌道などを数値表示する
+
+表示したい値が入ったtplot var.を var_label に指定する。特に指定しなくても時刻と日付は一番下に表示される。
+
+なお，表示される数値の表示形式を変更したい場合， options, 'tplot変数名', 'format', '(F5.3)' などとして変更する。
+
+	Ex) var_label_str=[‘tha_state_pos_MLT’,’tha_state_pos_R’]
+	    tplot_options, var_label=var_label_str 
+	    tplot
+
+### 値が単調増加している配列の中から、指定した値を超えない中で最大となる値の配列番号を得るには？ (max()とwhere()を使った常套手段)
+
+例えばエネルギーbinのような配列から、該当binの番号を計算したりするのに使う方法。
+
+
+	IDL> Ene_bnd=[ 0.01, 0.05, 0.1, 0.5, 1.0, 5.0, 10.0, 50.0, 100.0, 500.0] 
+	IDL> Engy= 25.0
+	IDL> idx= max( where( Ene_bnd LT Engy ) )
+	IDL> print, idx
+	    6
+	IDL> print, Ene_bnd[idx]
+	  10.0000
+
+### エラーバー付きのtplot変数をつくるには？
+
+例えば，エラーバーに対応するデータ配列が準備できていた場合，store_dataするときに以下のように書くとエラーバー付きのplotが描画できる。
+
+	THEMIS> store_data, 'tplot_vars', data={x:d.x, y:d.y, dy:stdv} 
+
+通常のx,yに加えて，dyという要素にエラーバーに対応する変数(上記の例だと，stdv)を
+入れればよい。
+
+今のところ，yに対応する配列が単純な1次元配列の場合にうまく描画できることは原が確認しました。速度や磁場など3成分あるような場合，うまくいくがどうかは確認していませんので，どなたか確認されましたら，適宜編集して下さい。
+
+### major ticksの時間間隔を自分で設定するには？
+
+tplotで描画するときmajor tickの間隔を設定したい場合，tplot_optionsによって設定が可能である。
+
+	THEMIS> tplot_options, 'tickinterval', 1800
+
+上のように，設定したい時間間隔を「秒」の単位で入力すればよい。 
+
+### 既存のtplot変数名を編集する
+
+tplot変数名を変更したいときには，store_dataのnewnameキーワードを使えばよい。例えばtplot変数名を'oldname'から'newname'に変更したい場合，
+
+	THEMIS> store_data, 'oldname', newname='newname'
+
+上記のように入力すればよい。'oldname'の部分はtplot変数名を文字列で入力しなくても，そのtplot変数に割り当てられたindex番号を使用してもよい。
+
+また，既存のtplot変数を削除したい場合，store_dataのdeleteキーワードを使えばよい。
+
+### 時刻範囲が異なるパネルをスタックして1枚のプロットを作図する
+
+timespanで時刻範囲を指定→tplot_options,'region'でウィンドウ内でのプロット範囲を指定→tplot, /oplot → 時刻範囲・プロット範囲を変えて繰り返し、で作図することができる。
+
+	THEMIS> timespan, '2001-01-01', 60, /day
+	THEMIS> omni_hro_load, /res5min 
+	THEMIS> timespan, '2001-01-01', 30, /day
+	THEMIS> tplot_options, 'region', [0.0, 0.5, 1.0, 1.0] 
+	THEMIS> tplot, 'OMNI_HRO_5min_BZ_GSM'
+	THEMIS> timespan, '2001-01-31', 30, /day
+	THEMIS> tplot_options, 'region', [0.0, 0.0, 1.0, 0.5]
+	THEMIS> tplot, 'OMNI_HRO_5min_BZ_GSM', /oplot
+
+これでウィンドウの上半分に2001-01-01から2001-01-30までのプロット、下半分に2001-01-31から2001-03-01までのプロットを描画できる。
+
+### パネルのy軸の間隔を調整する
+
+以下のように書けばよい。ただし'ytickinterval'では調整することができないので，注意すること。
+
+	THEMIS> options, 'tplot変数', 'yticks', **
+	THEMIS> options, 'tplot変数', 'yminor', **
