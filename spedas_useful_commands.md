@@ -49,7 +49,9 @@ rslt= max( array, idx, /NAN )
 	10 20 30 40 50 60 70 80
 
 
-### 1つのパネルの中に複数のtplot var.をプロットする
+# IDL, TDAS の便利ワザ, tips など
+
+## 1つのパネルの中に複数のtplot var.をプロットする
 
 store_dataで複数のtplot var.を1つにまとめたtplot var.を作ってtplotに渡す。
 
@@ -64,7 +66,7 @@ store_dataで複数のtplot var.を1つにまとめたtplot var.を作ってtplo
 	     2 tha_peer_density
 	THEMIS> store_data, 'dens', data=tnames([1,2], /index)
 
-### プロットの底のmajor ticksの下に軌道などを数値表示する
+## プロットの底のmajor ticksの下に軌道などを数値表示する
 
 表示したい値が入ったtplot var.を var_label に指定する。特に指定しなくても時刻と日付は一番下に表示される。
 
@@ -74,7 +76,7 @@ store_dataで複数のtplot var.を1つにまとめたtplot var.を作ってtplo
 	    tplot_options, var_label=var_label_str 
 	    tplot
 
-### 値が単調増加している配列の中から、指定した値を超えない中で最大となる値の配列番号を得るには？ (max()とwhere()を使った常套手段)
+## 値が単調増加している配列の中から、指定した値を超えない中で最大となる値の配列番号を得るには？ (max()とwhere()を使った常套手段)
 
 例えばエネルギーbinのような配列から、該当binの番号を計算したりするのに使う方法。
 
@@ -87,7 +89,7 @@ store_dataで複数のtplot var.を1つにまとめたtplot var.を作ってtplo
 	IDL> print, Ene_bnd[idx]
 	  10.0000
 
-### エラーバー付きのtplot変数をつくるには？
+## エラーバー付きのtplot変数をつくるには？
 
 例えば，エラーバーに対応するデータ配列が準備できていた場合，store_dataするときに以下のように書くとエラーバー付きのplotが描画できる。
 
@@ -98,7 +100,7 @@ store_dataで複数のtplot var.を1つにまとめたtplot var.を作ってtplo
 
 今のところ，yに対応する配列が単純な1次元配列の場合にうまく描画できることは原が確認しました。速度や磁場など3成分あるような場合，うまくいくがどうかは確認していませんので，どなたか確認されましたら，適宜編集して下さい。
 
-### major ticksの時間間隔を自分で設定するには？
+## major ticksの時間間隔を自分で設定するには？
 
 tplotで描画するときmajor tickの間隔を設定したい場合，tplot_optionsによって設定が可能である。
 
@@ -106,7 +108,7 @@ tplotで描画するときmajor tickの間隔を設定したい場合，tplot_op
 
 上のように，設定したい時間間隔を「秒」の単位で入力すればよい。 
 
-### 既存のtplot変数名を編集する
+## 既存のtplot変数名を編集する
 
 tplot変数名を変更したいときには，store_dataのnewnameキーワードを使えばよい。例えばtplot変数名を'oldname'から'newname'に変更したい場合，
 
@@ -116,7 +118,7 @@ tplot変数名を変更したいときには，store_dataのnewnameキーワー�
 
 また，既存のtplot変数を削除したい場合，store_dataのdeleteキーワードを使えばよい。
 
-### 時刻範囲が異なるパネルをスタックして1枚のプロットを作図する
+## 時刻範囲が異なるパネルをスタックして1枚のプロットを作図する
 
 timespanで時刻範囲を指定→tplot_options,'region'でウィンドウ内でのプロット範囲を指定→tplot, /oplot → 時刻範囲・プロット範囲を変えて繰り返し、で作図することができる。
 
@@ -131,7 +133,7 @@ timespanで時刻範囲を指定→tplot_options,'region'でウィンドウ内�
 
 これでウィンドウの上半分に2001-01-01から2001-01-30までのプロット、下半分に2001-01-31から2001-03-01までのプロットを描画できる。
 
-### パネルのy軸の間隔を調整する
+## パネルのy軸の間隔を調整する
 
 以下のように書けばよい。ただし'ytickinterval'では調整することができないので，注意すること。
 
