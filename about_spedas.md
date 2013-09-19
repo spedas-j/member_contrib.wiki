@@ -162,7 +162,7 @@ tplot_names はそのまま実行すると、メモリー上にあるtplot変数
 	..
 	(略) 
 
-tnames()も同様だが、これは文字列を返す関数なので、str = tnames() のようにして使う。str にはtplot変数の名前(文字列)が代入される。tnames()が返すtplot変数が複数あれば、str は文字列配列になる。またキーワードセットとして/tplotを加えると，直前のtplot commandで描画されたtplot変数名のみがstrに格納される。
+tnames()も同様にメモリー上に存在するtplot変数のリストを返すが、これはprocedureではなく関数なので、str = tnames() のようにして使う。str にはtplot変数の名前(文字列)が代入される。tnames()が返すtplot変数が複数あれば、str は文字列配列になる。またキーワードセットとして/tplotを加えると，直前のtplotコマンドで描画されたtplot変数名のみがstrに格納される。
 
 ### tplot変数の中身を吸いだしてIDLの通常の変数に代入する:  get_dataコマンド 
 
