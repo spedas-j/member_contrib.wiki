@@ -126,13 +126,13 @@ Tplot var.を文字列でtplot 等の引数にする場合case-sensitiveにな�
 
     tplot,’tha_vel_?’	;; tha_vel_x, tha_vel_y, tha_vel_z の3つをプロット
 
-### メモリー上のtplot変数をリスト表示: tplot_names, tnames()
+### メモリー上のtplot変数をリスト表示: tplot_names, tnames()コマンド
 
 tplot_names はそのまま実行すると、メモリー上にあるtplot var. 全部のリストを通し番号付きで表示する。またこれもワイルドカード付きの文字列を引数にとることができ、例えばtplot_names, ‘tha*’ とやることで、THEMIS-A probeに関するtplot var.のみをリストアップしたりできる。またtplot_names, /current とすると、直前のtplot commandでプロットされたtplot var.をリストアップする。さらにtplot_names, ‘tplot_var’,/verbose とすることで、tplot_varの詳細な情報(配列構造、データ属性など)が表示される。
 
 tnames()も同様だが、これは文字列を返す関数なので、str = tnames() のようにして使う。str にはtplot var.の名前(文字列)が代入される。tnames()が返すtplot var.が複数あれば、str は文字列配列になる。またキーワードセットとして/tplotを加えると，直前のtplot commandで描画されたtplot変数名のみがstrに格納される。
 
-### tplot変数の中身を吸いだしてIDLの通常の変数に代入する
+### tplot変数の中身を吸いだしてIDLの通常の変数に代入する:  get_dataコマンド 
 
     get_data, 'tplot_var', data=d 
 
@@ -146,7 +146,7 @@ d はX, Yという2つの要素を持つ構造体になる。粒子スペクト�
 
 例えば時刻N個分の30 energy channelのエネルギースペクトルデータの場合、d.x はN個の1次元配列、d.y はN×30の2次元配列となり、d.vもN×30の2次元配列となる。
 
-### IDL上の変数・配列から新たなtplot変数を生成する
+### IDL上の変数・配列から新たなtplot変数を生成する:   store_dataコマンド
 
     store_data, ’tplot_var’, data=d      (tplot_var は新しい変数の名前を指す文字列)
 
