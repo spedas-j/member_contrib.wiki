@@ -110,27 +110,59 @@ IUGONETプロジェクトが定期的に開催しているデータ解析講習�
 (GUI: Data Choices &#61664; Load Data, CUI: thm_load_xxx, “xxx”は観測器の略称)
 
 **3.	プロットする**
-(GUI: Active Data欄に対象tplot var.を入れてDraw Plot, CUI: tplot, vars)
+(GUI: Active Data欄に対象tplot変数を入れてDraw Plot, CUI: tplot, vars)
 
 ## tplot変数について
 
 #### tplot変数とはなんぞや？
 
-スカラー量またはベクトル量の時系列データと、そのデータについての情報(作成日時、作成者、単位、データ構造、プロット属性など)が入った構造体を指すタグのようなもの。IDL上では単なる文字列であるが、tplot var.を引数にとるIDL procedure (subroutineとかfunction、例えばtplot )に与えると、その文字列が指す構造体を参照して処理を行う。またIDL のメモリー上にある全てのtplot var.には通し番号が振られており、tplot var.を引数にとるprocedureはその通し番号を引数としてとることもできる。
+スカラー量またはベクトル量の時系列データと、そのデータについての情報(作成日時、作成者、単位、データ構造、プロット属性など)が入った構造体を指すタグのようなもの。IDL上では単なる文字列であるが、tplot変数を引数にとるIDL procedure (subroutineとかfunction、例えばtplot )に与えると、その文字列が指す構造体を参照して処理を行う。またIDL のメモリー上にある全てのtplot 変数には通し番号が振られており、tplot変数を引数にとるprocedureはその通し番号を引数としてとることもできる。
 
 時系列の時刻ラベルはTDAS内部での時刻表現、1970年1月1日00:00:00 UTからの秒数を倍精度小数(double)で表したもの、を使用している。自分で計算すると間違えやすいので、time_double() 関数を使って計算する方がよい。
 
-Tplot var.を文字列でtplot 等の引数にする場合case-sensitiveになるので、大文字・小文字を正確に書く必要がある。また*, ? などのワイルドカードが使える。例えばtha_dens, tha_temp, tha_vel_x, tha_vel_y, tha_vel_z という5つのtplot var.がある場合:
+tplot変数を文字列でtplot 等の引数にする場合case-sensitiveになるので、大文字・小文字を正確に書く必要がある。また*, ? などのワイルドカードが使える。例えばtha_dens, tha_temp, tha_vel_x, tha_vel_y, tha_vel_z という5つのtplot変数がある場合:
 
-    tplot, ‘tha*’ 	;; 全てプロット
+    tplot, 'tha*' 	;; 全てプロット
 
-    tplot,’tha_vel_?’	;; tha_vel_x, tha_vel_y, tha_vel_z の3つをプロット
+    tplot,'tha_vel_?'	;; tha_vel_x, tha_vel_y, tha_vel_z の3つをプロット
 
 ### メモリー上のtplot変数をリスト表示: tplot_names, tnames()コマンド
 
-tplot_names はそのまま実行すると、メモリー上にあるtplot var. 全部のリストを通し番号付きで表示する。またこれもワイルドカード付きの文字列を引数にとることができ、例えばtplot_names, ‘tha*’ とやることで、THEMIS-A probeに関するtplot var.のみをリストアップしたりできる。またtplot_names, /current とすると、直前のtplot commandでプロットされたtplot var.をリストアップする。さらにtplot_names, ‘tplot_var’,/verbose とすることで、tplot_varの詳細な情報(配列構造、データ属性など)が表示される。
+tplot_names はそのまま実行すると、メモリー上にあるtplot変数 全部のリストを通し番号付きで表示する。またこれもワイルドカード付きの文字列を引数にとることができ、例えばtplot_names, ‘tha*’ とやることで、THEMIS-A probeに関するtplot変数のみをリストアップしたりできる。またtplot_names, /current とすると、直前のtplot commandでプロットされたtplot変数をリストアップする。さらにtplot_names, ‘tplot_var’,/verbose とすることで、tplot変数の詳細な情報(配列構造、データ属性など)が表示される。
 
-tnames()も同様だが、これは文字列を返す関数なので、str = tnames() のようにして使う。str にはtplot var.の名前(文字列)が代入される。tnames()が返すtplot var.が複数あれば、str は文字列配列になる。またキーワードセットとして/tplotを加えると，直前のtplot commandで描画されたtplot変数名のみがstrに格納される。
+    THEMIS> tplot_names
+       1 mm210_mag_rik_1sec_hdz 
+       2 mm210_mag_rik_1min_hdz 
+       3 mm210_mag_rik_1h_hdz   
+
+    THEMIS> tplot_names, 'm210_mag_rik_1min_hdz', /verbose 
+	   1 mm210_mag_rik_1sec_hdz 
+	     DQ = STRUCT   = TPLOT_QUANT --(7 Tags/56 Bytes)-->
+	        NAME        = STRING   = 'mm210_mag_rik_1sec_hdz'
+	        DH          = POINTER  = <PtrHeapVar807>
+	          *(DH) = *<PtrHeapVar807> = STRUCT   =  --(4 Tags/16 Bytes)-->
+	             X     = POINTER  = <PtrHeapVar810>
+	               *(X) = *<PtrHeapVar810> = DOUBLE[86400] = [1.1661408e+009, 1.1661408e+009,  ...]
+	             X_IND = LONG     = 86400
+	             Y     = POINTER  = <PtrHeapVar811>
+	               *(Y) = *<PtrHeapVar811> = DOUBLE[86400,3] = [18.072859, 18.040413, 18.105305, 18.062042,  ...]
+	             Y_IND = LONG     = 86400
+	...
+	..
+
+	       DL          = POINTER  = <PtrHeapVar809>
+	          *(DL) = *<PtrHeapVar809> = STRUCT   =  --(4 Tags/940 Bytes)-->
+	             CDF       = STRUCT   =  --(4 Tags/924 Bytes)-->
+	                FILENAME = STRING   = 'I:\work\data\ergsc\ground\geomag\mm210\1sec\rik\2006\mm210_1sec_rik_20061215_v01'
+	                GATT     = STRUCT   =  --(50 Tags/684 Bytes)-->
+	                   PROJECT                    = STRING   = '210 MM Magnetic Observation'
+	                   DISCIPLINE                 = STRING   = 'Space Physics>Magnetospheric Science'
+	                   SOURCE_NAME                = STRING   = '210MM>210 Magnetic Meridian Geomagnetic Field'
+	...
+	..
+	(略) 
+
+tnames()も同様だが、これは文字列を返す関数なので、str = tnames() のようにして使う。str にはtplot変数の名前(文字列)が代入される。tnames()が返すtplot変数が複数あれば、str は文字列配列になる。またキーワードセットとして/tplotを加えると，直前のtplot commandで描画されたtplot変数名のみがstrに格納される。
 
 ### tplot変数の中身を吸いだしてIDLの通常の変数に代入する:  get_dataコマンド 
 
@@ -148,9 +180,9 @@ d はX, Yという2つの要素を持つ構造体になる。粒子スペクト�
 
 ### IDL上の変数・配列から新たなtplot変数を生成する:   store_dataコマンド
 
-    store_data, ’tplot_var’, data=d      (tplot_var は新しい変数の名前を指す文字列)
+    store_data, ’tplot_var’, data=d      (tplot_var は新しいtplot変数の名前を指す文字列)
 
 d は上記のget_data のところで書いたようなX, Yの要素を持つ構造体。Xは時刻ラベルであるがTDAS内部の時刻表記にする必要がある。
-また”data”の後ろにIDLの構造体定義式をそのまま書くこともできる。例えば時刻ラベルが入った1440個のdouble配列、tlbl (dblarr(1440)) と、3-Dベクトル量のデータが入った配列、vec (fltarr(1440,3))を作成したあと、以下のようなcommandでtplot var.を生成することができる。
+また”data”の後ろにIDLの構造体定義式をそのまま書くこともできる。例えば時刻ラベルが入った1440個のdouble配列、tlbl (dblarr(1440)) と、3-Dベクトル量のデータが入った配列、vec (fltarr(1440,3))を作成したあと、以下のようなcommandでtplot_varという名前のtplot変数を生成することができる。
 
     store_data, ‘tplot_var’, data={ x:tlbl, y:vec } 
