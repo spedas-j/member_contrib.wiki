@@ -1,17 +1,16 @@
 # TDAS の便利コマンド
 
-
 ## kyoto_load_dst
 
-Quick-look Dst値をWDC-Kyotoからダウンロード、kyoto_dst というtplot var.に格納する
+Quick-look DstデータをWDC/Kyotoからダウンロード、kyoto_dst というtplot変数として読み込む。
 
 ## kyoto_load_ae
 
-Provisional AU/AL/AO/AE をダウンロード、tplot var.に格納。デフォルトではAE indexのみ。kyoto_load_ae, datatype=’au al ae’ とやれば指定したindexをダウンロードできる。datatype=’all’ を指定すると全てをダウンロード
+Provisional AU/AL/AO/AE をダウンロード、それぞれtplot変数に格納。デフォルトではAE indexのみ。kyoto_load_ae, datatype=’au al ae’ のようにdatatypeキーワードで欲しい指数を指定すればそれらを読み込むことができる。datatype=’all’ を指定すると全て(au, al, ae, ao) のデータを読み込む。
 
 ## ace_swe_load
 
-ACE SWE data(太陽風)をCDAWeb siteからダウンロード、tplot var.に格納。Keyword無しだとkey parameterをもってくる。ace_swe_load,datatype=’h0’ と実行すればL2 dataをもってくる
+ACE SWE data(太陽風)をCDAWeb siteからダウンロード、tplot変数に格納。Keyword無しだとkey parameterをもってくる。ace_swe_load,datatype=’h0’ と実行すればL2 dataをもってくる。
 
 ## ace_mfi_load
 
@@ -19,27 +18,32 @@ ace_swe_loadのMFI (IMF) 版
 
 ## omni_hro_load
 
-OMNI2 data (time shiftさせた太陽風、IMF data、整形済み)をダウンロードして、tplot var.に格納。/res5min というkeywordを付けると5 min value (Tsyganenko modelの計算によく使われる)、デフォルトは1 min valueをもってくる。このデータは2008年6月現在、STEL serverではミラーリングしていないので、これを実行する時はistp_cdaweb コマンドでダウンロード元をCDAWebサイトに変更する
+OMNI2 data (地球前面のbow shockまでtime shiftさせた太陽風、IMF データ、及び各種地磁気指数、太陽黒点数など)をダウンロードして、tplot変数に格納。/res5min というkeywordを付けると5 min value (Tsyganenko modelの計算によく使われる)、デフォルトは1 min valueをもってくる。
 
 # UNIX time (TDAS, tplot変数での時刻表現)に関するprocedure, 関数
 
-## time_double,  time_string
+TDASを使っていると、tplot変数の中の時刻表記に使う倍精度小数のUnix timeの計算や、通常の時刻形式 (例えば '2010-04-03/13:30:00' などの文字列)との間の変換を頻繁に行うことになる。そのためには time_double(), time_string(), time_struct() を使いこなす必要がある。
 
-time_double はTDASでの標準的な日時の表現である、倍精度小数で表したUnix time、つまり”1970年1月1日00:00:00 UTからの秒数を倍精度小数であらわしたもの” に変換する関数。普通は ’YYYY-MM-DD/hh:mm:ss’ のような文字列を引数とするが、time_struct()で生成されるTDASのtime構造体も引数にとることができる。ベクトル化されているので、時刻文字列を配列で与えると、それぞれについて計算を行い、結果を同じ数の配列で返す。
+## time_double(),  time_string()
+
+`time_double()` はTDASでの標準的な日時の表現である、倍精度小数で表したUnix time、つまり”1970年1月1日00:00:00 UTからの積算秒数を倍精度小数であらわしたもの” に変換する関数。普通は ’YYYY-MM-DD/hh:mm:ss’ のような文字列を引数とするが、time_struct()で生成されるTDASのtime構造体も引数にとることができる。ベクトル化されているので、時刻文字列を配列で与えると、それぞれについて計算を行い、結果を同じ数の配列で返す。
 
 	例) 
 	dblt = time_double( ‘2008-02-02/16:30:00’ ) 
+        dblt = time_double( ['2008-02-02/00:00','2008-02-02/12:00'] ) 
 
-	time_string は上記の小数、またはtime構造体を入力として、実際の日時を表す文字列(ex, YYYY-MM-DD/hh:mm:ssを返す関数。文字列を入力とする場合、文字列のフォーマットはTFORMAT keywordで明示的に指定することもできる。
+time_string() は上記のtime_double()が吐く倍精度小数のUnix time、またはtime_struct()関数が吐くtime構造体を入力として、実際の日時を表す文字列(例えばYYYY-MM-DD/hh:mm:ss) を返す関数。文字列のフォーマットはTFORMAT keywordで明示的に指定することもできる。
 
 	例) 
 	dblt = time_double( ‘2007-12-14/15:00’ )
 	print, time_string( dblt ) 
 	->  2007-12-14/15:00:00 が出力される
+        print, time_string( dblt, tformat='YYYYMMDD' ) 
+          -> 20071214 が出力される
 
 ## time_struct()
 
-time_double()などで計算される倍精度小数Unix timeやTDAS標準の文字列による時刻表記(’yyyy-mm-dd/hh:mm:dd’)を引数にとり、TDAS特有のtime構造体を返す関数。Time構造体の中身は以下。
+time_double()などで計算される倍精度小数Unix timeやTDAS標準の文字列による時刻表記(’yyyy-mm-dd/hh:mm:dd’)を引数にとり、TDAS特有のtime構造体を返す関数。Time構造体(ここではこう呼ぶことにする、正式名は不明)の中身は以下。
 
     IDL> ts=time_struct( time_double('2007-03-23'))
     IDL> help,ts,/str
@@ -59,9 +63,9 @@ time_double()などで計算される倍精度小数Unix timeやTDAS標準の文
 	  TZONE           INT              0         ; timezone (e.g. PST: -8)
 	  TDIFF           INT              0         ; hours from UTC
 
-ベクトル化されており、引数に配列を与えることもでき、高速に動く。TDASの時刻形式からyear, …, secなどの日時を求めたり、データ解析でよく使われるday of year やsecond of day を計算するのにも使われる。
+変換処理はベクトル化されており、引数に配列を与えることもでき、高速に動く。TDASの時刻形式からyear, …, secなどの日時を求めたり、データ解析でよく使われる **day of year** (上記のtime構造体の DOY) や **second of day** (同 SOD) を計算するのにも使われる。
 
-# Tplot変数の表示、読み込み、書き出しに関するprocedure, 関数
+# tplot変数の表示、読み込み、書き出しに関するprocedure, 関数
 
 ## tplot_save,  tplot_restore
 
@@ -83,44 +87,45 @@ tplot変数の中身をファイルにascii dumpする。
 
 # Tplot変数、tplot変数同士の演算、処理に関するprocedure
 
-## add_data  (ex, add_data, ‘data1’, ‘data2’, newname=‘data3’ )
+## add_data  (ex, add_data, 'data1', 'data2', newname='data3' )
 
-Tplot var.同士(data1, data2) の足し算をして、結果を新しいtplot var. (data3)に格納する。注意する点は、data1とdata2が同じ次元のデータで、かつデータ数(つまり時刻ラベルの数)が同じである必要がある
+tplot変数同士(data1, data2) の足し算をして、結果を新しいtplot変数 (data3)に格納する。注意する点は、data1とdata2が同じ次元のデータで、かつデータ数(つまり時刻ラベルの数)が同じである必要がある。
 
 ## dif_data
 
-Tplot var.同士の引き算。使い方はadd_data と同様
+tplot変数同士の引き算。使い方および注意点はadd_data と同様。
 
 ## mult_data
 
-Tplot var.の掛け算
+tplot変数の掛け算。
 
 ## div_data
 
-Tplot var.の割り算
+tplot変数の割り算。
 
 ## avg_data
 
 時間平均を計算して新しいtplot変数に格納する。
 
-	Ex) avg_data,‘thc_fgs_gsm’, 120   ;;Th-Cの磁場データから120秒平均を計算する
-	-> 結果はthc_fgs_gsm_avg というtplot変数に格納
+	avg_data,'thc_fgs_gsm', 120   ;;Th-Cの磁場データから120秒平均を計算する
+	  -> 結果はthc_fgs_gsm_avg というtplot変数に格納。もちろん格納するtplot変数名を指定することもできる。
 
-ただしTDASに最初から入っているavg_data.proは処理が遅いため、数万個レベルの配列(例えば1秒値で1日分くらいのデータ)が入ったtplot変数に対して使うのは避けた方がよい。堀がもっと高速で動くavg_data.pro を持っている。
+ただしTDASに最初から入っているavg_data.proは非常に処理が遅いため、数万個レベルの配列(例えば1秒値で1日分くらいのデータ)が入ったtplot変数に対して使うのは避けた方がよい。もっと高速で動く改造版がmember_contribリポジトリの misc/avg_data.pro にある。
 
 ## deriv_data
 
-Tplot var.の時間微分をとって、新しいtplot var.に格納する。THEMIS gmag dataからDC成分を除いてAC成分(Pi2など)を見る時に便利。
+tplot変数の時間微分をとって、新しいtplot変数に格納する。THEMIS gmag dataからDC成分を除いて変動成分のみ(Pi2など)を見る時に便利。
 
 # Tplotとともによく用いられるprocedure, 関数
 
 ## timespan,  get_timespan
 
 Timespanは時間幅を指定する。ここで指定した時間幅はthm_load_xxx等のデータをロードするprocedure, またtplotなどのプロットprocedureの時間幅となる。Get_timespanは、timespanで指定した時間幅(表からは直接見えない構造体に格納、保持される)を知るために使う。
+
 	THEMIS> timespan, ‘2004-03-12/01:00:00’, 2, /day    
 	;;2004年3月12日1時0分 UTから2日分 (3/14 01:00 UTまで)を指定
 
-	THEMIS> Get_timespan, t 
+	THEMIS> get_timespan, t   ; t は2成分の倍精度小数の配列になる 
 	THEMIS> Print, time_string(t)
 	2004-03-12/01:00:00 2004-03-14/01:00:00 
 
@@ -130,6 +135,8 @@ tplotで表示されたプロットの任意の点を２つ左クリックする
 	Ex) 	tlimit      ;; マウスクリックで指定した時間幅のプロットにする
 		tlimit, /last  ;; １つ前の時間幅に戻す
 		tlimit, /full   ;; timespanで指定されている全時間幅に戻す
+
+MacOSではこのtlimitでのマウスクリックがうまく動かないことがある。workaround がTDASのクリックリファレンスに載っている。 [http://themis.ssl.berkeley.edu/downloads/THEMIS_Software_Users_Quick_Reference_Guide_v8_00.pdf](http://themis.ssl.berkeley.edu/downloads/THEMIS_Software_Users_Quick_Reference_Guide_v8_00.pdf)
 
 ## tplot_options
 
@@ -141,7 +148,7 @@ Tplotでプロットする際の、プロット全体に関する様々な描画
 
 ## options
 
-Options, ‘tplot変数名’, ‘option名’, optionの内容、という使い方で、tplotでプロットする際の、各tplot変数のプロットに関する様々な描画オプションを設定する。Tplot変数名には*, ?などのワイルドカードも使用可能。また変数名の代わりに、tplot変数に割り当てられている番号を使ってもよい。
+`Options, 'tplot変数名', 'option名', optionの内容` という使い方で、tplotでプロットする際の、各tplot変数のプロットに関する様々な描画オプションを設定する。Tplot変数名には*, ?などのワイルドカードも使用可能。また変数名の代わりに、tplot変数に割り当てられている番号を使ってもよい。
 
 	Ex) options, ‘tha_fgm_gsm’, ‘ytitle’, ‘B [nT]’   
 	;; tha_fgm_gsmをプロットすると縦軸に B [nT] というラベルが付く
@@ -149,7 +156,8 @@ Options, ‘tplot変数名’, ‘option名’, optionの内容、という使�
 ## ctime
 
 tplotで表示されたプロットの任意の点をクリックすることで、その点の時刻と縦軸の値等を変数に格納する。
-Ex) ctime, time, y   ;;time: UNIX timeでの時刻、y: 縦軸の値
+
+    ctime, time, y   ;;time: UNIX timeでの時刻、y: 縦軸の値
 
 またctime.proに類似したものとして，crosshairs.proがある。これはプロットの任意の点をクリックすることで，その点のnormal座標が変数に格納される。
 
@@ -157,7 +165,7 @@ Ex) ctime, time, y   ;;time: UNIX timeでの時刻、y: 縦軸の値
 
 tplot変数を引数に取り、それらがtplotでプロットされる際のy軸、z軸のプロット範囲を指定する。[yz]lim, ‘tplot変数名’, min, max, [0 or 1]　というふうにして使う。tplot変数名はワイルドカードが使えるし(例: ‘th?_fgs’)、変数名を文字列配列として複数同時に与えることもできる(例: [‘tha_fgs’,’thb_fgs’])。また４つ目の引数は0にすると linearスケール、1にするとlogスケールでのプロットになる。minとmaxに両方ゼロを与えると全データ値を含むような範囲に自動設定される。このylim, zlimを実行した後、再びtplotを実行した時にプロット範囲の変更が反映される。
 
-	Ex) ylim, ‘thg_mag_fsim’, -400,400, 0   
+	ylim, ‘thg_mag_fsim’, -400,400, 0   
 	;;[-400,+400]の範囲をlinearスケールでプロットするように設定
 
 
@@ -171,13 +179,15 @@ Tplot等で描画されるプロットをポストスクリプトファイルに
 	    tplot              ;;直前にプロットした内容で再描画
 	    pclose            ;;plot1.psを閉じる
 
+landscape キーワードをオンにする ( /landscape のように書く)とデフォルトのPortrait (縦長)ではなく横長のPSファイルになる。
+
 ## makepng
 
 現在指定されているプロットウィンドウをPNGファイルとして出力する。
 
-	Ex) tplot, [‘tha_fgs_x’, ‘tha_fgs_y’,’tha_fgs_z’]
-	    Makepng, ‘tha_fgs_plot’
-	-> tha_fgs_plot.png というファイルに出力される
+	tplot, [‘tha_fgs_x’, ‘tha_fgs_y’,’tha_fgs_z’]
+	makepng, ‘tha_fgs_plot’
+	-> tha_fgs_plot.png というファイルに出力される。pngという拡張子が不要であることに注意。
 
 
 # CDFファイルの読み込み
