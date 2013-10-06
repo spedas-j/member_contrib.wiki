@@ -223,34 +223,34 @@ REPLICATE関数は指定された要素数の配列を作成します。ここ�
 
 （例1）
 
-    M=ALOG10(-5)
-    print, M
+    IDL> M=ALOG10(-5)
+    IDL> print, M
      (実行結果) 
-    -NaN
+    IDL> -NaN
 
 （例2）　配列にNaNがあるかどうかチェックする方法
 
-    N = FLTARR(10)
-    N[0:2]=FINDGEN(3)
-    N[3] = !VALUES.F_NAN
-    N[4] = -!VALUES.F_NAN
-    N[5] = 0
-    N[6] = !VALUES.F_INFINITY
-    N[7] = -!VALUES.F_INFINITY
-    N[8:9]=FINDGEN(2)
-    print, N
+    IDL> N = FLTARR(10)
+    IDL> N[0:2]=FINDGEN(3)
+    IDL> N[3] = !VALUES.F_NAN
+    IDL> N[4] = -!VALUES.F_NAN
+    IDL> N[5] = 0
+    IDL> N[6] = !VALUES.F_INFINITY
+    IDL> N[7] = -!VALUES.F_INFINITY
+    IDL> N[8:9]=FINDGEN(2)
+    IDL> print, N
      (実行結果)
     0.000000  1.00000  2.00000  NaN  -NaN  0.000000  Inf  -Inf  0.000000  1.00000
 
-    print, FINITE(N, /NAN)
+    IDL> print, FINITE(N, /NAN)
      (実行結果)
     0   0   0   1   1   0   0   0   0   0
 
-    print, WHERE(FINITE(N, /NAN))  
+    IDL> print, WHERE(FINITE(N, /NAN))  
      (実行結果)
     3           4  
 
-    print, WHERE(FINITE(N, /NAN, SIGN=1))  
+    IDL> print, WHERE(FINITE(N, /NAN, SIGN=1))  
      (実行結果)
     3
 
@@ -267,17 +267,17 @@ REPLICATE関数は指定された要素数の配列を作成します。ここ�
 
 （例1）　N_ELEMENTS関数の使い方
 
-    Q=INTARR(25)
-    print, N_ELEMENTS(Q)
+    IDL> Q=INTARR(25)
+    IDL> print, N_ELEMENTS(Q)
      (実行結果) 
     25
 
-    R = INTARR(4, 5, 3, 6)  
-    print, N_ELEMENTS(R)  
+    IDL> R = INTARR(4, 5, 3, 6)  
+    IDL> print, N_ELEMENTS(R)  
      (実行結果) 
     360
 
-    print, N_ELEMENTS(R[*, 0, 0, 0])
+    IDL> print, N_ELEMENTS(R[*, 0, 0, 0])
      (実行結果) 
     4
 
@@ -302,15 +302,16 @@ REPLICATE関数は指定された要素数の配列を作成します。ここ�
 
     次に以下のプログラムをproc_keyowrd_test_main.proという名前で保存し、コンパイル・実行します。
     ---------------------------------------------------------------------------------------
-    pro proc_keyowrd_test_main
+    pro proc_keyword_test_main
     proc_keyowrd_test_sub, /B
     end
     ---------------------------------------------------------------------------------------
 
+    IDL> proc_keyword_test_main
      (実行結果) 
     PLOT B
 
-proc_keyowrd_test_subはサブプロシージャで、BとEというキーワードを備えています。
+_proc_keyowrd_test_sub_ はサブプロシージャで、BとEというキーワードを備えています。
 
 proc_keyowrd_test_mainはメインプロシージャで、サブプロシージャを呼び出すときにキーワードを付加することができます。ここではサブプロシージャを呼び出すと以下のような処理を行います。
 
@@ -325,31 +326,31 @@ proc_keyowrd_test_mainはメインプロシージャで、サブプロシージ�
 
 （例1）　演算子（+）で文字を連結
 
-    a='Life is like rid'
-    b='ing a bicycle.'
-    c='you must keep moving.'
-    d='To keep your balance'
-    e=a+b+' '+d+' '+c
-    print,e
+    IDL> a='Life is like rid'
+    IDL> b='ing a bicycle.'
+    IDL> c='you must keep moving.'
+    IDL> d='To keep your balance'
+    IDL> e=a+b+' '+d+' '+c
+    IDL> print,e
      (実行結果)
     Life is like riding a bicycle. To keep your balance you must keep moving.
 
 
 （例2）　STRPOS、STRMID、STRUPCASE、STRLOWCASE関数の使い方
 
-    print, STRPOS('IDL is fun', 'fun')
+    IDL> print, STRPOS('IDL is fun', 'fun')
      (実行結果)
     7
     
-    print, STRMID('IDL is fun', 4, 2)
+    IDL> print, STRMID('IDL is fun', 4, 2)
      (実行結果)
     is
     
-    print, STRUPCASE('IDL is fun')
+    IDL> print, STRUPCASE('IDL is fun')
      (実行結果)
     IDL IS FUN
     
-    print, STRLOWCASE('IDL is fun')
+    IDL> print, STRLOWCASE('IDL is fun')
      (実行結果)
     idl is fun
 
@@ -363,23 +364,23 @@ STRLOWCASE…目的の文字列を全て小文字にします。
 
 （例3）　FORMATの使い方
 
-    str=STRARR(4)
-    str[0]='water'
-    str[1]='juice'
-    str[2]='beer'
-    str[3]='wine'
-    print,str
+    IDL> str=STRARR(4)
+    IDL> str[0]='water'
+    IDL> str[1]='juice'
+    IDL> str[2]='beer'
+    IDL> str[3]='wine'
+    IDL> print,str
      (実行結果)
     water juice beer wine
     
-    print, FORMAT='("<",a5,">")', str
+    IDL> print, FORMAT='("<",a5,">")', str
      (実行結果)
     <water>
     <juice>
     < beer>
     < wine>
     
-    print, FORMAT='(2("<",a5,">"))', str
+    IDL> print, FORMAT='(2("<",a5,">"))', str
      (実行結果)
     <water><juice>
     < beer>< wine>
@@ -396,27 +397,27 @@ FILE_SEARCHは指定した条件に合うファイルを検索し、ファイル
 （例1）　FILE_SEARCH関数の使い方
 
     カレントディレクトリのフォルダ名とファイル名を全てfile_stringに代入します。
-    file_string = FILE_SEARCH()  
-    print, FORMAT='(a100)', file_string
+    IDL> file_string = FILE_SEARCH()  
+    IDL> print, FORMAT='(a100)', file_string
     
     カレントディレクトリから全ての.proファイルをfile_stringに代入します。*はワイルドカードです。
-    file_string = FILE_SEARCH('*.pro')
-    print, FORMAT='(a100)', file_string
+    IDL> file_string = FILE_SEARCH('*.pro')
+    IDL> print, FORMAT='(a100)', file_string
     
     カレントディレクトリ内の全ての.proファイル数を出力します。
-    print, N_ELEMENTS(FILE_SEARCH('*.pro'))  
+    IDL> print, N_ELEMENTS(FILE_SEARCH('*.pro'))  
     
     フロッピーディスクドライブを除く全てのドライブの最上位フォルダ名とファイル名をfile_stringに代入します。
-    file_string =FILE_SEARCH('[!ab]:*')
-    print, FORMAT='(a100)', file_string
+    IDL> file_string =FILE_SEARCH('[!ab]:*')
+    IDL> print, FORMAT='(a100)', file_string
     
     カレントディレクトリ内のaからdで始まる全てのフォルダ名とファイル名をfile_stringに代入します。
-    file_string = FILE_SEARCH('~/[a-d]*', /EXPAND_TILDE, /FOLD_CASE) 
-    print, FORMAT='(a100)', file_string
+    IDL> file_string = FILE_SEARCH('~/[a-d]*', /EXPAND_TILDE, /FOLD_CASE) 
+    IDL> print, FORMAT='(a100)', file_string
     
     カレントディレクトリ内のaからdで始まる全てのフォルダ名をfile_stringに代入します。
-    file_string = FILE_SEARCH('~/[a-d]*', /EXPAND_TILDE, /FOLD_CASE, /TEST_DIRECTORY)  
-    print, FORMAT='(a100)', file_string
+    IDL> file_string = FILE_SEARCH('~/[a-d]*', /EXPAND_TILDE, /FOLD_CASE, /TEST_DIRECTORY)  
+    IDL> print, FORMAT='(a100)', file_string
 
 　**/EXPAND_TILDE**
 
@@ -510,6 +511,7 @@ _プロシージャ名, 引数, /キーワード_
     end
     --------------------------------------------------------------------------------
     
+    IDL> func_test_main
     (実行結果) 
     1000
 
@@ -520,8 +522,11 @@ _関数名（引数, /キーワード）_
 上のプログラムではcubeキーワードを付加することで3乗を計算し、キーワードがない場合は2乗を計算します。
 
 
+
+
+
+
 ## 参考文献
 1996, Research System, Inc., IDL User’s Guide（日本語版）
-
 
 
