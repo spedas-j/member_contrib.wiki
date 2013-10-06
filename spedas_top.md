@@ -7,8 +7,7 @@
 ### [TDASやIDLのtips集](spedas_tips)
 
 ### [IDLリファレンスリスト](spedas-idlref)  
-  
+* IDLの配列や構造体、WHERE関数等の便利関数、procedureとfunctionの違いなど
   
 ----
 ### [Wikiトップに戻る](top)
-
