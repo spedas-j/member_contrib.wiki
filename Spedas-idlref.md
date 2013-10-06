@@ -5,6 +5,9 @@ _以下はH22年度STE研究集会「多点衛星・地上データ解析によ�
 ***
 
 
+***
+
+
 
 このリファレンス・リストは、IDLでプログラムを書いたことのある人向けに書かれています。IDLは非常に冗長性の高いプログラムですので、個々のプログラマーによってサブルーチン類の使い方が異なります。以下では、TDASを有効に使うために必要ないくつかのIDLの概念・サブルーチンについて、説明しました。
 
@@ -205,6 +208,320 @@ _構造体変数名={ 構造体名, メンバ名1 : メンバ定義1, メンバ�
     EMPTY EMPTY EMPTY EMPTY ・・・・・・・・・・EMPTY EMPTY EMPTY EMPTY
 
 REPLICATE関数は指定された要素数の配列を作成します。ここでは、100個のCAR構造体を持つ構造体配列CAR_CATALOGが作成されます。要素番号を指定せずに代入した場合は。全ての要素に同じ値が代入されます。値の代入は基本的に例1)や例2)とほぼ同じで、異なるのは要素番号を付け加えるていることだけです。要素指定せずにCAR_CATALOG.NAMEを新しい変数（L）に代入すると、新しい変数はCAR_CATALOG.NAMEと同じ値を持つ100個の1次元配列になります。
+
+
+## NaN
+
+　NaNはNot a Numberを意味します。NaNは!VALUES構造体に代入されている値です。!VALUES構造体は以下のように4つのフィールドを持ち、NaNは F_NANとD_NANに格納されています。
+
+    F_INFINITY      FLOAT          Infinity  
+    F_NAN           FLOAT          NaN  
+    D_INFINITY      DOUBLE         Infinity  
+    D_NAN           DOUBLE         NaN  
+
+　例えば、対数LOG10－5はNaNを返します。IDLでは計算できない命令に対してNaNが返されることがあります。また、データがない場合もNaNが代入されることがあります。THEMISの観測データを扱うときは後者でよく出会うでしょう。
+
+（例1）
+
+    M=ALOG10(-5)
+    print, M
+     (実行結果) 
+    -NaN
+
+（例2）　配列にNaNがあるかどうかチェックする方法
+
+    N = FLTARR(10)
+    N[0:2]=FINDGEN(3)
+    N[3] = !VALUES.F_NAN
+    N[4] = -!VALUES.F_NAN
+    N[5] = 0
+    N[6] = !VALUES.F_INFINITY
+    N[7] = -!VALUES.F_INFINITY
+    N[8:9]=FINDGEN(2)
+    print, N
+     (実行結果)
+    0.000000  1.00000  2.00000  NaN  -NaN  0.000000  Inf  -Inf  0.000000  1.00000
+
+    print, FINITE(N, /NAN)
+     (実行結果)
+    0   0   0   1   1   0   0   0   0   0
+
+    print, WHERE(FINITE(N, /NAN))  
+     (実行結果)
+    3           4  
+
+    print, WHERE(FINITE(N, /NAN, SIGN=1))  
+     (実行結果)
+    3
+
+配列N[3]に+NaN、N[4]に-NaNを代入します。配列Nを表示するとNaN、-NaNと表示されている事がわかります。
+
+　配列Nをplotプロシージャで描画すると、横軸が要素番号、縦軸が値になります。このとき、NaNはMissing dataとして扱われ、プロットされず、線で結ばれません。またInfinityもプロットされません。
+
+　配列内にNaNがあるかどうか調べるにはFINITE関数とWHERE関数を使うと便利です。FINITE関数はNaNがあると1を返します。FINITE関数内で配列を指定すると要素ごとにチェックされ、その結果が配列で返されます。NaNがあるかどうか調べる場合は/NANキーワードが必要です。必要に応じてSIGNで正負を指定できます。FINITE関数をWHERE関数内で使用すると配列Nの中にあるNaNの要素番号を1行で出力できます。
+
+
+## N_ELEMENTS関数
+
+　N_ELEMENTSは非常に簡潔な関数で、配列や変数の総要素数を返します。
+
+（例1）　N_ELEMENTS関数の使い方
+
+    Q=INTARR(25)
+    print, N_ELEMENTS(Q)
+     (実行結果) 
+    25
+
+    R = INTARR(4, 5, 3, 6)  
+    print, N_ELEMENTS(R)  
+     (実行結果) 
+    360
+
+    print, N_ELEMENTS(R[*, 0, 0, 0])
+     (実行結果) 
+    4
+
+2次元以上の配列の場合、配列名だけ入力すると総要素数が返されます。要素番号で範囲指定を行えばその分の総要素数が返されます。
+
+
+## KEYWORD_SET関数
+　キーワードはIDLが持つ強力な武器の一つです。KEYWORD_SETはキーワードが付加されていた場合にTRUE（1）を返し、そうでない場合はFALSE（0）を返します。同じプロシージャや関数を使用する場合でもパラメータ等を変えたいことがあります。そのようなときに使うと便利です。
+
+（例1）　KEYWORD_SETの使い方
+
+    以下のプログラムをproc_keyowrd_test_sub.proという名前で保存し、コンパイルします。
+    --------------------------------------------------------------------------------------
+    pro proc_keyowrd_test_sub, B=B, E=E
+    
+    if keyword_set(B) then print, 'PLOT B'
+    if keyword_set(E) then print, 'PLOT E'
+    
+    return
+    end
+    ---------------------------------------------------------------------------------------
+
+    次に以下のプログラムをproc_keyowrd_test_main.proという名前で保存し、コンパイル・実行します。
+    ---------------------------------------------------------------------------------------
+    pro proc_keyowrd_test_main
+    proc_keyowrd_test_sub, /B
+    end
+    ---------------------------------------------------------------------------------------
+
+     (実行結果) 
+    PLOT B
+
+proc_keyowrd_test_subはサブプロシージャで、BとEというキーワードを備えています。
+
+proc_keyowrd_test_mainはメインプロシージャで、サブプロシージャを呼び出すときにキーワードを付加することができます。ここではサブプロシージャを呼び出すと以下のような処理を行います。
+
+　　　Bが付加された場合…PLOT Bと表示
+　　　Eが付加された場合…PLOT Eと表示
+　　　何も付加されていない場合…何も表示しない
+
+　実際にメインプロシージャにキーワードをつけてコンパイル、実行を行い、KEYWORD_SETの動作を確認してみてください。
+
+
+## string処理
+
+（例1）　演算子（+）で文字を連結
+
+    a='Life is like rid'
+    b='ing a bicycle.'
+    c='you must keep moving.'
+    d='To keep your balance'
+    e=a+b+' '+d+' '+c
+    print,e
+     (実行結果)
+    Life is like riding a bicycle. To keep your balance you must keep moving.
+
+
+（例2）　STRPOS、STRMID、STRUPCASE、STRLOWCASE関数の使い方
+
+    print, STRPOS('IDL is fun', 'fun')
+     (実行結果)
+    7
+    
+    print, STRMID('IDL is fun', 4, 2)
+     (実行結果)
+    is
+    
+    print, STRUPCASE('IDL is fun')
+     (実行結果)
+    IDL IS FUN
+    
+    print, STRLOWCASE('IDL is fun')
+     (実行結果)
+    idl is fun
+
+STRPOS関数…目的の文字列（'IDL is fun'）から指定した文字列（'fun'）を探し、何文字目から始まるかを検索します。
+
+STRMID関数…目的の文字列（'IDL is fun'）から指定した位置（4）をはじめとして指定した文字数分（2）を抜き出します。
+
+STRUPCASE…目的の文字列を全て大文字にします。
+
+STRLOWCASE…目的の文字列を全て小文字にします。
+
+（例3）　FORMATの使い方
+
+    str=STRARR(4)
+    str[0]='water'
+    str[1]='juice'
+    str[2]='beer'
+    str[3]='wine'
+    print,str
+     (実行結果)
+    water juice beer wine
+    
+    print, FORMAT='("<",a5,">")', str
+     (実行結果)
+    <water>
+    <juice>
+    < beer>
+    < wine>
+    
+    print, FORMAT='(2("<",a5,">"))', str
+     (実行結果)
+    <water><juice>
+    < beer>< wine>
+
+　_**print,FORMAT=’(フォーマット形式)’,文字列**_  で文字の表記方法を変更する。何もせずにprintを実行すると半角スペースで区切られた表記になります。フォーマット中で”（ダブルクォーテーション）で囲まれた文字がそのまま出力されます。文字を出力する場合はa数字と記述します。aは文字を出力することを意味し、その後の数字は文字数を指定します。
+
+　_数字（…）_ と書くとカッコ内のフォーマットを数字の回数分だけ繰り返すことができます。
+
+
+## FILE_SEARCH関数
+
+FILE_SEARCHは指定した条件に合うファイルを検索し、ファイル名を文字列配列に格納します。
+
+（例1）　FILE_SEARCH関数の使い方
+
+    カレントディレクトリのフォルダ名とファイル名を全てfile_stringに代入します。
+    file_string = FILE_SEARCH()  
+    print, FORMAT='(a100)', file_string
+    
+    カレントディレクトリから全ての.proファイルをfile_stringに代入します。*はワイルドカードです。
+    file_string = FILE_SEARCH('*.pro')
+    print, FORMAT='(a100)', file_string
+    
+    カレントディレクトリ内の全ての.proファイル数を出力します。
+    print, N_ELEMENTS(FILE_SEARCH('*.pro'))  
+    
+    フロッピーディスクドライブを除く全てのドライブの最上位フォルダ名とファイル名をfile_stringに代入します。
+    file_string =FILE_SEARCH('[!ab]:*')
+    print, FORMAT='(a100)', file_string
+    
+    カレントディレクトリ内のaからdで始まる全てのフォルダ名とファイル名をfile_stringに代入します。
+    file_string = FILE_SEARCH('~/[a-d]*', /EXPAND_TILDE, /FOLD_CASE) 
+    print, FORMAT='(a100)', file_string
+    
+    カレントディレクトリ内のaからdで始まる全てのフォルダ名をfile_stringに代入します。
+    file_string = FILE_SEARCH('~/[a-d]*', /EXPAND_TILDE, /FOLD_CASE, /TEST_DIRECTORY)  
+    print, FORMAT='(a100)', file_string
+
+　**/EXPAND_TILDE**
+
+~（チルダ）はホームディレクトリを指します。ホームディレクトリはメニューのFileからPreferences→Startup→Working Directoryで確認できます。探したい場所に’~/’と書くとホームディレクトリ以下のファイルやフォルダを検索します。ただし、/EXPAND_TILDEキーワードをつけなければ、~がホームディレクトリである事を認識しません。したがって、file_string = FILE_SEARCH('~/[a-d]*', /FOLD_CASE) では機能しません。
+
+　**/FOLD_CASE**
+
+　このキーワードは検索するファイルやフォルダ名の大文字、小文字の区別を行わない場合に用います。たとえば、test.txtとtest.TXTというファイルが同一ディレクトリに存在する場合を考えます。このキーワードをつけない場合、以下のように小文字のファイルしか検索されません。
+
+    IDL> file_string=file_search('~/*.txt',/expand_tilde)
+    IDL> print,file_string
+    /home/ユーザー名/test.txt
+
+しかし、/FOLD_CASEをつければ以下のように2つとも検出されます。
+
+    IDL> file_string=file_search('~/*.txt',/expand_tilde,/fold_case)
+    IDL> print,file_string
+    /home/ユーザー名/test.TXT /home/ユーザー名/test.txt
+
+なお、Windows機は同一ディレクトリにtest.txtとtest.TXTのようなファイルを保存できないため、ほとんど使用することはありません。
+
+**/TEST_DIRECTORY**
+
+検索範囲のうち、ディレクトリのみを検索します。
+
+
+## procedureとfunctionの違い
+
+　プロシージャは固有の名前を持ったプログラム単位であり、他のプログラム単位から呼び出され、特定の処理を実行します。呼び出し側のプログラム単位とプロシージャは、引数によりデータの受け渡しを行います。
+
+（例1）　プロシージャの作り方
+
+    pro proc_main, para, key=key
+     (ここに実行文を記述します)
+    end
+
+　プロシージャは「pro」で始まり「end」で終わります。proのあとに1つ以上の半角スペースをつけてプロシージャ名（ここではproc_main）を記述します。その後に、引数(ここではpara)、キーワード（ここではkey=key）を記述します。改行後、実行文を記述します。pro～と記述した行に実行文は書けません。
+
+　引数やキーワードが多くなる場合は適宜、行末に「$」をつけて改行するとよいでしょう。エディタ中で行末に「$」があれば次の行も含めて1つの命令としてコンパイルされます。例えば以下のように記述します。もちろん、「$」は実行文でも使用可能です。
+
+    ----------------------------------------------------------------------------------------
+    pro_プロシージャ名, 引数1, 引数2, 引数3, 引数4, $
+        キーワード1=キーワード1, $
+        キーワード2=キーワード2, $
+        キーワード3=キーワード3
+    
+     (実行文)
+
+    end
+----------------------------------------------------------------------------------------
+　
+実行文中で他のプロシージャを呼び出す場合は以下のように記述します。キーワードには/をつけてください。
+
+_プロシージャ名, 引数, /キーワード_
+
+（例2）　プロシージャの例
+
+    pro print_test
+    print,’Hello!’
+    end
+
+関数はプロシージャと同様のプログラム単位です。関数自体が値を呼び出し側に戻すので、式の中で利用できる点がプロシージャと異なります。
+
+（例3）　関数の作り方
+
+    function func_test, para, key=key
+     (ここに実行文を記述します)
+    return, 戻り値
+    end
+
+関数は「function」で始まり「end」で終わります。関数には戻り値があり、「return」が「end」の前に必要です。functionのあとに1つ以上の半角スペースをつけて関数名（ここではfunc_test）を記述します。その後に、引数(ここではpara)、キーワード（ここではkey=key）を記述します。改行後、実行文を記述します。function～と記述した行に実行文は書けません。
+
+（例4）　関数の例
+
+    以下のプログラムをfunc_power.proという名前で保存し、コンパイルします。
+    ------------------------------------------------------------------------------
+    function func_power, b, cube=cube
+    c=b
+    b=b*b
+    if keyword_set(cube) then b=b*c
+    return, b
+    end
+    -------------------------------------------------------------------------------
+    
+    次に以下のプログラムをfunc_test_main.proという名前で保存し、コンパイルします。
+    -------------------------------------------------------------------------------
+    pro func_test_main
+    a=10
+    a=func_power(a, /cube)
+    print, a
+    end
+    --------------------------------------------------------------------------------
+    
+    (実行結果) 
+    1000
+
+関数を呼び出すときは以下のように記述します。
+
+_関数名（引数, /キーワード）_
+
+上のプログラムではcubeキーワードを付加することで3乗を計算し、キーワードがない場合は2乗を計算します。
+
+
+## 参考文献
+1996, Research System, Inc., IDL User’s Guide（日本語版）
 
 
 
