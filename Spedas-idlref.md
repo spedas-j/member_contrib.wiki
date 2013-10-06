@@ -127,8 +127,8 @@ WHERE(U EQ V)で配列Uの要素と変数Vの値が等しい要素番号を抜�
 
 （例1）　名前付き構造体の定義の仕方
 
-    H={ CAR, NAME : ’ ’ , COLOR : ‘ ’, MODEL : 0 }
-    help, /st
+    IDL> H={ CAR, NAME : ’ ’ , COLOR : ‘ ’, MODEL : 0 }
+    IDL> help, /st
      (実行結果) 
     ** Structure CAR, 3 tags, length=28, data length=26:
        NAME            STRING    
@@ -145,15 +145,15 @@ _構造体変数名={ 構造体名, メンバ名1 : メンバ定義1, メンバ�
 
 （例2）　構造体の使い方（例1を実行した後に入力してください。）
 
-    H.NAME=’PRIUS’
-    H.COLOR=’BLACK’
-    H.MODEL=2003
-    print, H.NAME, H.COLOR, H.MODEL
+    IDL> H.NAME=’PRIUS’
+    IDL> H.COLOR=’BLACK’
+    IDL> H.MODEL=2003
+    IDL> print, H.NAME, H.COLOR, H.MODEL
     (実行結果) 
     PRIUS    BLACK    2003
 
-    J=H
-    print, J
+    IDL> J=H
+    IDL> print, J
     (実行結果) 
     { PRIUS　　BLACK    2003}
 
@@ -161,16 +161,16 @@ _構造体変数名={ 構造体名, メンバ名1 : メンバ定義1, メンバ�
 
 （例3）　構造体の引き渡し（例2を実行した後に入力してください。）
 
-    read, H.NAME
+    IDL> read, H.NAME
     (実行結果) 
     PRIUS
 
-    K=H.NAME
-    read, K
+    IDL> K=H.NAME
+    IDL> read, K
       プロンプトが「IDL>」から「:」に変わるので、好きな文字をキーボードから入力してください。
       ここでは「MARCH」と入力した例を示します。入力するとログ表示ウィンドウに「: MARCH」と表示されます。
-    H.NAME=K
-    print, H.NAME
+    IDL> H.NAME=K
+    IDL> print, H.NAME
     (実行結果) 
     MARCH
 
@@ -188,25 +188,23 @@ _構造体変数名={ 構造体名, メンバ名1 : メンバ定義1, メンバ�
 
 （例4）　構造体配列（例3を実行した後に入力してください。）
 
-    CAR_CATALOG=REPLICATE({CAR},100)
-    CAR_CATALOG.NAME=’EMPTY’
-    print, CAR_CATALOG.NAME
+    IDL> CAR_CATALOG=REPLICATE({CAR},100)
+    IDL> CAR_CATALOG.NAME=’EMPTY’
+    IDL> print, CAR_CATALOG.NAME
     (実行結果) 
     EMPTY EMPTY EMPTY EMPTY ・・・・・・・・・・EMPTY EMPTY EMPTY EMPTY
 
-    CAR_CATALOG(0)={CAR, ‘FREED’, ‘LUMINOUS_BLUE’, 2008}
-    print, CAR_CATALOG(0)
+    IDL> CAR_CATALOG(0)={CAR, ‘FREED’, ‘LUMINOUS_BLUE’, 2008}
+    IDL> print, CAR_CATALOG(0)
     (実行結果) 
     { FREED    LUMINOUS_BLUE    2008}
 
-    L= CAR_CATALOG.NAME
-    print, L
+    IDL> L= CAR_CATALOG.NAME
+    IDL> print, L
     (実行結果) 
     EMPTY EMPTY EMPTY EMPTY ・・・・・・・・・・EMPTY EMPTY EMPTY EMPTY
 
 REPLICATE関数は指定された要素数の配列を作成します。ここでは、100個のCAR構造体を持つ構造体配列CAR_CATALOGが作成されます。要素番号を指定せずに代入した場合は。全ての要素に同じ値が代入されます。値の代入は基本的に例1)や例2)とほぼ同じで、異なるのは要素番号を付け加えるていることだけです。要素指定せずにCAR_CATALOG.NAMEを新しい変数（L）に代入すると、新しい変数はCAR_CATALOG.NAMEと同じ値を持つ100個の1次元配列になります。
-
-
 
 
 
