@@ -99,7 +99,7 @@ TDASの公式サイト [http://themis.ssl.berkeley.edu/software.shtml](http://th
 #### IUGONETの解析講習会で使用された資料
 IUGONETプロジェクトが定期的に開催しているデータ解析講習会の資料には、TDASの初歩的な使い方を説明した講習資料がある。TDASの概要や、データ読込・プロット・加工のステップなどが平易に説明されている。以下のサイトから入手できる。
 
-[http://www.iugonet.org/software/install.html#usage](http://www.iugonet.org/software/install.html#usage)
+[http://www.iugonet.org/software/documentation.html](http://www.iugonet.org/software/documentation.html)
 
 ## TDASでプロットを作る際の標準的な手順
 
