@@ -146,3 +146,15 @@ timespanで時刻範囲を指定→tplot_options,'region'でウィンドウ内�
 
 	THEMIS> options, 'tplot変数', 'yticks', **
 	THEMIS> options, 'tplot変数', 'yminor', **
+
+## パネル毎に異なるカラーテーブルをを使って描画する
+
+各tplot変数に color_table 属性を options で指定してやればよい。
+
+       THEMIS> options, 'tplot変数1', 'color_table', 0
+       THEMIS> options, 'tplot変数2', 'color_table', 43 
+       THEMIS> tplot, [ 'tplot変数1', 'tplot変数2' ] 
+
+上記のようにすると、tplot変数1は0番のカラーテーブル(B-W Linear), tplot変数2は43番(Fast-Special) を使って描画される。
+
+内部でloadct2 を実行しているため 43 より大きい数字を指定するとエラーになってしまう。SuperDARNデータプロットの例など、改造版のloadct を使う場合は、tplot.pro の中でloadct2 を実行している部分を自分が使うloadctに置き換える必要がある。
