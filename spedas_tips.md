@@ -5,8 +5,8 @@
 
 min(), max()は以下のように使うことができる。
 
-rslt= min( array, idx, /NAN )
-rslt= max( array, idx, /NAN )
+   rslt= min( array, idx, /NAN )
+   rslt= max( array, idx, /NAN )
 
 ここで配列arrayに最小値/最大値がrsltという変数に入るが、2つ目の引数を入れておくと、それぞれ最小/最大の値となる配列番号が格納される。またNAN keywordをオン(/NANと書く)にしておくと、NAN, Inf 等の値を除外して最小/最大を調べる。
 
