@@ -158,3 +158,7 @@ timespanで時刻範囲を指定→tplot_options,'region'でウィンドウ内�
 上記のようにすると、tplot変数1は0番のカラーテーブル(B-W Linear), tplot変数2は43番(Fast-Special) を使って描画される。
 
 内部でloadct2 を実行しているため 43 より大きい数字を指定するとエラーになってしまう。SuperDARNデータプロットの例など、改造版のloadct を使う場合は、tplot.pro の中でloadct2 を実行している部分を自分が使うloadctに置き換える必要がある。
+
+## fill_color属性の使い方
+
+
