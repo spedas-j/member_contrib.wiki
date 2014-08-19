@@ -163,12 +163,14 @@ timespanで時刻範囲を指定→tplot_options,'region'でウィンドウ内�
 
 tplotコマンドは、tplot変数に"fill_color"属性があると、その属性値の色を使って単色上塗りをすることができる。この機能はSuperDARNデータをプロットする際に地上散乱エコーを灰色で塗り潰すために使われている。またほかの使い方として、例えば粒子のエネルギースペクトルのうちあるflux値以下の値を黒く塗り潰す、のようなこともできる。(以下はTHEMIS/ESAデータを使った例)
 
-        IDL> copy_data, 'tha_peir_en_eflux', 'tha_peir_en_eflux_masked' 
+        IDL> copy_data, 'tha_peir_en_eflux', 'tha_peir_en_eflux_masked' 　;マスク用のtplot変数を作る
         IDL> get_data, 'tha_peir_en_eflux_masked', data=d, dl=dl, lim=lim 
-        IDL> d.y[ where( d.y gt 1e+5 ) ] = !values.f_nan 
-        IDL> store_data, 'tha_peir_en_eflux_masked', data=d, dl=dl, lim=lim 
+        IDL> d.y[ where( d.y gt 1e+5 ) ] = !values.f_nan   ;1e+5以上のflux値をNaNで置換、1e+5以下のみ残す 
+        IDL> store_data, 'tha_peir_en_eflux_masked', data=d, dl=dl, lim=lim  ;↑を元のtplot変数に戻す
+        IDL> options, 'tha_peir_en_eflux_masked', 'fill_color', 7  ;fill_color属性を設定。42番カラーテーブルだと7 は黒色
         IDL> store_data, 'tha_peir_en_eflux_merged', data=['tha_peir_en_eflux','tha_peir_en_eflux_masked'] 
         IDL> tplot, 'tha_peir_en_eflux_merged'
 
+最後の行でマルチtplot変数を描画する際に、tha_peir_en_eflux は通常通り描画され、その上にtha_peir_en_eflux_masked のうち有限値の部分がfill_color で指定された色で単色上書き描画される。NaNにあたるピクセルは何も上書きされないので、tha_peir_en_efluxで描画されたピクセルがそのまま残る。
 
 
