@@ -161,4 +161,14 @@ timespanで時刻範囲を指定→tplot_options,'region'でウィンドウ内�
 
 ## fill_color属性の使い方
 
+tplotコマンドは、tplot変数に"fill_color"属性があると、その属性値の色を使って単色上塗りをすることができる。この機能はSuperDARNデータをプロットする際に地上散乱エコーを灰色で塗り潰すために使われている。またほかの使い方として、例えば粒子のエネルギースペクトルのうちあるflux値以下の値を黒く塗り潰す、のようなこともできる。(以下はTHEMIS/ESAデータを使った例)
+
+        IDL> copy_data, 'tha_peir_en_eflux', 'tha_peir_en_eflux_masked' 
+        IDL> get_data, 'tha_peir_en_eflux_masked', data=d, dl=dl, lim=lim 
+        IDL> d.y[ where( d.y gt 1e+5 ) ] = !values.f_nan 
+        IDL> store_data, 'tha_peir_en_eflux_masked', data=d, dl=dl, lim=lim 
+        IDL> store_data, 'tha_peir_en_eflux_merged', data=['tha_peir_en_eflux','tha_peir_en_eflux_masked'] 
+        IDL> tplot, 'tha_peir_en_eflux_merged'
+
+
 
