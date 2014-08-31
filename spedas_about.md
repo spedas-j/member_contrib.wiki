@@ -1,7 +1,7 @@
 (オリジナルドキュメント作成日：2009年7月,  ここへの引っ越し日: 2013年9月)
 
 # TDAS / SPEDAS とは？
-SPEDAS は Space Physics Environment Data Analysis System の略。その実体はいわゆるTHEMIS Data Analysis software Suite (TDAS)。[THEMISプロジェクト](http://themis.ssl.berkeley.edu/index.shtml)のために開発・公開されてきたTDAS だが、THEMIS以外の衛星・地上データのライブラリがかなり増えてきたので、将来的にはこのような一般的な名前にしたいらしい。2012年12月のAGUの際には「こういう名前にして枠組を拡張してくぞ！」という宣言をTDAS開発チームがしている。ただ2013年9月現在、まだTDAS という名前の方が通りがいいので、以下ではTDASという単語を使うことにする。
+SPEDAS (http://spedas.org/) は Space Physics Environment Data Analysis System の略。その母体となったのはいわゆるTHEMIS Data Analysis software Suite (TDAS)。[THEMISプロジェクト](http://themis.ssl.berkeley.edu/index.shtml)のために開発・公開されてきたTDAS だが、THEMIS以外の衛星・地上データのプラグイン(特定のデータをSPEDAS上で扱うライブラリ)を取り込んで、今後はこのような名前で公開・メンテしていくらしい。。2012年12月のAGUの際には「こういう名前にして枠組を拡張してくぞ！」という宣言をTDAS開発チームがしている。2014年8月29日にSPEDAS version 1 がリリースされた。
 
 # それでTDAS とはなに？
 いわゆるTHEMIS tool, THEMISデータ解析ソフトのこと。カリフォルニア大学バークレー校(UCB)の研究者がでWind, FAST, CLUSTER衛星などのデータ解析ソフトとして長年開発してきた、IDL プログラム集。その後THEMIS PIのV. Angelopoulosがロサンゼルス校(UCLA)移ったので、UCLAの開発チームも一緒に開発を行っている。
