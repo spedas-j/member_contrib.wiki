@@ -49,6 +49,16 @@ User Interface (GUI)ツールを使う場合は、 thm_gui コマンドのみを
 
 開発版をインストールする場合も同様で、zipファイルをダウンロードして適当な場所に解凍して、IDLのコマンド検索パスを通すだけ。
 
+### ERG-SC, IUGONETプラグインの開発版のインストール
+
+SPEDASの開発版にも各プロジェクトのプラグインが収録されているが、ERG-SCおよびIUGONETのプラグインの最新の開発版はそれぞれのプロジェクトのWebsiteから入手できる。SPEDAS収録版よりもどんどん先に更新されていくので、これらについてはプロジェクトWebsiteにある最新版をインストールした方がいい。基本的にはzipファイルをダウンロード・解凍してパスを通せばよいが、コマンド検索パスの順番がSPEDAS本体よりも先になるように設定する。逆にすると、SPEDAS本体の中にある同名のコマンド(半年~１年以上前のバージョン)をコンパイルしてしまう。
+
+* ERG-SCプラグイン (210MM,STEL,NIPR,MAGDAS地磁気、SuperDARNデータ) 
+http://ergsc.stelab.nagoya-u.ac.jp/analysis/spedas/index.shtml のERGプラグインツールの**bleeding edge**
+
+* IUGONETプラグイン (UDAS)
+http://www.iugonet.org/software.html
+
 ### CDFファイル読込のための修正パッチの適用
 
 詳細はCDFの本家サイト[http://cdf.gsfc.nasa.gov/html/cdf_patch_for_idl.html](http://cdf.gsfc.nasa.gov/html/cdf_patch_for_idl.html) を参照のこと。特にVAPデータを扱う場合、version 3.4.1 以降のCDF_TT2000 形式の時刻データに対応したバージョンが必須である。
