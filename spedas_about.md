@@ -1,9 +1,11 @@
 (オリジナルドキュメント作成日：2009年7月,  ここへの引っ越し日: 2013年9月)
 
-# TDAS / SPEDAS とは？
-SPEDAS (http://spedas.org/) は Space Physics Environment Data Analysis System の略。その母体となったのはいわゆるTHEMIS Data Analysis software Suite (TDAS)。[THEMISプロジェクト](http://themis.ssl.berkeley.edu/index.shtml)のために開発・公開されてきたTDAS だが、THEMIS以外の衛星・地上データのプラグイン(特定のデータをSPEDAS上で扱うライブラリ)を取り込んで、今後はこのような名前で公開・メンテしていくらしい。。2012年12月のAGUの際には「こういう名前にして枠組を拡張してくぞ！」という宣言をTDAS開発チームがしている。2014年8月29日にSPEDAS version 1 がリリースされた。
+# SPEDAS とは？
+SPEDAS (http://spedas.org/) は Space Physics Environment Data Analysis System の略。その母体となったのはいわゆるTHEMIS Data Analysis software Suite (TDAS)。[THEMISプロジェクト](http://themis.ssl.berkeley.edu/index.shtml)のために開発・公開されてきたTDAS だが、THEMIS以外の衛星・地上データのプラグイン(特定のデータをSPEDAS上で扱うライブラリ)を取り込んで、今後はこのような名前で公開・メンテしていくらしい。2012年12月のAGUの際には「こういう名前にして枠組を拡張してくぞ！」という宣言をTDAS開発チームがしている。そして2014年8月29日にSPEDAS version 1.0 が公式リリースされた。
 
-# それでTDAS とはなに？
+SPEDAS ver.1.0 は、TDAS ver.9 とERG-SCデータ, IUGONETデータ, GOESデータ用のプラグインが主な構成要素である。また今後は「TDAS」はSPEDASの中のTHEMIS-specificなソフトの部分を指す単語となり、TDAS部やERG-SCプラグイン部、IUGONETプラグイン部などがそれぞれのプロジェクトにより独立したスケジュールで開発・メンテされていくとのこと。
+
+# TDAS とはなに？
 いわゆるTHEMIS tool, THEMISデータ解析ソフトのこと。カリフォルニア大学バークレー校(UCB)の研究者がでWind, FAST, CLUSTER衛星などのデータ解析ソフトとして長年開発してきた、IDL プログラム集。その後THEMIS PIのV. Angelopoulosがロサンゼルス校(UCLA)移ったので、UCLAの開発チームも一緒に開発を行っている。
 
 IDLのメモリー上に読み込んだ各種データを **”tplot変数”と呼ばれるメタ情報付きデータ構造体** として管理し、tplot変数を直接引数にとる各種procedure, 関数で様々な処理を行うことができる。データの配列数・次元を明示的にプログラムに書かなくてもいいので、データ処理のためのプログラムが非常にシンプルに書ける。そのため割と低learning cost で習得することができる。
@@ -11,18 +13,20 @@ IDLのメモリー上に読み込んだ各種データを **”tplot変数”と
 またTHEMISプロジェクトに合わせて、データファイルをネットワーク越しに自動でdownloadするprocedureが整備された。この恩恵は絶大で、データの在処を人づてに聞いたり、または計算機で検索したり、またそこからデータファイルをダウンロードしてローカルな計算機に整理整頓して置く(つまりDB化)という作業、さらにそこからデータを読み出すプログラムを自作するなど、データ解析にはいつも付きまとっていた一連の作業からユーザーを解放してくれる。
 
 ## インストールのやり方
-TDAS を使うには、TDAS本体のインストールだけでなく、最近ではCDF形式のデータファイルを読み込むための修正パッチを適用する必要がある。さらに地球磁気圏・電離圏のデータを取り扱う場合には、便利な座標変換・磁力線トレースライブラリを収録した IDL_GEOPACK モジュールを一緒にインストールした方がよい。
+SPEDAS を使うには、SPEDAS本体のインストールだけでなく、最近ではCDF形式のデータファイルを読み込むための修正パッチを適用する必要がある。さらに地球磁気圏・電離圏のデータを取り扱う場合には、便利な座標変換・磁力線トレースライブラリを収録した IDL_GEOPACK モジュールを一緒にインストールした方がよい。
 
-### TDAS本体のインストール
+### SPEDAS本体のインストール
 
-TDASは単なるIDL procedure群なので、IDL ver.6.3以降が動くWindows PC, Mac, Linux, Sunなら、どの環境でも動かすことができる。TDASには公式版(半年～1年に1回リリースされる安定版)と開発版(bleeding edgeと呼ばれる。ほぼ毎日更新)の２種類がある。それぞれ、
-* 公式版: [http://themis.ssl.berkeley.edu/data/themis/socware/](http://themis.ssl.berkeley.edu/data/themis/socware/) の tdas_?_?? というフォルダ
-* 開発版: [http://themis.ssl.berkeley.edu/data/themis/socware/bleeding_edge/](http://themis.ssl.berkeley.edu/data/themis/socware/bleeding_edge/)のthmsw_r????_yyyy-mm-dd.zip
-　日付が最新のものが最も新しいバージョン
+SPEDASは単なるIDL procedure群なので、IDL ver.6.3以降が動くWindows PC, Mac, Linux, Sunなら、どの環境でも動かすことができる。SPEDASには公式版(半年～1年に1回リリースされる安定版)と開発版(bleeding edgeと呼ばれる。ほぼ毎日更新)の２種類がある。それぞれ、
+* 公式版: [http://themis.ssl.berkeley.edu/software.shtml]
+(http://themis.ssl.berkeley.edu/data/themis/socware/) の spedas_?_?? というフォルダ
+* 開発版: [http://themis.ssl.berkeley.edu/data/themis/socware/bleeding_edge/](http://themis.ssl.berkeley.edu/data/themis/socware/bleeding_edge/)のspdsw_r?????_yyyy-mm-dd.zip
+　日付が最新のものが最も新しいバージョン。単にそこにあるspdsw_latest.zip (その時点での最新版)をダウンロードしてもいい。
+ちなみに同じ場所に置いてあるsslgen_r?????_yyyy-mm-dd.zip はspdsw_r?????_yyyy-mm-ddの中のgeneralディレクトリのみを抜き出したもの。具体的にはTDASのCUIコマンド群である。
 
-開発版は最新のライブラリが収録されるが、デバッグが十分されていないこともある。初心者は公式版をインストールした方がいいだろう。ただしVan Allen Probes (VAP)のデータを解析したい場合は、VAPデータ用のプログラムが日々更新されている開発版を使うようにし、さらに定期的に最新のものに入れ替える方がいいだろう。
+開発版(bleeding edge)は最新のライブラリが収録されるが、デバッグが十分されていないこともある。初心者は公式版をインストールした方がいいだろう。ただしVan Allen Probes (VAP)やMAVENデータを解析したい場合は、プログラムが日々更新されている開発版を使うようにし、さらに定期的に最新のものに入れ替える方がいいだろう。
 
-公式版をインストールする場合、上記の tdas_?_?? (?_?? の部分がバージョン番号)というフォルダのうち一番新しいものインストールする。2013年9月現在、最新は tdas_8_00　となっている。 tdas_?_??.zip をダウンロードして、自分のPC上の適当なディレクトリ・フォルダの中で解凍する。解凍すると出てくる **idl** というディレクトリ以下が **再帰的に(つまりその下のサブディレクトリが全て)含まれるようにコマンド検索パスを設定** するだけ。コマンド検索パスはUnix版およびMac版IDLの場合は IDL_PATH という環境変数にディレクトリパスを書くことで設定するが、Windows版の場合はスタートメニューの中のIDLフォルダにあるIDL Workbench を起動し、[ウィンドウ]→[設定]→[IDL]→[パス] のところのIDLパスとして上記の **idl** フォルダを指定する。
+公式版をインストールする場合、上記の spedas_?_?? (?_?? の部分がバージョン番号)というフォルダのうち一番新しいものインストールする。2014年9月現在、最新は spedas_1_00　となっている。 spedas_?_??.zip をダウンロードして、自分のPC上の適当なディレクトリ・フォルダの中で解凍する。解凍すると出てくる **idl** というディレクトリ以下が **再帰的に(つまりその下のサブディレクトリが全て)含まれるようにコマンド検索パスを設定** するだけ。コマンド検索パスはUnix版およびMac版IDLの場合は IDL_PATH という環境変数にディレクトリパスを書くことで設定するが、Windows版の場合はスタートメニューの中のIDLフォルダにあるIDL Workbench を起動し、[ウィンドウ]→[設定]→[IDL]→[パス] のところのIDLパスとして上記の **idl** フォルダを指定する。
 
 その後IDLを起動してから、IDLのプロンプトのところで thm_init (テミス・イニットと呼ばれる)コマンドを実行する。
 
@@ -42,6 +46,8 @@ TDASは単なるIDL procedure群なので、IDL ver.6.3以降が動くWindows PC
 コマンド検索パスは正しく設定されており、そのままTDASを使うことができる。Graphical 
 User Interface (GUI)ツールを使う場合は、 thm_gui コマンドのみを実行してGUIウィンドウ
 を起動すればよい。
+
+開発版をインストールする場合も同様で、zipファイルをダウンロードして適当な場所に解凍して、IDLのコマンド検索パスを通すだけ。
 
 ### CDFファイル読込のための修正パッチの適用
 
