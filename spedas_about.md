@@ -59,6 +59,11 @@ http://ergsc.stelab.nagoya-u.ac.jp/analysis/spedas/index.shtml のERGプラグ�
 * IUGONETプラグイン (UDAS)
 http://www.iugonet.org/software.html
 
+SPEDASのソースの中に idl/projects/erg または idl/projects/iugonet というディレクトリがあるので、その中身を、上記のWebsiteから取得した最新の開発版のプラグイン(zipファイル)を解凍してできるソースコードで置き換えてしまえばよい。
+
+ERG-SCプラグインもIUGONETプラグインも公式版SPEDASよりもずっと頻繁に更新されていくので、こちらも新しいバージョンのプラグインが公開されているかどうか定期的にチェックするとよい。
+
+
 ### CDFファイル読込のための修正パッチの適用
 
 詳細はCDFの本家サイト[http://cdf.gsfc.nasa.gov/html/cdf_patch_for_idl.html](http://cdf.gsfc.nasa.gov/html/cdf_patch_for_idl.html) を参照のこと。特にVAPデータを扱う場合、version 3.4.1 以降のCDF_TT2000 形式の時刻データに対応したバージョンが必須である。
