@@ -175,3 +175,15 @@ tplotコマンドは、tplot変数に"fill_color"属性があると、その属�
 
 ![](https://96482e89-a-62cb3a1a-s-sites.googlegroups.com/site/ergsuperdarn/Home/images/fill_color_example1.PNG?attachauth=ANoY7coyyIhZEXkwztgpaPkrvCsOKLj5DZDT9fBWlZ-uHQUTjY1P0FBgdEN2I_bgz9pHD8f43MM7XzSAckb_-iGKqQU2D6J-0xjJT-BJYoeR1zxTHVfF2xQQWIhdVdYuMVCetZl8naK4ELOzvm7rkdu0WUhpPiWZpFtDYNXP8TIP-JM60DMk1GTRPaMhty2dA2YcIDuwziAPqyGcg3tRZPXWQHjbtSNWrmpCq1CzEuI5uNu9aH9dyvYQGnL3miqJmTtSikMJU_k-&attredirects=0)
 
+## カラーバーを表示させないようにする
+
+tplot変数毎に"no_color_scale" という属性を1 に設定してやればよい。0 に戻せば通常通りカラーバーが表示される。
+
+      IDL> options, 'tha_peir_en_eflux', 'no_color_scale', 1 
+
+
+## カラーバーの位置、太さを変える
+
+"zoffset" という属性に[x0, x1] のような配列を設定することで、tplot変数毎にカラーバーの位置、幅を変えることができる。x0, x1がそれぞれカラーバーの左端, 右端の位置を表しており、x1-x0 が幅になる。通常表示されるカラーバーは[1., 2.] である。x1 の値を3., 4., ... と大きくしていくとカラーバーが太くなる。またx0 の値を小さくすると左端がプロット枠に近づいていく。x0 = 0 で、プロット枠に接して、負の値にするとプロット枠内にはみ出していく。
+
+
