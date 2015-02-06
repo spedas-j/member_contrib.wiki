@@ -1,5 +1,7 @@
 # よく使うprocedure, 関数
 
+[min(), max(), minmax()](http://github.com/)
+
 
 ## min(), max(), minmax()
 
@@ -193,6 +195,5 @@ tplot変数毎に"no_color_scale" という属性を1 に設定してやれば�
 tplotコマンドでスペクトルタイプのtplot変数をプロットする(内部ではspecplot.proが動いている)際に、データ配列に欠損があると、自動的に欠損時間帯が前後のピクセルと同じ色で埋められてしまう。この勝手に埋めてしまう欠損時間幅の最大値を datagap 属性で指定することができる。単位は秒である。
 
       IDL> options, 'sd_hok_vlos_1', 'datagap', 10.      ;10秒以下のギャップは自動的に埋める(10秒以上は塗りつぶさない)
-
 
 
