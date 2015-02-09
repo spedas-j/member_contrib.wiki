@@ -7,18 +7,18 @@
 * [where()](#where)
 * [sort()](#sort)
 * [1つのパネルの中に複数のtplot var.をプロットする](#section1)
-* [プロットの底のmajor ticksの下に軌道などを数値表示する](#プロットの底のmajor-ticksの下に軌道などを数値表示する)
-* [値が単調増加している配列の中から、指定した値を超えない中で最大となる値の配列番号を得るには？ (max()とwhere()を使った常套手段)](#値が単調増加している配列の中から指定した値を超えない中で最大となる値の配列番号を得るには-maxとwhereを使った常套手段)
-* [エラーバー付きのtplot変数をつくるには？](#エラーバー付きのtplot変数をつくるには)
-* [major ticksの時間間隔を自分で設定するには？](#major-ticksの時間間隔を自分で設定するには)
-* [既存のtplot変数名を編集する](#既存のtplot変数名を編集する)
-* [時刻範囲が異なるパネルをスタックして1枚のプロットを作図する](#時刻範囲が異なるパネルをスタックして1枚のプロットを作図する)
-* [パネルのy軸の間隔を調整する](#パネルのy軸の間隔を調整する)
-* [パネル毎に異なるカラーテーブルをを使って描画する](#パネル毎に異なるカラーテーブルをを使って描画する)
-* [fill_color属性の使い方](#fill_color属性の使い方)
-* [カラーバーを表示させないようにする](#カラーバーを表示させないようにする)
-* [カラーバーの位置、太さを変える](#カラーバーの位置太さを変える)
-* [スペクトルプロットでのデータ欠損埋めの制御 (datagap)](#スペクトルプロットでのデータ欠損埋めの制御-datagap)
+* [プロットの底のmajor ticksの下に軌道などを数値表示する](#section2)
+* [値が単調増加している配列の中から、指定した値を超えない中で最大となる値の配列番号を得るには？ (max()とwhere()を使った常套手段)](#section3)
+* [エラーバー付きのtplot変数をつくるには？](#section4)
+* [major ticksの時間間隔を自分で設定するには？](#section5)
+* [既存のtplot変数名を編集する](#section6)
+* [時刻範囲が異なるパネルをスタックして1枚のプロットを作図する](#section7)
+* [パネルのy軸の間隔を調整する](#section8)
+* [パネル毎に異なるカラーテーブルをを使って描画する](#section9)
+* [fill_color属性の使い方](#section10)
+* [カラーバーを表示させないようにする](#section11)
+* [カラーバーの位置、太さを変える](#section12)
+* [スペクトルプロットでのデータ欠損埋めの制御 (datagap)](#section13)
 
 
 ## min(), max(), minmax()
@@ -86,7 +86,7 @@ store_dataで複数のtplot var.を1つにまとめたtplot var.を作ってtplo
 	     2 tha_peer_density
 	THEMIS> store_data, 'dens', data=tnames([1,2], /index)
 
-## プロットの底のmajor ticksの下に軌道などを数値表示する
+##<a name="section2"></a> プロットの底のmajor ticksの下に軌道などを数値表示する
 
 表示したい値が入ったtplot var.を var_label に指定する。特に指定しなくても時刻と日付は一番下に表示される。
 
@@ -96,7 +96,7 @@ store_dataで複数のtplot var.を1つにまとめたtplot var.を作ってtplo
 	    tplot_options, var_label=var_label_str 
 	    tplot
 
-## 値が単調増加している配列の中から、指定した値を超えない中で最大となる値の配列番号を得るには？ (max()とwhere()を使った常套手段)
+##<a name="section3"></a> 値が単調増加している配列の中から、指定した値を超えない中で最大となる値の配列番号を得るには？ (max()とwhere()を使った常套手段)
 
 例えばエネルギーbinのような配列から、該当binの番号を計算したりするのに使う方法。
 
@@ -109,7 +109,7 @@ store_dataで複数のtplot var.を1つにまとめたtplot var.を作ってtplo
 	IDL> print, Ene_bnd[idx]
 	  10.0000
 
-## エラーバー付きのtplot変数をつくるには？
+##<a name="section4"></a> エラーバー付きのtplot変数をつくるには？
 
 例えば，エラーバーに対応するデータ配列が準備できていた場合，store_dataするときに以下のように書くとエラーバー付きのplotが描画できる。
 
@@ -120,7 +120,7 @@ store_dataで複数のtplot var.を1つにまとめたtplot var.を作ってtplo
 
 今のところ，yに対応する配列が単純な1次元配列の場合にうまく描画できることは原が確認しました。速度や磁場など3成分あるような場合，うまくいくがどうかは確認していませんので，どなたか確認されましたら，適宜編集して下さい。
 
-## major ticksの時間間隔を自分で設定するには？
+##<a name="section5"></a> major ticksの時間間隔を自分で設定するには？
 
 tplotで描画するときmajor tickの間隔を設定したい場合，tplot_optionsによって設定が可能である。
 
@@ -135,7 +135,7 @@ tplotで描画するときmajor tickの間隔を設定したい場合，tplot_op
 例えば↑で横軸(つまり時間軸)に最低10 ticks描画されるようになる。時刻の区切りによっては、12　ticksになったりする。あくまで最低数しか指定できないようである。
  
 
-## 既存のtplot変数名を編集する
+##<a name="section6"></a> 既存のtplot変数名を編集する
 
 tplot変数名を変更したいときには，store_dataのnewnameキーワードを使えばよい。例えばtplot変数名を'oldname'から'newname'に変更したい場合，
 
@@ -145,7 +145,7 @@ tplot変数名を変更したいときには，store_dataのnewnameキーワー�
 
 また，既存のtplot変数を削除したい場合，store_dataのdeleteキーワードを使えばよい。
 
-## 時刻範囲が異なるパネルをスタックして1枚のプロットを作図する
+##<a name="section7"></a> 時刻範囲が異なるパネルをスタックして1枚のプロットを作図する
 
 timespanで時刻範囲を指定→tplot_options,'region'でウィンドウ内でのプロット範囲を指定→tplot, /oplot → 時刻範囲・プロット範囲を変えて繰り返し、で作図することができる。
 
@@ -160,14 +160,14 @@ timespanで時刻範囲を指定→tplot_options,'region'でウィンドウ内�
 
 これでウィンドウの上半分に2001-01-01から2001-01-30までのプロット、下半分に2001-01-31から2001-03-01までのプロットを描画できる。
 
-## パネルのy軸の間隔を調整する
+##<a name="section8"></a> パネルのy軸の間隔を調整する
 
 以下のように書けばよい。ただし'ytickinterval'では調整することができないので，注意すること。
 
 	THEMIS> options, 'tplot変数', 'yticks', **
 	THEMIS> options, 'tplot変数', 'yminor', **
 
-## パネル毎に異なるカラーテーブルをを使って描画する
+##<a name="section9"></a> パネル毎に異なるカラーテーブルをを使って描画する
 
 各tplot変数に color_table 属性を options で指定してやればよい。
 
@@ -179,7 +179,7 @@ timespanで時刻範囲を指定→tplot_options,'region'でウィンドウ内�
 
 内部でloadct2 を実行しているため 43 より大きい数字を指定するとエラーになってしまう。SuperDARNデータプロットの例など、改造版のloadct を使う場合は、tplot.pro の中でloadct2 を実行している部分を自分が使うloadct (ERG-SC pluginを使っている場合loadct_sd)に書き変えておく必要がある。
 
-## fill_color属性の使い方
+##<a name="section10"></a> fill_color属性の使い方
 
 tplotコマンドは、tplot変数に"fill_color"属性があると、その属性値の色を使って単色上塗りをすることができる。この機能はSuperDARNデータをプロットする際に地上散乱エコーを灰色で塗り潰すために使われている。またほかの使い方として、例えば粒子のエネルギースペクトルのうちあるflux値以下の値を黒く塗り潰す、ようなことにも使える。(以下はTHEMIS/ESAデータを使った例)
 
@@ -195,20 +195,20 @@ tplotコマンドは、tplot変数に"fill_color"属性があると、その属�
 
 ![](https://96482e89-a-62cb3a1a-s-sites.googlegroups.com/site/ergsuperdarn/Home/images/fill_color_example1.PNG?attachauth=ANoY7coyyIhZEXkwztgpaPkrvCsOKLj5DZDT9fBWlZ-uHQUTjY1P0FBgdEN2I_bgz9pHD8f43MM7XzSAckb_-iGKqQU2D6J-0xjJT-BJYoeR1zxTHVfF2xQQWIhdVdYuMVCetZl8naK4ELOzvm7rkdu0WUhpPiWZpFtDYNXP8TIP-JM60DMk1GTRPaMhty2dA2YcIDuwziAPqyGcg3tRZPXWQHjbtSNWrmpCq1CzEuI5uNu9aH9dyvYQGnL3miqJmTtSikMJU_k-&attredirects=0)
 
-## カラーバーを表示させないようにする
+##<a name="section11"></a> カラーバーを表示させないようにする
 
 tplot変数毎に"no_color_scale" という属性を1 に設定してやればよい。0 に戻せば通常通りカラーバーが表示される。
 
       IDL> options, 'tha_peir_en_eflux', 'no_color_scale', 1 
 
 
-## カラーバーの位置、太さを変える
+##<a name="section12"></a> カラーバーの位置、太さを変える
 
 "zoffset" という属性に[x0, x1] のような配列を設定することで、tplot変数毎にカラーバーの横方向の位置、横幅を変えることができる。x0, x1がそれぞれカラーバーの左端, 右端の位置を表しており、x1-x0 が幅になる。通常表示されるカラーバーは[1., 2.] である。x1 の値を3., 4., ... と大きくしていくとカラーバーが太くなる。またx0 の値を小さくすると左端がプロット枠に近づいていく。x0 = 0 で、プロット枠に接して、負の値にするとプロット枠内にはみ出していく。
 
       IDL> options, 'sd_hok_vlos_1', 'zoffset', [1., 3.]    ;カラーバーの横幅が倍になる
 
-## スペクトルプロットでのデータ欠損埋めの制御 (datagap) 
+##<a name="section13"></a> スペクトルプロットでのデータ欠損埋めの制御 (datagap) 
 
 tplotコマンドでスペクトルタイプのtplot変数をプロットする(内部ではspecplot.proが動いている)際に、データ配列に欠損があると、自動的に欠損時間帯が前後のピクセルと同じ色で埋められてしまう。この勝手に埋めてしまう欠損時間幅の最大値を datagap 属性で指定することができる。単位は秒である。
 
