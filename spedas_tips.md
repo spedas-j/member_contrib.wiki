@@ -71,7 +71,7 @@ min(), max()は以下のように使うことができる。
 
 # IDL, TDAS の便利ワザ, tips など
 
-##<a name="section1"> 1つのパネルの中に複数のtplot var.をプロットする
+## 1つのパネルの中に複数のtplot var.をプロットする{#section1}
 
 store_dataで複数のtplot var.を1つにまとめたtplot var.を作ってtplotに渡す。
 
