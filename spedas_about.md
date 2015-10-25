@@ -199,6 +199,10 @@ d はX, Yという2つの要素を持つ構造体になる。粒子スペクト�
 
 例えば時刻N個分の30 energy channelのエネルギースペクトルデータの場合、d.x はN個の1次元配列、d.y はN×30の2次元配列となり、d.vもN×30の2次元配列となる。
 
+またtplot変数の中の時刻配列およびデータ配列をIDLの配列(以下の例ではtime, var)として直接取り出すこともできる。
+
+    get_data, 'tplot_var', time, var 
+
 ### IDL上の変数・配列から新たなtplot変数を生成する:   store_dataコマンド
 
     store_data, ’tplot_var’, data=d      (tplot_var は新しいtplot変数の名前を指す文字列)
