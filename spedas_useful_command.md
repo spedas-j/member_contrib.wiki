@@ -132,7 +132,11 @@ tplot_saveはtplot変数の中身をファイルにセーブする。Tplot_resto
 
     tplot_restore, filename=’thd_esa.tplot’  
 
-tplot変数を指定しないでtplot_saveを実行すると、IDLメモリー上にある全てのtplot変数をセーブする。
+また同じtplot変数名だが異なる時刻範囲が保存されたtplot saveファイルを一度にリストアすることができる(appendキーワード)。
+
+    tplot_restore, file=[ 'thd_esa_20141101.tplot', 'thd_esa_20141102.tplot' ], /append
+
+tplot変数を指定しないでtplot_saveを実行すると、IDLメモリー上にある全てのtplot変数をセーブしようとするので注意。
 
 ## tplot_ascii
 
