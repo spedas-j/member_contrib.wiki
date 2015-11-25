@@ -26,7 +26,7 @@
 * [popen,  pclose](#popen--pclose)
 * [makepng](#makepng)
 * [cdf2tplot](#cdf2tplot)
-* [split_vec](#split_vec)
+* [split_vec, join_vec](#split_vec, join_vec)
 * [clean_spikes](#clean_spikes)
 * [tinterpol_mxn](#tinterpol_mxn)
 * [time_average](#time_average)
@@ -260,13 +260,17 @@ Common Data Format (CDF)ファイルを読み込んで、時間変動する変�
 
 # データ解析に有用なprocedure, 関数
 
-## split_vec
+## split_vec, join_vec
 
 ベクトル量がデータとして入っているtplot var. に対して、成分ごとに別々のtplot var.を作って代入する。
 
 	Ex) split_vec, ‘tha_fgm_gsm’   ;;磁場データを成分分解
 	->	tha_fgm_gsm_x, tha_fgm_gsm_y, tha_fgm_gsm_z が生成される
 
+またsplit_vecの反対で、同じ型のデータを持つtplot変数のデータ配列を１つにまとめて新しいtplot変数にする join_vec というコマンドもある。
+
+     IDL> join_vec, 'tha_fgm_gsm_'+[ 'x', 'y', 'z' ], 'tha_fgm_gsm_new'
+ 
 
 ## clean_spikes
 
