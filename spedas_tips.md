@@ -21,6 +21,8 @@
 * [カラーバーの位置、太さを変える](#section12)
 * [プロットとかカラーバーの目盛りを外側に描画する](#colorbartickdraw)
 * [スペクトルプロットでのデータ欠損埋めの制御 (datagap)](#section13)
+* [プロットパネルの右端に別のY軸(Y2軸)を表示する](#y2axis)
+
 
 
 ## min(), max(), minmax()
@@ -242,7 +244,7 @@ tplotコマンドでスペクトルタイプのtplot変数をプロットする(
 
 ##<a name="y2axis"></a> プロットパネルの右側に別のY軸を表示する
 
-optionsコマンドを使って、あるtplot変数に**axis**属性を追加することで可能。これはtplot (mplot)の中でIDL標準の **axis** procedureを実行するようになっており、axis属性にはaxis procedureに与える引数・キーワードを構造体で与える。
+optionsコマンドを使って、あるtplot変数に**axis**属性を追加することで可能。これはtplot (mplot)の中でIDL標準の **axis** procedureを実行することによって実現しており、axis属性にはaxis procedureに与える引数・キーワードを構造体で与える。
 
       IDL> tplot_names
       1 gmag_bx
