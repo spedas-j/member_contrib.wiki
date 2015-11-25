@@ -9,7 +9,7 @@
 * [omni_hro_load](#omni_hro_load)
 * [time_double(),  time_string()](#time_double--time_string)
 * [time_struct()](#time_struct)
-* [CDF_TT2000形式の時刻の変換について (メモ)](#cdf_tt2000%E5%BD%A2%E5%BC%8F%E3%81%AE%E6%99%82%E5%88%BB%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E5%8F%96%E3%82%8A%E6%89%B1%E3%81%84-%E3%83%A1%E3%83%A2)
+* [CDF_TT2000形式の時刻データの取り扱いについて (メモ)](#cdf_tt2000_memo)
 * [tplot_save,  tplot_restore](#tplot_save--tplot_restore)
 * [tplot_ascii](#tplot_ascii)
 * [add_data  (ex, add_data, 'data1', 'data2', newname='data3' )](#add_data--ex-add_data-data1-data2-newnamedata3-)
@@ -123,18 +123,18 @@ time_double()などで計算される倍精度小数Unix timeやTDAS標準の文
 
 変換処理はベクトル化されており、引数に配列を与えることもでき、高速に動く。TDASの時刻形式からyear, …, secなどの日時を求めたり、データ解析でよく使われる **day of year** (上記のtime構造体の DOY) や **second of day** (同 SOD) を計算するのにも使われる。
 
-## CDF_TT2000形式の時刻データの取り扱い (メモ)
+##<a name="cdf_tt2000_memo"></a> CDF_TT2000形式の時刻データの取り扱い (メモ)
 
-Van Allen Probes衛星より、CDFデータフォーマットの新しい時刻形式であるCDF_TT2000形式が採用され始めた。この実体は、64ビット整数(LONG64)でJ2000.0 (2000-01-01/12:00:00 TT) からのnanosecond換算での経過時間によって時刻を表したものである。またIDL用の最新バージョンのCDF dynamic link moduleをインストールすることで、leap secondの補正にも対応する。 
+Van Allen Probes衛星より、CDFデータフォーマットの新しい時刻形式である**CDF_TT2000**形式が採用され始めた。この実体は、64ビット整数(LONG64)でJ2000.0 (2000-01-01/12:00:00 TT) からのnanosecond換算での経過時間によって時刻を表したものである。またIDL用の最新バージョンのCDF dynamic link moduleをインストールすることで、leap secondの補正にも対応する。 
 
-CDF_TT2000形式の時刻をUnix time に変換するには、time_double()にTT2000キーワードをセットすればよい。また変換を行う前にcdf_leap_second_init を実行することで、最新のleap second table をNASA/CDFサイトからダウンロードした上で必要な環境変数の設定が自動的に行われる。
+CDF_TT2000形式の時刻をUnix time に変換するには、time_double()に**TT2000キーワード**をセットすればよい。また変換を行う前にcdf_leap_second_init を実行することで、最新のleap second table をNASA/CDFサイトからダウンロードした上で必要な環境変数の設定が自動的に行われる。
 
     IDL> cdf_leap_second_init 
     IDL> unix_time = time_double( tt2000_time, /TT2000 ) 
 
 なおtime_string(), time_struct() は直接CDF_TT2000形式からの変換に対応していないので、まずtime_double() でUnix timeに変換した後で、これらの関数に渡すようにする。
 
-また、独自にCDFファイルを生成する時など、逆に通常の時刻形式からCDF_TT2000形式に変換したい場合は、cdf_tt2000 コマンドを用いる。
+また、独自にCDFファイルを生成する時など、逆に通常の時刻形式からCDF_TT2000形式に変換したい場合は、"cdf_tt2000" コマンドを用いる。
 
     2014-03-17/12:00:00 UTC を変換するには
     IDL> cdf_tt2000, tt2000_time, 2014, 3, 17, 12, 0, 0, /compute_epoch 
