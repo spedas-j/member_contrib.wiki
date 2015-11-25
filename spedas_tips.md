@@ -9,6 +9,7 @@
 * [1つのパネルの中に複数のtplot var.をプロットする](#section1)
 * [プロットの底のmajor ticksの下に軌道などを数値表示する](#section2)
 * [値が単調増加している配列の中から、指定した値を超えない中で最大となる値の配列番号を得るには？ (max()とwhere()を使った常套手段)](#section3)
+* [変数・配列が定義されているかを調べるには？](#check-var)
 * [エラーバー付きのtplot変数をつくるには？](#section4)
 * [tplotでプロットした時刻範囲を知る](#timerange)
 * [major ticksの時間間隔を自分で設定するには？](#section5)
@@ -112,6 +113,15 @@ store_dataで複数のtplot var.を1つにまとめたtplot var.を作ってtplo
 	    6
 	IDL> print, Ene_bnd[idx]
 	  10.0000
+
+##<a name="check-var"></a> 変数・配列が定義されているかを調べるには？
+
+変数や配列が定義されているかを調べる関数としては keyword_set() があるが、これは変数・配列が定義されていても中身がゼロだと「未定義(=0)」を返してしまう。このため、procedure,functionに渡されるキーワードをチェックするのに使用すると思わぬバグを招く可能性がある。それを避けるためには、n_elements()やsize() を使うとよい。
+ 
+    変数A が定義されているかをチェックするには、
+    IDL> if n_elements( A ) ne 0 then print, 'A is defined!'
+    IDL> if size( A, /type ) ne 0 then print, 'A is defined!'
+
 
 ##<a name="section4"></a> エラーバー付きのtplot変数をつくるには？
 
@@ -255,5 +265,4 @@ optionsコマンドを使って、あるtplot変数に**axis**属性を追加す
       IDL> tplot, 'gmag_combinded'
 
 上記の例では、multi tplot変数 `gmag_combined` をプロットする際に、プロットパネルの右端に [-1, 1] の範囲のY2軸を描画している。ystyle=9 はプロットパネルの右側のY軸を描画しないようにするためで、そうしないと元々のY軸にY2軸を重ね描きすることになり見難くなる。axis属性に与える構造体については、AXIS procedureのマニュアルを参照のこと。同様の方法でX2軸やZ2軸を描画することもできるはず。
-
 
