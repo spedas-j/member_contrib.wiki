@@ -9,6 +9,7 @@
 * [omni_hro_load](#omni_hro_load)
 * [time_double(),  time_string()](#time_double--time_string)
 * [time_struct()](#time_struct)
+* [CDF_TT2000形式の時刻の変換について (メモ)](#cdf_tt2000%E5%BD%A2%E5%BC%8F%E3%81%AE%E6%99%82%E5%88%BB%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E5%8F%96%E3%82%8A%E6%89%B1%E3%81%84-%E3%83%A1%E3%83%A2)
 * [tplot_save,  tplot_restore](#tplot_save--tplot_restore)
 * [tplot_ascii](#tplot_ascii)
 * [add_data  (ex, add_data, 'data1', 'data2', newname='data3' )](#add_data--ex-add_data-data1-data2-newnamedata3-)
@@ -122,7 +123,7 @@ time_double()などで計算される倍精度小数Unix timeやTDAS標準の文
 
 変換処理はベクトル化されており、引数に配列を与えることもでき、高速に動く。TDASの時刻形式からyear, …, secなどの日時を求めたり、データ解析でよく使われる **day of year** (上記のtime構造体の DOY) や **second of day** (同 SOD) を計算するのにも使われる。
 
-## TT2000形式の時刻データの取り扱い (メモ)
+## CDF_TT2000形式の時刻データの取り扱い (メモ)
 
 Van Allen Probes衛星より、CDFデータフォーマットの新しい時刻形式であるCDF_TT2000形式が採用され始めた。この実体は、64ビット整数(LONG64)でJ2000.0 (2000-01-01/12:00:00 TT) からのnanosecond換算での経過時間によって時刻を表したものである。またIDL用の最新バージョンのCDF dynamic link moduleをインストールすることで、leap secondの補正にも対応する。 
 
