@@ -244,7 +244,7 @@ tplotコマンドでスペクトルタイプのtplot変数をプロットする(
 
 ##<a name="y2axis"></a> プロットパネルの右側に別のY軸を表示する
 
-optionsコマンドを使って、あるtplot変数に**axis**属性を追加することで可能。これはtplot (mplot)の中でIDL標準の **axis** procedureを実行することによって実現しており、axis属性にはaxis procedureに与える引数・キーワードを構造体で与える。
+optionsコマンドを使って、あるtplot変数に**axis**属性を追加することで可能。これはtplot (mplot)の中でIDL標準の **AXIS** procedureを実行することによって実現しており、axis属性にはAXIS procedureに与える引数・キーワードを構造体で与える。
 
       IDL> tplot_names
       1 gmag_bx
@@ -254,5 +254,6 @@ optionsコマンドを使って、あるtplot変数に**axis**属性を追加す
       IDL> store_data, 'gmag_combined', data=[ 'gmag_bx', 'gmag_bx_div_bt' ] 
       IDL> tplot, 'gmag_combinded'
 
-上記の例では、multi tplot変数 `gmag_combined` をプロットする際に、プロットパネルの右端に [-1, 1] の範囲のY2軸を描画している。ystyle=9 はプロットパネルの右側のY軸を描画しないようにするためで、そうしないと元々のY軸にY2軸を重ね描きすることになり見難くなる。
+上記の例では、multi tplot変数 `gmag_combined` をプロットする際に、プロットパネルの右端に [-1, 1] の範囲のY2軸を描画している。ystyle=9 はプロットパネルの右側のY軸を描画しないようにするためで、そうしないと元々のY軸にY2軸を重ね描きすることになり見難くなる。axis属性に与える構造体については、AXIS procedureのマニュアルを参照のこと。同様の方法でX2軸やZ2軸を描画することもできるはず。
+
 
