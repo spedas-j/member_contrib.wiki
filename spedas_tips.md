@@ -238,3 +238,19 @@ tplotで作図するプロット全てのtick長を変える場合はtplot_optio
 tplotコマンドでスペクトルタイプのtplot変数をプロットする(内部ではspecplot.proが動いている)際に、データ配列に欠損があると、自動的に欠損時間帯が前後のピクセルと同じ色で埋められてしまう。この勝手に埋めてしまう欠損時間幅の最大値を datagap 属性で指定することができる。単位は秒である。なお線プロットでもこの属性は有効なので、tdegap等でNaN埋めしなくてもデータギャップをスキップして描画できる。
 
       IDL> options, 'sd_hok_vlos_1', 'datagap', 10.      ;10秒以下のギャップは自動的に埋める(10秒以上は塗りつぶさない)
+
+
+##<a name="y2axis"></a> プロットパネルの右側に別のY軸を表示する
+
+optionsコマンドを使って、あるtplot変数に**axis**属性を追加することで可能。これはtplot (mplot)の中でIDL標準の **axis** procedureを実行するようになっており、axis属性にはaxis procedureに与える引数・キーワードを構造体で与える。
+
+      IDL> tplot_names
+      1 gmag_bx
+      2 gmag_bx_div_bt
+      IDL> options, 'gmag_bx_div_bt', axis={yaxis:1, yrange:[-1, 1], ystyle:1} 
+      IDL> options, 'gmag_bx', 'ystyle', 9 
+      IDL> store_data, 'gmag_combined', data=[ 'gmag_bx', 'gmag_bx_div_bt' ] 
+      IDL> tplot, 'gmag_combinded'
+
+上記の例では、multi tplot変数 `gmag_combined` をプロットする際に、プロットパネルの右端に [-1, 1] の範囲のY2軸を描画している。ystyle=9 はプロットパネルの右側のY軸を描画しないようにするためで、そうしないと元々のY軸にY2軸を重ね描きすることになり見難くなる。
+
