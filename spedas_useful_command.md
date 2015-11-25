@@ -82,11 +82,12 @@ TDASを使っていると、tplot変数の中の時刻表記に使う倍精度�
 
 ## time_double(),  time_string()
 
-`time_double()` はTDASでの標準的な日時の表現である、倍精度小数で表したUnix time、つまり”1970年1月1日00:00:00 UTからの積算秒数を倍精度小数であらわしたもの” に変換する関数。普通は ’YYYY-MM-DD/hh:mm:ss’ のような文字列を引数とするが、time_struct()で生成されるTDASのtime構造体も引数にとることができる。ベクトル化されているので、時刻文字列を配列で与えると、それぞれについて計算を行い、結果を同じ数の配列で返す。
+`time_double()` はTDASでの標準的な日時の表現である、倍精度小数で表したUnix time、つまり”1970年1月1日00:00:00 UT (1970-01-01/00:00:00 TAI)からの積算秒数を倍精度小数であらわしたもの” に変換する関数。普通は ’YYYY-MM-DD/hh:mm:ss’ のような文字列を引数とするが、time_struct()で生成されるTDASのtime構造体も引数にとることができる。ベクトル化されているので、時刻文字列を配列で与えると、それぞれについて計算を行い、結果を同じ数の配列で返す。またEPOCHキーワードをセットすると、入力値としてCDF_EPOCH形式を取ることもできる。
 
 	例) 
-	dblt = time_double( ‘2008-02-02/16:30:00’ ) 
-        dblt = time_double( ['2008-02-02/00:00','2008-02-02/12:00'] ) 
+	unix_time = time_double( ‘2008-02-02/16:30:00’ ) 
+        unix_time = time_double( ['2008-02-02/00:00','2008-02-02/12:00'] ) 
+        unix_time = time_double( cdf_epoch_time, /epoch )
 
 time_string() は上記のtime_double()が吐く倍精度小数のUnix time、またはtime_struct()関数が吐くtime構造体を入力として、実際の日時を表す文字列(例えばYYYY-MM-DD/hh:mm:ss) を返す関数。文字列のフォーマットはTFORMAT keywordで明示的に指定することもできる。
 
@@ -120,6 +121,26 @@ time_double()などで計算される倍精度小数Unix timeやTDAS標準の文
 	  TDIFF           INT              0         ; hours from UTC
 
 変換処理はベクトル化されており、引数に配列を与えることもでき、高速に動く。TDASの時刻形式からyear, …, secなどの日時を求めたり、データ解析でよく使われる **day of year** (上記のtime構造体の DOY) や **second of day** (同 SOD) を計算するのにも使われる。
+
+## TT2000形式の時刻データの取り扱い (メモ)
+
+Van Allen Probes衛星より、CDFデータフォーマットの新しい時刻形式であるCDF_TT2000形式が採用され始めた。この実体は、64ビット整数(LONG64)でJ2000.0 (2000-01-01/12:00:00 TT) からのnanosecond換算での経過時間によって時刻を表したものである。またIDL用の最新バージョンのCDF dynamic link moduleをインストールすることで、leap secondの補正にも対応する。 
+
+CDF_TT2000形式の時刻をUnix time に変換するには、time_double()にTT2000キーワードをセットすればよい。また変換を行う前にcdf_leap_second_init を実行することで、最新のleap second table をNASA/CDFサイトからダウンロードした上で必要な環境変数の設定が自動的に行われる。
+
+    IDL> cdf_leap_second_init 
+    IDL> unix_time = time_double( tt2000_time, /TT2000 ) 
+
+なおtime_string(), time_struct() は直接CDF_TT2000形式からの変換に対応していないので、まずtime_double() でUnix timeに変換した後で、これらの関数に渡すようにする。
+
+また、独自にCDFファイルを生成する時など、逆に通常の時刻形式からCDF_TT2000形式に変換したい場合は、cdf_tt2000 コマンドを用いる。
+
+    2014-03-17/12:00:00 UTC を変換するには
+    IDL> cdf_tt2000, tt2000_time, 2014, 3, 17, 12, 0, 0, /compute_epoch 
+
+    逆変換するにはbreakdown_epochキーワードを使う
+    IDL> cdf_tt2000, tt2000_time, yyyy, mm, dd, hr, min, sec, msec, nsec, /breakdown_epoch 
+
 
 # tplot変数の表示、読み込み、書き出しに関するprocedure, 関数
 
