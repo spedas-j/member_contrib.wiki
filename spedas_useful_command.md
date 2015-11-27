@@ -444,7 +444,7 @@ scatter plotを描画する。２つのtplot変数を与え、1つ目が横軸�
 
 ## tdpwrspc,  wav_data
 
-どちらもtplot変数を引数にとり、tplot変数内の時系列データのdynamic spectrumを計算し、newname keywordで指定される新しい名前のtplot変数に結果を格納する。ただし前者はFFT、後者はWavelet変換を用いる。wav_dataのみ、trange keywordで求めたい時間幅を与える必要がある。そうしないと5000点を超えるデータの場合、マウスクリックで時間幅を指定させられることになる（仕様？）。
+どちらもtplot変数を引数にとり、tplot変数内の時系列データのdynamic 周波数spectrumを計算し、newname keywordで指定される新しい名前のtplot変数に結果を格納する。ただし前者はFFT、後者はWavelet変換を用いる。wav_dataのみ、trange keywordで求めたい時間幅を与える必要がある。そうしないと5000点を超えるデータの場合、マウスクリックで時間幅を指定させられることになる（仕様？）。
 
 	Ex) 
 	split_vec, ‘thg_mag_fsmi’
@@ -454,6 +454,12 @@ scatter plotを描画する。２つのtplot変数を与え、1つ目が横軸�
 	trange = time_double(‘2004-09-10/00:00’)+[0.,86400.]
 	;; 2004-09-10 00:00 &#8211; 2004-09-11 00:00の範囲をwavelet変換
 	       ;; 結果のdynamic spectrumはthg_mag_fsmi_x_wv_powというtplot変数に格納
+
+どちらも歯抜けの無い時間間隔が均一なデータを入力として与える必要がある。歯抜けはないものの途中でデータ点の時間間隔が変わってしまっているデータを与える場合、tdpwrspc ではnbox, nshift キーワードを明示的に指定すればその箱幅・シフトでdynamic spectrumを計算してくれる。
+
+    IDL> tdpwrspc, 'thg_mag_fsmi_x', nbox=512, nshift=256 
+
+tdpwrspc は実際にはdpwrspc に処理を投げているので、周波数スペクトル計算の詳細についてはdpwrspc の中身を参照する。
 
 ## tkm2re
 
