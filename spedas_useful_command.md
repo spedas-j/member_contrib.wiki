@@ -213,10 +213,13 @@ Timespanは時間幅を指定する。ここで指定した時間幅はthm_load_
 
 ## tlimit
 
-tplotで表示されたプロットの任意の点を２つ左クリックすることで、その2点で挟まれた時間幅で再プロットする。インタラクティブにプロットの時間幅を変えたい場合に非常に便利。
+tplotで表示されたプロットの任意の点を開始時間、終了時間の順で左クリックを行うことで、その2点で挟まれた時間幅で再プロットする。インタラクティブにプロットの時間幅を変えたい場合に非常に便利。
+
 	Ex) 	tlimit      ;; マウスクリックで指定した時間幅のプロットにする
 		tlimit, /last  ;; １つ前の時間幅に戻す
 		tlimit, /full   ;; timespanで指定されている全時間幅に戻す
+
+開始時間を左クリックした後でそれ以前の時間を左クリックするとtlimit, /lastと同じ動作をする。この機能を利用するとわざわざtlimit, /lastを使わずにtlimitとマウスクリックのみで拡大縮小を繰り返すことが可能になる。
 
 MacOSではこのtlimitでのマウスクリックがうまく動かないことがある。workaround がTDASのクリックリファレンスに載っている。 [http://themis.ssl.berkeley.edu/downloads/THEMIS_Software_Users_Quick_Reference_Guide_v8_00.pdf](http://themis.ssl.berkeley.edu/downloads/THEMIS_Software_Users_Quick_Reference_Guide_v8_00.pdf)
 
