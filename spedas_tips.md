@@ -165,7 +165,7 @@ tplot変数名を変更したいときには，store_dataのnewnameキーワー�
 
 上記のように入力すればよい。'oldname'の部分はtplot変数名を文字列で入力しなくても，そのtplot変数に割り当てられたindex番号を使用してもよい。
 
-また，既存のtplot変数を削除したい場合，store_dataのdeleteキーワードを使えばよい。
+この際，'newname'が既に使用中であると上書きに失敗するので，その場合は'newname'という名前のtplot変数を削除しておく必要がある。既存のtplot変数を削除したい場合，store_dataのdeleteキーワードを使えばよい。
 
 ##<a name="section7"></a> 時刻範囲が異なるパネルをスタックして1枚のプロットを作図する
 
