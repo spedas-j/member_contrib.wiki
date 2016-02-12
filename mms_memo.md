@@ -1,5 +1,10 @@
 # MMS衛星のデータ、データ解析に関する1口メモ
 
+### 20160212 (北村): 
+* SPEDAS bleeding_edgeのmms_pgs_make_fac.proのバグが修正されてmms_part_products.proを用いてGyro-tも正常にプロット可能に。(実はTHEMIS用のthm_pgs_make_fac.proも同じバグがあって、今までGyro-tが正常にプロットできていなかった模様。)
+* Level-2のfpiデータでは大文字と小文字が混在していたtplot変数名が小文字のみに揃えられると思われる。
+* 磁力計データはafgとdfgがあるが、キャリブレーション等で相互に使用されているので学会の予稿や論文には単にfluxgate magnetometer (fgm)と書くことが推奨されている。
+
 ### 20160205 (北村): 
 * Level-2のfpiバーストデータはGRL用に限ってリクエストを受付中。(締め切り2/9午前2時)
 * Level-2のfpiデータでは衛星電位の影響が考慮される。
