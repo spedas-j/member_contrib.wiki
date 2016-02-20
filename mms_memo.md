@@ -1,8 +1,22 @@
 # MMS衛星のデータ、データ解析に関する1口メモ
 
+FPI Release Notes (要パスワード)
+https://lasp.colorado.edu/galaxy/display/mms/FPI+Release+Notes
+
+### 20160220 (北村):
+* GRL用にFPIのLevel-2の内部向け公開が開始。
+* FPIのLevel-2はモーメントデータが更に改善されています。(詳細はリリースノートに)
+* 衛星電位の影響や光電子の影響もかなり除去済。
+* FPIのLevel-2データでは変数名が小文字になっただけでなく、変数名もいろいろと変更あり。
+* サンプルプログラムは来週あたりにLevel-2に対応予定。
+* 変数名の変更に伴いSPEDASに新たなバグが複数発生。
+* Level-1bやQLの使用にもトラブルが発生したが、r20071でかなり対応された模様。
+* FPIデータの座標変換にバグが発生中で対応依頼中。
+* FPIのLevel-2関連のスペクトル描き等についてはSPEDAS側に対応依頼中。
+
 ### 20160212 (北村): 
 * SPEDAS bleeding_edgeのmms_pgs_make_fac.proのバグが修正されてmms_part_products.proを用いてGyro-tも正常にプロット可能に。(実はTHEMIS用のthm_pgs_make_fac.proも同じバグがあって、今までGyro-tが正常にプロットできていなかった模様。)
-* Level-2のfpiデータでは大文字と小文字が混在していたtplot変数名が小文字のみに揃えられると思われる。
+* FPIのLevel-2データでは大文字と小文字が混在していたtplot変数名が小文字のみに揃えられると思われる。
 * 磁力計データはafgとdfgがあるが、キャリブレーション等で相互に使用されているので学会の予稿や論文には単にfluxgate magnetometer (fgm)と書くことが推奨されている。
 
 ### 20160205 (北村): 
