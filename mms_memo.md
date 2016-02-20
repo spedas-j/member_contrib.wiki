@@ -1,5 +1,7 @@
 # MMS衛星のデータ、データ解析に関する1口メモ
 
+Fields Release Notes (要パスワード)
+https://lasp.colorado.edu/galaxy/display/mms/Fields+Release+Notes#FieldsReleaseNotes-CautionsforallFieldsProducts:
 FPI Release Notes (要パスワード)
 https://lasp.colorado.edu/galaxy/display/mms/FPI+Release+Notes
 
