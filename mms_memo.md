@@ -6,9 +6,13 @@ https://lasp.colorado.edu/galaxy/display/mms/Fields+Release+Notes#FieldsReleaseN
 FPI Release Notes (要パスワード)
 https://lasp.colorado.edu/galaxy/display/mms/FPI+Release+Notes
 
+### 20160223 (北村):
+* FPIのLevel-2データのロードの際にエラーが出るケースがありましたが、SPEDAS bleeding_edgeのr20103で対応済。
+* FPIのバーストデータのモーメントを取り扱う一部のサンプルプロシージャをLevel-2に対応。(データセンターにあればLevel-2を自動で使用。)
+
 ### 20160220 (北村):
 * GRL用にFPIのLevel-2の内部向け公開が開始。
-* FPIのLevel-2はモーメントデータが更に改善されています。(詳細はリリースノートに)
+* FPIのLevel-2はモーメントデータが更に改善。(詳細はリリースノートに)
 * 衛星電位の影響や光電子の影響もかなり除去済。
 * FPIのLevel-2データでは変数名が小文字になっただけでなく、変数名もいろいろと変更あり。
 * サンプルプログラムは来週あたりにLevel-2に対応予定。
