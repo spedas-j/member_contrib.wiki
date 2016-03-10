@@ -6,6 +6,14 @@ https://lasp.colorado.edu/galaxy/display/mms/Fields+Release+Notes#FieldsReleaseN
 FPI Release Notes (要パスワード)
 https://lasp.colorado.edu/galaxy/display/mms/FPI+Release+Notes
 
+### 20160310 (北村):
+* 現在は1/31までLevel-2が公開されていますが、今後しばらくは月数回程度の頻度でデータの追加の模様。
+* 磁場データのLevel-2はinstrument='fgm'です。dfgとafgを合わせて1つのデータとしてLevel-2としてを公開。
+* 磁場データに含まれている軌道情報は公式ではないので、mms_load_stateでロードされるmec_srvy_l2_ephts04dの中に入っているものを使用。
+* サンプルプロシージャは対応準備中。
+* SPEDASのbleeding_edgeでログイン情報を入力しなくてもLevel-2データのダウンロードができるようになりつつあり。
+* GRLのMMS特集号の締め切りが4/15に延期。
+
 ### 20160223 (北村):
 * FPIのLevel-2データのロードの際にエラーが出るケースがありましたが、SPEDAS bleeding_edgeのr20103で対応済。
 * FPIのバーストデータのモーメントを取り扱う一部のサンプルプロシージャをLevel-2に対応。(データセンターにあればLevel-2を自動で使用。)
