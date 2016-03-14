@@ -6,6 +6,11 @@ https://lasp.colorado.edu/galaxy/display/mms/Fields+Release+Notes#FieldsReleaseN
 FPI Release Notes (要パスワード)
 https://lasp.colorado.edu/galaxy/display/mms/FPI+Release+Notes
 
+### 20160314 (北村):
+* 衛星の姿勢データの読み出しが不調で、修正依頼中。
+* Save credentialsにチェックを入れないと頻繁にログインを求められる問題が発生中で、状況を問い合わせ中。
+* 公開データだけしか見ない方(usernameやpasswordを持っていない方)はusernameとpasswordを聞かれたら空欄のままでSave credentialsにチェックを入れOKするとそれ以降は公開データのみを自動的に見に行くように設定される。
+
 ### 20160310 (北村):
 * 現在は1/31までLevel-2が公開されていますが、今後しばらくは月数回程度の頻度でデータの追加の模様。
 * 磁場データのLevel-2はinstrument='fgm'です。dfgとafgを合わせて1つのデータとしてLevel-2としてを公開。
