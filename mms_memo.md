@@ -7,6 +7,10 @@ FPI Release Notes (要パスワード)
 https://lasp.colorado.edu/galaxy/display/mms/FPI+Release+Notes
 
 ### 20160314 (北村):
+* 衛星の姿勢データの読み出しの不調、ログインの問題はbleeding_edge最新版(r20449)で解消。
+* 磁場データに含まれている軌道情報から、mms_load_mecでロードされる軌道情報を使用するように移行作業中。
+
+### 20160314 (北村):
 * 衛星の姿勢データの読み出しが不調で、修正依頼中。
 * Save credentialsにチェックを入れないと頻繁にログインを求められる問題が発生中で、状況を問い合わせ中。
 * 公開データだけしか見ない方(usernameやpasswordを持っていない方)はusernameとpasswordを聞かれたら空欄のままでSave credentialsにチェックを入れOKするとそれ以降は公開データのみを自動的に見に行くように設定される。
