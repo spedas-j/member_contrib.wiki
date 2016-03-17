@@ -6,6 +6,11 @@ https://lasp.colorado.edu/galaxy/display/mms/Fields+Release+Notes#FieldsReleaseN
 FPI Release Notes (要パスワード)
 https://lasp.colorado.edu/galaxy/display/mms/FPI+Release+Notes
 
+### 20160317 (北村):
+* bleeding_edge最新版(r20481)で公開データへのアクセスが安定。
+* FPI、FGM、EDPのLevel-2への対応のためにサンプルプログラムを大幅更新。
+* HPCAは一通りのデータの公開準備が整ったところでLevel-2へ対応予定。
+
 ### 20160314 (北村):
 * 衛星の姿勢データの読み出しの不調、ログインの問題はbleeding_edge最新版(r20449)で解消。
 * 磁場データに含まれている軌道情報から、mms_load_mecでロードされる軌道情報を使用するように移行作業中。
