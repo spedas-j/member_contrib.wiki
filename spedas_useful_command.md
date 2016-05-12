@@ -447,7 +447,7 @@ scatter plotを描画する。２つのtplot変数を与え、1つ目が横軸�
 
 ## tdpwrspc,  wav_data
 
-どちらもtplot変数を引数にとり、tplot変数内の時系列データのdynamic 周波数spectrumを計算し、newname keywordで指定される新しい名前のtplot変数に結果を格納する。ただし前者はFFT、後者はWavelet変換を用いる。wav_dataのみ、trange keywordで求めたい時間幅を与える必要がある。そうしないと5000点を超えるデータの場合、マウスクリックで時間幅を指定させられることになる（仕様？）。
+どちらもtplot変数を引数にとり、tplot変数内の時系列データのdynamic 周波数spectrumを計算し、newname keywordで指定される新しい名前のtplot変数に結果を格納する。ただし前者はFFT、後者はWavelet変換を用いる。wav_dataのみ、trange keywordで求めたい時間幅を与えるか、maxpoints keywordで最大の点数を指定する必要がある。そうしないとデータ点数が多い場合、マウスクリックで時間幅を指定させられることになる。maxpoints=2l^22などど非常に大きな値を指定しておくとメモリがいっぱいになる点数までは時間幅を指定せずとも計算を行ってくれる。
 
 	Ex) 
 	split_vec, ‘thg_mag_fsmi’
