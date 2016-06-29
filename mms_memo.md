@@ -7,7 +7,7 @@ FPI Release Notes (要パスワード)
 https://lasp.colorado.edu/galaxy/display/mms/FPI+Release+Notes
 
 ### 20160629 (北村):
-* GEMでのMMS関連プロシージャの講習会の資料(http://spedas.org/mms/mms_gem_2016.pdf)。
+* GEMでのMMS関連プロシージャの講習会の資料([http://spedas.org/mms/mms_gem_2016.pdf](http://spedas.org/mms/mms_gem_2016.pdf))。
 
 ### 20160317 (北村):
 * bleeding_edge最新版(r20481)で公開データへのアクセスが安定。
