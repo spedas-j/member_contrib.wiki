@@ -219,7 +219,7 @@ tplotで表示されたプロットの任意の点を開始時間、終了時間
 		tlimit, /last  ;; １つ前の時間幅に戻す
 		tlimit, /full   ;; timespanで指定されている全時間幅に戻す
 
-開始時間を左クリックした後でそれ以前の時間を左クリックするとtlimit, /lastと同じ動作をする。この機能を利用するとわざわざtlimit, /lastを使わずにtlimitとマウスクリックのみで拡大縮小を繰り返すことが可能になる。
+開始時間を左クリックした後でそれ以前の時間を左クリックするとtlimit, /lastと同じ動作をする。また、開始時間を左側の余白(現在のプロットの開始時刻より左)、終了時間を右側の余白(現在のプロットの開始時刻より右)で順にそれぞれ左クリックすると、tlimit, /fullと同じ動作をする。これら機能を利用するとわざわざtlimit, /lastや/fullを使わずにtlimitとマウスクリックのみでプロットの時間幅の拡大縮小を繰り返すことが可能になる。
 
 MacOSではこのtlimitでのマウスクリックがうまく動かないことがある。workaround がTDASのクリックリファレンスに載っている。 [http://themis.ssl.berkeley.edu/downloads/THEMIS_Software_Users_Quick_Reference_Guide_v8_00.pdf](http://themis.ssl.berkeley.edu/downloads/THEMIS_Software_Users_Quick_Reference_Guide_v8_00.pdf)
 
