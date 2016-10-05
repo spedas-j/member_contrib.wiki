@@ -16,6 +16,7 @@
 * [既存のtplot変数名を編集する](#section6)
 * [時刻範囲が異なるパネルをスタックして1枚のプロットを作図する](#section7)
 * [パネルのy軸の間隔を調整する](#section8)
+* [パネルの縦幅、隙間の幅を調整する](#panel_size)
 * [パネル毎に異なるカラーテーブルをを使って描画する](#section9)
 * [fill_color属性の使い方](#section10)
 * [カラーバーを表示させないようにする](#section11)
@@ -116,11 +117,12 @@ store_dataで複数のtplot var.を1つにまとめたtplot var.を作ってtplo
 
 ##<a name="check-var"></a> 変数・配列が定義されているかを調べるには？
 
-変数や配列が定義されているかを調べる関数としては keyword_set() があるが、これは変数・配列が定義されていても中身がゼロだと「未定義(=0)」を返してしまう。このため、procedure,functionに渡されるキーワードをチェックするのに使用すると思わぬバグを招く可能性がある。それを避けるためには、n_elements()やsize() を使うとよい。
+変数や配列が定義されているかを調べる関数としては keyword_set() があるが、これは変数・配列が定義されていても中身がゼロだと「未定義(=0)」を返してしまう。このため、procedure,functionに渡されるキーワードをチェックするのに使用すると思わぬバグを招く可能性がある。それを避けるためには、n_elements()やsize() を使うとよい。最近では、定義されていないことを調べるundefined()という関数も使われる。
  
     変数A が定義されているかをチェックするには、
     IDL> if n_elements( A ) ne 0 then print, 'A is defined!'
     IDL> if size( A, /type ) ne 0 then print, 'A is defined!'
+    IDL> if ~undefined( A ) then print, 'A is defined!'
 
 
 ##<a name="section4"></a> エラーバー付きのtplot変数をつくるには？
@@ -188,6 +190,20 @@ timespanで時刻範囲を指定→tplot_options,'region'でウィンドウ内�
 
 	THEMIS> options, 'tplot変数', 'yticks', **
 	THEMIS> options, 'tplot変数', 'yminor', **
+
+##<a name="panel_size"></a> パネルの縦幅、隙間の幅を調整する
+
+tplotでプロットされる各パネルの相対的な縦幅は panel_size という属性で調整できる。例えば、以下の例では、tvar1とtvar2のプロットパネルの縦幅の比が1:2 になるように描画される。
+
+        IDL> tplot_names
+        1 tvar1
+        2 tvar2
+        IDL> options, 'tvar1', panel_size = 1.0
+        IDL> options, 'tvar2', panel_size = 2.0 
+        IDL> tplot, [ 'tvar1', 'tvar2' ] 
+
+すぐ上下のパネルとの隙間の大きさは tplot_options, 'ygap', 1.0 のようにygap 属性を指定することで変えることができる。0 - 1の間の値を指定することができ、1.0 にするとデフォルトの間隔、0.0にすると隙間を無くすことができる。またこのygap には配列を与えることができ、例えば[1,0,1,1] を設定すると上から1番目と2番目のパネルのみが隙間なくくっつき、2-3番目、3-4番目のパネル間は通常の間隔になる。
+
 
 ##<a name="section9"></a> パネル毎に異なるカラーテーブルをを使って描画する
 
