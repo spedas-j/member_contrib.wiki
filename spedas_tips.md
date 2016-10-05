@@ -23,7 +23,7 @@
 * [プロットとかカラーバーの目盛りを外側に描画する](#colorbartickdraw)
 * [スペクトルプロットでのデータ欠損埋めの制御 (datagap)](#section13)
 * [プロットパネルの右端に別のY軸(Y2軸)を表示する](#y2axis)
-
+* [tplotを実行した時に特定の時刻に縦線を表示する](#timebar)
 
 
 ## min(), max(), minmax()
@@ -265,4 +265,17 @@ optionsコマンドを使って、あるtplot変数に**axis**属性を追加す
       IDL> tplot, 'gmag_combinded'
 
 上記の例では、multi tplot変数 `gmag_combined` をプロットする際に、プロットパネルの右端に [-1, 1] の範囲のY2軸を描画している。ystyle=9 はプロットパネルの右側のY軸を描画しないようにするためで、そうしないと元々のY軸にY2軸を重ね描きすることになり見難くなる。axis属性に与える構造体については、AXIS procedureのマニュアルを参照のこと。同様の方法でX2軸やZ2軸を描画することもできるはず。
+
+
+##<a name="timebar"></a> tplotを実行した時に特定の時刻に縦線を表示する
+
+tplotでプロットをした後にtimebarコマンドで特定時刻を示す縦線を追加することができるが、tplotを実行する度に毎回同じ縦線を表示させたい場合は、tplot_optionsでtimebarという属性を設定することでできる。以下で、gmag_event_time が縦軸を表示させたい時刻を示すtplot変数。通常のtplot変数のように、X,Yメンバーを持った構造体から作成する。そのうちXメンバーの時刻のみが縦線を引く際に参照され、Yメンバーに入っている配列は無視される。
+
+      IDL> tplot_names
+      1 gmag_bx 
+      2 gmag_event_time
+      IDL> tplot_options, 'timebar', 'gmag_event_time' 
+      IDL> tplot, 'gmag_bx' 
+
+
 
