@@ -12,6 +12,7 @@
 * [値が単調増加している配列の中から、指定した値を超えない中で最大となる値の配列番号を得るには？ (max()とwhere()を使った常套手段)](#section3)
 * [変数・配列が定義されているかを調べるには？](#check-var)
 * [エラーバー付きのtplot変数をつくるには？](#section4)
+* [正負両方の値を含むデータを対数プロットする (mplot_symlog)](#mplot_symlog)
 * [tplotでプロットした時刻範囲を知る](#timerange)
 * [major ticksの時間間隔を自分で設定するには？](#section5)
 * [既存のtplot変数名を編集する](#section6)
@@ -144,6 +145,15 @@ store_dataで複数のtplot var.を1つにまとめたtplot var.を作ってtplo
 入れればよい。
 
 今のところ，yに対応する配列が単純な1次元配列の場合にうまく描画できることは原が確認しました。速度や磁場など3成分あるような場合，うまくいくがどうかは確認していませんので，どなたか確認されましたら，適宜編集して下さい。
+
+##<a name="mplot_symlog"></a> 正負両方の値を含むデータを対数プロットする (mplot_symlog)
+
+正負両方の値を持ち、かつ値が桁で変わるようなデータを縦軸linearでプロットすると、小さい桁での値の変化が潰れて見えなくなる。そこでこのmplot_symlog を使うと、正負で対称な対数プロットを描画できる。通常tplot_routine属性として特定のtplot変数に設定しておく。
+
+         IDL> options, 'tvar1', tplot_routine = 'mplot_symlog' 
+
+!(https://pbs.twimg.com/media/CtfKfxxUIAARh9y.jpg)
+
 
 ##<a name="timerange"></a> tplotでプロットした時刻範囲を得る
 
