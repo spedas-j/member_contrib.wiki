@@ -152,7 +152,7 @@ store_dataで複数のtplot var.を1つにまとめたtplot var.を作ってtplo
 
          IDL> options, 'tvar1', tplot_routine = 'mplot_symlog' 
 
-!(https://pbs.twimg.com/media/CtfKfxxUIAARh9y.jpg)
+![](https://pbs.twimg.com/media/CtfKfxxUIAARh9y.jpg)
 
 
 ##<a name="timerange"></a> tplotでプロットした時刻範囲を得る
