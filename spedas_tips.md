@@ -6,6 +6,7 @@
 * [n_elements()](#n_elements)
 * [where()](#where)
 * [sort()](#sort)
+* [compare_struct()](#compare_struct)
 * [1つのパネルの中に複数のtplot var.をプロットする](#section1)
 * [プロットの底のmajor ticksの下に軌道などを数値表示する](#section2)
 * [値が単調増加している配列の中から、指定した値を超えない中で最大となる値の配列番号を得るには？ (max()とwhere()を使った常套手段)](#section3)
@@ -76,6 +77,11 @@ min(), max()は以下のように使うことができる。
 	IDL> print, arr[ idx ]
 	10 20 30 40 50 60 70 80
 
+## compare_struct()
+
+compare_struct()を使って、2つの構造体が同じメンバー及びメンバーの値を持っているか(つまり２つの構造体が完全に同一か)を調べることができる。同一の場合は１，異なる場合は０を返す。
+
+        IDL> if compare_struct( struc1, struc2 ) eq 1 then print, 'they are identical!'
 
 # IDL, SPEDAS の便利ワザ, tips など
 
