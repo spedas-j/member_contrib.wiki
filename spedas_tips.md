@@ -148,7 +148,7 @@ store_dataで複数のtplot var.を1つにまとめたtplot var.を作ってtplo
 
 ##<a name="mplot_symlog"></a> 正負両方の値を含むデータを対数プロットする (mplot_symlog)
 
-正負両方の値を持ち、かつ値が桁で変わるようなデータを縦軸linearでプロットすると、小さい桁での値の変化が潰れて見えなくなる。そこでこのmplot_symlog を使うと、正負で対称な対数プロットを描画できる。通常tplot_routine属性として特定のtplot変数に設定しておく。
+正負両方の値を持ち、かつ値が桁で変わるようなデータを縦軸linearでプロットすると、小さい桁での値の変化が潰れて見えなくなるし、そもそも負の値があると対数プロットができない。そこでこのmplot_symlog を使うと、正負で対称な対数プロットを描画できる(下図の３番目)。通常はtplot_routine属性として特定のtplot変数に設定しておき、tplotでプロットした時にこのプロットルーチンが内部で動作するようにする。
 
          IDL> options, 'tvar1', tplot_routine = 'mplot_symlog' 
 
