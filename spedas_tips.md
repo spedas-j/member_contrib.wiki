@@ -29,7 +29,7 @@
 * [プロットパネルの右端に別のY軸(Y2軸)を表示する](#y2axis)
 * [tplotを実行した時に特定の時刻に縦線を表示する](#timebar)
 * [thm_initで色指定を再度行う](#thminit) 
-* [[z-bufferの簡単な使い方](#zbuffer)
+* [z-bufferの簡単な使い方](#zbuffer)
 
 
 ## min(), max(), minmax()
