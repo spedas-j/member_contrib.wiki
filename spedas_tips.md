@@ -325,8 +325,10 @@ tplotでプロットをした後にtimebarコマンドで特定時刻を示す�
 ##<a name="thminit"></a> thm_initで色指定を再度行う
 
 通常IDLセッション起動直後にthm_init を実行することで、!themisシステム変数及びカラーテーブル・foreground/backgroundカラー等の色指定を行うが、これを後で再度実行したい場合は、resetキーワードを付けて実行する。
+
     IDL> thm_init, /reset 
 もし上記の色指定だけを行いたい場合は、spd_graphic_config のみを実行すればよい。
+
     IDL> spd_graphic_config 
 
 
