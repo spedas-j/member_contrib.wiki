@@ -328,9 +328,10 @@ tplotでプロットをした後にtimebarコマンドで特定時刻を示す�
 通常IDLセッション起動直後にthm_init を実行することで、!themisシステム変数及びカラーテーブル・foreground/backgroundカラー等の色指定を行うが、これを後で再度実行したい場合は、resetキーワードを付けて実行する。
 
     IDL> thm_init, /reset 
-もし上記の色指定だけを行いたい場合は、spd_graphics_config のみを実行すればよい。
+もし上記の色指定だけを行いたい場合は、spd_graphics_config のみを実行すればよい。ただしこのコマンドはかなり最近のバージョン(2016-10-06版)のSPEDAS bleeding edgeから集録されており、それ以前はthm_graphic_config という名前だった。古いバージョンのSPEDASを使っている人はこのthm_graphics_config を代わりに実行すればよい。
 
     IDL> spd_graphics_config 
+    IDL> thm_graphics_config 
 
 ##<a name="zbuffer"></a> z-bufferの簡単な使い方
 
