@@ -28,6 +28,7 @@
 * [スペクトルプロットでのデータ欠損埋めの制御 (datagap)](#section13)
 * [プロットパネルの右端に別のY軸(Y2軸)を表示する](#y2axis)
 * [tplotを実行した時に特定の時刻に縦線を表示する](#timebar)
+* [thm_initで色指定を再度行う](#thminit) 
 
 
 ## min(), max(), minmax()
@@ -320,6 +321,14 @@ tplotでプロットをした後にtimebarコマンドで特定時刻を示す�
       2 gmag_event_time
       IDL> tplot_options, 'timebar', 'gmag_event_time' 
       IDL> tplot, 'gmag_bx' 
+
+##<a name="thminit"></a> thm_initで色指定を再度行う
+
+通常IDLセッション起動直後にthm_init を実行することで、!themisシステム変数及びカラーテーブル・foreground/backgroundカラー等の色指定を行うが、これを後で再度実行したい場合は、resetキーワードを付けて実行する。
+    IDL> thm_init, /reset 
+もし上記の色指定だけを行いたい場合は、spd_graphic_config のみを実行すればよい。
+    IDL> spd_graphic_config 
+
 
 
 
