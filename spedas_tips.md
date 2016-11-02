@@ -29,6 +29,7 @@
 * [プロットパネルの右端に別のY軸(Y2軸)を表示する](#y2axis)
 * [tplotを実行した時に特定の時刻に縦線を表示する](#timebar)
 * [thm_initで色指定を再度行う](#thminit) 
+* [[z-bufferの簡単な使い方](#zbuffer)
 
 
 ## min(), max(), minmax()
@@ -327,9 +328,31 @@ tplotでプロットをした後にtimebarコマンドで特定時刻を示す�
 通常IDLセッション起動直後にthm_init を実行することで、!themisシステム変数及びカラーテーブル・foreground/backgroundカラー等の色指定を行うが、これを後で再度実行したい場合は、resetキーワードを付けて実行する。
 
     IDL> thm_init, /reset 
-もし上記の色指定だけを行いたい場合は、spd_graphic_config のみを実行すればよい。
+もし上記の色指定だけを行いたい場合は、spd_graphics_config のみを実行すればよい。
 
-    IDL> spd_graphic_config 
+    IDL> spd_graphics_config 
+
+##<a name="zbuffer"></a> z-bufferの簡単な使い方
+
+z-bufferは仮想的な出力デバイスで、set_plot, 'z'と指定することで、プロット等でウィンドウに描画されたピクセル情報がメモリー上にビットマップとして格納される。バックグランドのshellスクリプトでプロットを自動作成する等、X-window出力が使えない環境でプロットを行う場合に使用すると便利である。以下、z-bufferを使ってプロットを画像ファイルに保存するためのサンプルコマンドを示す。
+
+    cur_dev = !d.name  ;現在のデバイス名、色の深さの設定を保存しておく。
+    device, get_decomposed=cur_decomp 
+
+    set_plot, 'z'    ;出力先にz-bufferを指定
+    device, set_resolution=[640,480]    ;仮想ウィンドウのサイズを指定。未指定だと640x480 になる。
+    spd_graphics_config   ;tplot系を使う場合の色指定。毎回初期化する必要有り。
+    tplot, "xxxxxxx"   ;通常と同様にプロットコマンドを実行。複数も可。
+    makepng, 'test', /no_expose   ;上記のプロットコマンド(群)の結果をtest.pngファイルに保存
+    
+    img = tvrd()   ;z-buffer上に描画された絵をピクセルデータ配列として保存する(後で使いたい場合のみ)
+
+    set_plot, cur_dev    ;直前の出力デバイス、色の深さの設定を復帰させる
+    device, decomposed=cur_decomp 
+
+
+
+    
 
 
 
