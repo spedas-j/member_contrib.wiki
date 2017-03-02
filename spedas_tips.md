@@ -30,6 +30,7 @@
 * [tplotを実行した時に特定の時刻に縦線を表示する](#timebar)
 * [thm_initで色指定を再度行う](#thminit) 
 * [z-bufferの簡単な使い方](#zbuffer)
+* [ylim+マウスクリックで直感的にY軸範囲を変える](#ylim)
 
 
 ## min(), max(), minmax()
