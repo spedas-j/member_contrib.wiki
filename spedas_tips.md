@@ -248,7 +248,7 @@ tplotで描画されるプロットパネルの右端にラベルを付けるに
 
 内部でloadct2 を実行しているため 43 より大きい数字を指定するとエラーになってしまう。SuperDARNデータプロットの例など、改造版のloadct を使う場合は、tplot.pro の中でloadct2 を実行している部分を自分が使うloadct (ERG-SC pluginを使っている場合loadct_sd)に書き変えておく必要がある。
 
-##<a name="section10"></a> fill_color属性の使い方
+## <a name="section10"></a> fill_color属性の使い方
 
 tplotコマンドは、tplot変数に"fill_color"属性があると、その属性値の色を使って単色上塗りをすることができる。この機能はSuperDARNデータをプロットする際に地上散乱エコーを灰色で塗り潰すために使われている。またほかの使い方として、例えば粒子のエネルギースペクトルのうちあるflux値以下の値を黒く塗り潰す、ようなことにも使える。(以下はTHEMIS/ESAデータを使った例)
 
@@ -264,7 +264,7 @@ tplotコマンドは、tplot変数に"fill_color"属性があると、その属�
 
 ![](https://96482e89-a-62cb3a1a-s-sites.googlegroups.com/site/ergsuperdarn/Home/images/fill_color_example1.PNG?attachauth=ANoY7coyyIhZEXkwztgpaPkrvCsOKLj5DZDT9fBWlZ-uHQUTjY1P0FBgdEN2I_bgz9pHD8f43MM7XzSAckb_-iGKqQU2D6J-0xjJT-BJYoeR1zxTHVfF2xQQWIhdVdYuMVCetZl8naK4ELOzvm7rkdu0WUhpPiWZpFtDYNXP8TIP-JM60DMk1GTRPaMhty2dA2YcIDuwziAPqyGcg3tRZPXWQHjbtSNWrmpCq1CzEuI5uNu9aH9dyvYQGnL3miqJmTtSikMJU_k-&attredirects=0)
 
-##<a name="section11"></a> カラーバーを表示させないようにする
+## <a name="section11"></a> カラーバーを表示させないようにする
 
 tplot変数毎に"no_color_scale" という属性を1 に設定してやればよい。0 に戻せば通常通りカラーバーが表示される。
 
@@ -277,7 +277,7 @@ tplot変数毎に"no_color_scale" という属性を1 に設定してやれば�
 
       IDL> options, 'sd_hok_vlos_1', 'zoffset', [1., 3.]    ;カラーバーの横幅が倍になる
 
-##<a name="colorbartickdraw"></a> プロットやカラーバーの目盛り(tick)を外側に描画するには？
+## <a name="colorbartickdraw"></a> プロットやカラーバーの目盛り(tick)を外側に描画するには？
 
 IDLのPLOTコマンドに与えるキーワードの１つ[x,y,z]ticklen の値を変えると、プロットのX,Y,Z軸目盛り(tick)の長さや描画する場所(プロットの内側 or 外側)を変更することができる。正の値だとプロットの内側、負の値だとプロットの外側にtickを描画し、値の絶対値がtickの長さになる。この長さはnormal座標で与えるので、0 だと長さゼロ(つまり描画しない)、1 だとプロットのそれぞれの軸方向の幅、0.5 だとその半分、などとなる。通常のプロットのX,Y軸 tickの長さは[x,y]ticklen = +0.02~+0.05 くらいである。
 
@@ -292,14 +292,14 @@ tplotで作図するプロット全てのtick長を変える場合はtplot_optio
 のようにすればよい。このようにすれば、指定したtplot変数のみにこのtickの描画設定が反映される。
 
 
-##<a name="section13"></a> スペクトルプロットでのデータ欠損埋めの制御 (datagap) 
+## <a name="section13"></a> スペクトルプロットでのデータ欠損埋めの制御 (datagap) 
 
 tplotコマンドでスペクトルタイプのtplot変数をプロットする(内部ではspecplot.proが動いている)際に、データ配列に欠損があると、自動的に欠損時間帯が前後のピクセルと同じ色で埋められてしまう。この勝手に埋めてしまう欠損時間幅の最大値を datagap 属性で指定することができる。単位は秒である。なお線プロットでもこの属性は有効なので、tdegap等でNaN埋めしなくてもデータギャップをスキップして描画できる。
 
       IDL> options, 'sd_hok_vlos_1', 'datagap', 10.      ;10秒以下のギャップは自動的に埋める(10秒以上は塗りつぶさない)
 
 
-##<a name="y2axis"></a> プロットパネルの右側に別のY軸を表示する
+## <a name="y2axis"></a> プロットパネルの右側に別のY軸を表示する
 
 optionsコマンドを使って、あるtplot変数に**axis**属性を追加することで可能。これはtplot (mplot)の中でIDL標準の **AXIS** procedureを実行することによって実現しており、axis属性にはAXIS procedureに与える引数・キーワードを構造体で与える。
 
@@ -314,7 +314,7 @@ optionsコマンドを使って、あるtplot変数に**axis**属性を追加す
 上記の例では、multi tplot変数 `gmag_combined` をプロットする際に、プロットパネルの右端に [-1, 1] の範囲のY2軸を描画している。ystyle=9 はプロットパネルの右側のY軸を描画しないようにするためで、そうしないと元々のY軸にY2軸を重ね描きすることになり見難くなる。axis属性に与える構造体については、AXIS procedureのマニュアルを参照のこと。同様の方法でX2軸やZ2軸を描画することもできるはず。
 
 
-##<a name="timebar"></a> tplotを実行した時に特定の時刻に縦線を表示する
+## <a name="timebar"></a> tplotを実行した時に特定の時刻に縦線を表示する
 
 tplotでプロットをした後にtimebarコマンドで特定時刻を示す縦線を追加することができるが、tplotを実行する度に毎回同じ縦線を表示させたい場合は、tplot_optionsでtimebarという属性を設定することでできる。以下で、gmag_event_time が縦軸を表示させたい時刻を示すtplot変数。通常のtplot変数のように、X,Yメンバーを持った構造体から作成する。そのうちXメンバーの時刻のみが縦線を引く際に参照され、Yメンバーに入っている配列は無視される。
 
@@ -324,7 +324,7 @@ tplotでプロットをした後にtimebarコマンドで特定時刻を示す�
       IDL> tplot_options, 'timebar', 'gmag_event_time' 
       IDL> tplot, 'gmag_bx' 
 
-##<a name="thminit"></a> thm_initで色指定を再度行う
+## <a name="thminit"></a> thm_initで色指定を再度行う
 
 通常IDLセッション起動直後にthm_init を実行することで、!themisシステム変数及びカラーテーブル・foreground/backgroundカラー等の色指定を行うが、これを後で再度実行したい場合は、resetキーワードを付けて実行する。
 
@@ -334,7 +334,7 @@ tplotでプロットをした後にtimebarコマンドで特定時刻を示す�
     IDL> spd_graphics_config 
     IDL> thm_graphics_config 
 
-##<a name="zbuffer"></a> z-bufferの簡単な使い方
+## <a name="zbuffer"></a> z-bufferの簡単な使い方
 
 z-bufferは仮想的な出力デバイスで、set_plot, 'z'と指定することで、プロット等でウィンドウに描画されたピクセル情報がメモリー上にビットマップとして格納される。バックグランドのshellスクリプトでプロットを自動作成する等、X-window出力が使えない環境でプロットを行う場合に使用すると便利である。以下、z-bufferを使ってプロットを画像ファイルに保存するためのサンプルコマンドを示す。
 
@@ -352,7 +352,7 @@ z-bufferは仮想的な出力デバイスで、set_plot, 'z'と指定するこ�
     set_plot, cur_dev    ;直前の出力デバイス、色の深さの設定を復帰させる
     device, decomposed=cur_decomp 
 
-##<a name="ylim"></a> ylim + マウスクリック
+## <a name="ylim"></a> ylim + マウスクリック
 
 tplotでスタックプロットを出している状態で引数無しで ylim を実行すると、プロット上にカーソルが現れる。その状態で、スタックプロット中のあるパネル内で２点を左クリック、右クリックとすると、２点クリックしたY軸の上下限の値を使ってそのパネルの元データであるtplot変数にylimが実行される。つまりその直後にtplotを実行すると、Y軸範囲が変わったプロットが作成される。
 
