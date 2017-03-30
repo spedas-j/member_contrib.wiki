@@ -90,7 +90,7 @@ compare_struct()を使って、2つの構造体が同じメンバー及びメン
 
 # IDL, SPEDAS の便利ワザ, tips など
 
-##<a name="section1"></a> 1つのパネルの中に複数のtplot var.をプロットする
+## <a name="section1"></a> 1つのパネルの中に複数のtplot var.をプロットする
 
 store_dataで複数のtplot var.を1つにまとめたtplot var.を作ってtplotに渡す。
 
@@ -105,7 +105,7 @@ store_dataで複数のtplot var.を1つにまとめたtplot var.を作ってtplo
 	     2 tha_peer_density
 	THEMIS> store_data, 'dens', data=tnames([1,2], /index)
 
-##<a name="section2"></a> プロットの底のmajor ticksの下に軌道などを数値表示する
+## <a name="section2"></a> プロットの底のmajor ticksの下に軌道などを数値表示する
 
 表示したい値が入ったtplot var.を var_label に指定する。特に指定しなくても時刻と日付は一番下に表示される。
 
@@ -115,7 +115,7 @@ store_dataで複数のtplot var.を1つにまとめたtplot var.を作ってtplo
 	    tplot_options, var_label=var_label_str 
 	    tplot
 
-##<a name="section3"></a> 値が単調増加している配列の中から、指定した値を超えない中で最大となる値の配列番号を得るには？ (max()とwhere()を使った常套手段)
+## <a name="section3"></a> 値が単調増加している配列の中から、指定した値を超えない中で最大となる値の配列番号を得るには？ (max()とwhere()を使った常套手段)
 
 例えばエネルギーbinのような配列から、該当binの番号を計算したりするのに使う方法。
 
@@ -128,7 +128,7 @@ store_dataで複数のtplot var.を1つにまとめたtplot var.を作ってtplo
 	IDL> print, Ene_bnd[idx]
 	  10.0000
 
-##<a name="check-var"></a> 変数・配列が定義されているかを調べるには？
+## <a name="check-var"></a> 変数・配列が定義されているかを調べるには？
 
 変数や配列が定義されているかを調べる関数としては keyword_set() があるが、これは変数・配列が定義されていても中身がゼロだと「未定義(=0)」を返してしまう。このため、procedure,functionに渡されるキーワードをチェックするのに使用すると思わぬバグを招く可能性がある。それを避けるためには、n_elements()やsize() を使うとよい。最近では、定義されていないことを調べるundefined()という関数も使われる。
  
@@ -138,7 +138,7 @@ store_dataで複数のtplot var.を1つにまとめたtplot var.を作ってtplo
     IDL> if ~undefined( A ) then print, 'A is defined!'
 
 
-##<a name="section4"></a> エラーバー付きのtplot変数をつくるには？
+## <a name="section4"></a> エラーバー付きのtplot変数をつくるには？
 
 例えば，エラーバーに対応するデータ配列が準備できていた場合，store_dataするときに以下のように書くとエラーバー付きのplotが描画できる。
 
@@ -149,7 +149,7 @@ store_dataで複数のtplot var.を1つにまとめたtplot var.を作ってtplo
 
 今のところ，yに対応する配列が単純な1次元配列の場合にうまく描画できることは原が確認しました。速度や磁場など3成分あるような場合，うまくいくがどうかは確認していませんので，どなたか確認されましたら，適宜編集して下さい。
 
-##<a name="mplot_symlog"></a> 正負両方の値を含むデータを対数プロットする (mplot_symlog)
+## <a name="mplot_symlog"></a> 正負両方の値を含むデータを対数プロットする (mplot_symlog)
 
 正負両方の値を持ち、かつ値が桁で変わるようなデータを縦軸linearでプロットすると、小さい桁での値の変化が潰れて見えなくなるし、そもそも負の値があると対数プロットができない。そこでこのmplot_symlog を使うと、正負で対称な対数プロットを描画できる(下図の３番目)。通常はtplot_routine属性として特定のtplot変数に設定しておき、tplotでプロットした時にこのプロットルーチンが内部で動作するようにする。
 
@@ -158,7 +158,7 @@ store_dataで複数のtplot var.を1つにまとめたtplot var.を作ってtplo
 ![](https://pbs.twimg.com/media/CtfKfxxUIAARh9y.jpg)
 
 
-##<a name="timerange"></a> tplotでプロットした時刻範囲を得る
+## <a name="timerange"></a> tplotでプロットした時刻範囲を得る
 
 timerange() を使えば直前にtplotコマンドを使って作図したプロットの時刻範囲を得ることができる。
 
@@ -166,7 +166,7 @@ timerange() を使えば直前にtplotコマンドを使って作図したプロ
 
 tlimit等でプロット時刻範囲を変更しても、上記のコマンドで時刻幅が得られる。なおtimerange()をcurrent キーワード無しで実行すると、timespan で指定した時刻幅が得られる。どちらの場合も t は要素２つの倍精度小数の1次元配列で、時刻幅の両端の値がTHEMIS UNIX time (time_double()で生成)で格納される。
 
-##<a name="section5"></a> major ticksの時間間隔を自分で設定するには？
+## <a name="section5"></a> major ticksの時間間隔を自分で設定するには？
 
 tplotで描画するときmajor tickの間隔を設定したい場合，tplot_optionsによって設定が可能である。
 
@@ -181,7 +181,7 @@ tplotで描画するときmajor tickの間隔を設定したい場合，tplot_op
 例えば↑で横軸(つまり時間軸)に最低10 ticks描画されるようになる。時刻の区切りによっては、12　ticksになったりする。あくまで最低数しか指定できないようである。
  
 
-##<a name="section6"></a> 既存のtplot変数名を編集する
+## <a name="section6"></a> 既存のtplot変数名を編集する
 
 tplot変数名を変更したいときには，store_dataのnewnameキーワードを使えばよい。例えばtplot変数名を'oldname'から'newname'に変更したい場合，
 
@@ -191,7 +191,7 @@ tplot変数名を変更したいときには，store_dataのnewnameキーワー�
 
 この際，'newname'が既に使用中であると上書きに失敗するので，その場合は'newname'という名前のtplot変数を削除しておく必要がある。既存のtplot変数を削除したい場合，store_dataのdeleteキーワードを使えばよい。
 
-##<a name="section7"></a> 時刻範囲が異なるパネルをスタックして1枚のプロットを作図する
+## <a name="section7"></a> 時刻範囲が異なるパネルをスタックして1枚のプロットを作図する
 
 timespanで時刻範囲を指定→tplot_options,'region'でウィンドウ内でのプロット範囲を指定→tplot, /oplot → 時刻範囲・プロット範囲を変えて繰り返し、で作図することができる。
 
@@ -206,14 +206,14 @@ timespanで時刻範囲を指定→tplot_options,'region'でウィンドウ内�
 
 これでウィンドウの上半分に2001-01-01から2001-01-30までのプロット、下半分に2001-01-31から2001-03-01までのプロットを描画できる。
 
-##<a name="section8"></a> パネルのy軸の間隔を調整する
+## <a name="section8"></a> パネルのy軸の間隔を調整する
 
 以下のように書けばよい。ただし'ytickinterval'では調整することができないので，注意すること。
 
 	THEMIS> options, 'tplot変数', 'yticks', **
 	THEMIS> options, 'tplot変数', 'yminor', **
 
-##<a name="panel_size"></a> パネルの縦幅、隙間の幅を調整する
+## <a name="panel_size"></a> パネルの縦幅、隙間の幅を調整する
 
 tplotでプロットされる各パネルの相対的な縦幅は panel_size という属性で調整できる。例えば、以下の例では、tvar1とtvar2のプロットパネルの縦幅の比が1:2 になるように描画される。
 
@@ -227,7 +227,7 @@ tplotでプロットされる各パネルの相対的な縦幅は panel_size と
 すぐ上下のパネルとの隙間の大きさは tplot_options, 'ygap', 1.0 のようにygap 属性を指定することで変えることができる。0 - 1の間の値を指定することができ、1.0 にするとデフォルトの間隔、0.0にすると隙間を無くすことができる。またこのygap には配列を与えることができ、例えば[1,0,1,1] を設定すると上から1番目と2番目のパネルのみが隙間なくくっつき、2-3番目、3-4番目のパネル間は通常の間隔になる。
 
 
-##<a name="labflag"></a> パネル右端に描画されるラベルの位置を調整する
+## <a name="labflag"></a> パネル右端に描画されるラベルの位置を調整する
 
 tplotで描画されるプロットパネルの右端にラベルを付けるには options, 'tvar1', 'labels', ['Bx','By','Bz'] のようにlabels属性にラベル文字列で指定する。これらのラベルをどの位置に描画するかは labflag という属性で色々変えることができる。options, 'tvar', 'labflag', ?? のように整数値を設定するが、値とその意味は以下の通り。
 * 2: 右端のデータのすぐ横 (これがデフォルト)
@@ -236,7 +236,7 @@ tplotで描画されるプロットパネルの右端にラベルを付けるに
 * 3: labpos属性で指定した任意の場所(プロットパネルの縦軸のデータ値で指定)にラベルを書く
 * 0: ラベルを表示しない
 
-##<a name="section9"></a> パネル毎に異なるカラーテーブルをを使って描画する
+## <a name="section9"></a> パネル毎に異なるカラーテーブルをを使って描画する
 
 各tplot変数に color_table 属性を options で指定してやればよい。
 
@@ -271,7 +271,7 @@ tplot変数毎に"no_color_scale" という属性を1 に設定してやれば�
       IDL> options, 'tha_peir_en_eflux', 'no_color_scale', 1 
 
 
-##<a name="section12"></a> カラーバーの位置、太さを変える
+## <a name="section12"></a> カラーバーの位置、太さを変える
 
 "zoffset" という属性に[x0, x1] のような配列を設定することで、tplot変数毎にカラーバーの横方向の位置、横幅を変えることができる。x0, x1がそれぞれカラーバーの左端, 右端の位置を表しており、x1-x0 が幅になる。通常表示されるカラーバーは[1., 2.] である。x1 の値を3., 4., ... と大きくしていくとカラーバーが太くなる。またx0 の値を小さくすると左端がプロット枠に近づいていく。x0 = 0 で、プロット枠に接して、負の値にするとプロット枠内にはみ出していく。
 
