@@ -172,7 +172,7 @@ tplotで描画するときmajor tickの間隔を設定したい場合，tplot_op
 
 	THEMIS> tplot_options, 'tickinterval', 1800
 
-上のように，設定したい時間間隔を「秒」の単位で入力すればよい。 
+上のように，設定したい時間間隔を「秒」の単位で入力すればよい。↓のnum_lab_min属性よりtickintervalの設定の方が優先されるので、**major tickの位置を固定したプロットを量産したい場合に便利**。 
 
 また正確な調整はできないが、num_lab_min を使って最低幾つのtick を横軸に描画するかを大雑把に指定することができる。
 
