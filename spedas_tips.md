@@ -130,12 +130,13 @@ store_dataで複数のtplot var.を1つにまとめたtplot var.を作ってtplo
 
 ## <a name="check-var"></a> 変数・配列が定義されているかを調べるには？
 
-変数や配列が定義されているかを調べる関数としては keyword_set() があるが、これは変数・配列が定義されていても中身がゼロだと「未定義(=0)」を返してしまう。このため、procedure,functionに渡されるキーワードをチェックするのに使用すると思わぬバグを招く可能性がある。それを避けるためには、n_elements()やsize() を使うとよい。最近では、定義されていないことを調べるundefined()という関数も使われる。
+変数や配列が定義されているかを調べる関数としては keyword_set() があるが、これは変数・配列が定義されていても中身がゼロだと「未定義(=0)」を返してしまう。このため、procedure,functionに渡されるキーワードをチェックするのに使用すると思わぬバグを招く可能性がある。それを避けるためには、n_elements()やsize() を使うとよい。最近では、定義されていないことを調べるundefined()という関数も使われる。IDL ver. 8.0以降では isa() という関数も使える。
  
     変数A が定義されているかをチェックするには、
     IDL> if n_elements( A ) ne 0 then print, 'A is defined!'
     IDL> if size( A, /type ) ne 0 then print, 'A is defined!'
     IDL> if ~undefined( A ) then print, 'A is defined!'
+    IDL> if isa( A ) then print, 'A is defined!'
 
 
 ## <a name="section4"></a> エラーバー付きのtplot変数をつくるには？
