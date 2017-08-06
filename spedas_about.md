@@ -15,9 +15,25 @@ IDLのメモリー上に読み込んだ各種データを **”tplot変数”と
 ## インストールのやり方
 SPEDAS を使うには、SPEDAS本体のインストールだけでなく、最近ではCDF形式のデータファイルを読み込むための修正パッチを適用する必要がある。さらに地球磁気圏・電離圏のデータを取り扱う場合には、便利な座標変換・磁力線トレースライブラリを収録した IDL_GEOPACK モジュールを一緒にインストールした方がよい。
 
-### SPEDAS本体のインストール
+### IDLのインストール
 
-SPEDASは単なるIDL procedure群なので、IDL ver.6.3以降が動くWindows PC, Mac, Linux, Sunなら、どの環境でも動かすことができる。SPEDASには公式版(半年～1年に1回リリースされる安定版)と開発版(bleeding edgeと呼ばれる。ほぼ毎日更新)の２種類がある。それぞれ、
+SPEDASは単なるIDL procedure・function群なので、IDL ver. 8.2以降(2017年4月現在、ver.7系のIDLでは動かないコマンドが出てきている)が動くWindows PC, Mac, Linux, Sunなら、どの環境でも動かすことができる。つまりSPEDASを入れる前に、まずIDLをインストールしておく必要がある。
+
+#### Macにインストール際の注意点
+最近のOS XにはX-window serverが付属していないので、別途XQuartzというX-window serverアプリをインストールする。XQuartzをインストール後、さらに下記の設定をする必要がある。
+1 デフォルトの状態だとライブラリをうまく参照できなくてX windowが落ちるので、下記の１行を ~/.bash_profile に書いておく。
+　　　　export DYLD_LIBRARY_PATH=/opt/X11/lib/flat_namespace:$DYLD_LIBRARY_PATH
+また http://spedas.org/wiki/index.php?title=Known_Issues_macOS に書かれているようにlibXt.?.dylib を複製コピーしてもいい。
+
+2 XQuartzの環境設定画面を開いて、
+    1 「入力」パネル中の、3ボタンマウスをエミュレート、をON
+    2 「ウィンドウ」パネル中の、選択されていないウィンドウを直接クリック、をON
+にしておく。
+
+
+### SPEDASのインストール
+
+SPEDASには公式版(半年～1年に1回リリースされる安定版)と開発版(bleeding edgeと呼ばれる。ほぼ毎日更新)の２種類がある。それぞれ、
 * 公式版: [http://themis.ssl.berkeley.edu/software.shtml]
 (http://themis.ssl.berkeley.edu/data/themis/socware/) の spedas_?_?? というフォルダ
 * 開発版: [http://themis.ssl.berkeley.edu/data/themis/socware/bleeding_edge/](http://themis.ssl.berkeley.edu/data/themis/socware/bleeding_edge/)のspdsw_r?????_yyyy-mm-dd.zip
@@ -54,7 +70,7 @@ User Interface (GUI)ツールを使う場合は、 thm_gui コマンドのみを
 SPEDASの開発版にも各プロジェクトのプラグインが収録されているが、ERG-SCおよびIUGONETのプラグインの最新の開発版はそれぞれのプロジェクトのWebsiteから入手できる。SPEDAS収録版よりもどんどん先に更新されていくので、これらについてはプロジェクトWebsiteにある最新版をインストールした方がいい。基本的にはzipファイルをダウンロード・解凍してパスを通せばよいが、コマンド検索パスの順番がSPEDAS本体よりも先になるように設定する。逆にすると、SPEDAS本体の中にある同名のコマンド(半年~１年以上前のバージョン)をコンパイルしてしまう。
 
 * ERG-SCプラグイン (210MM,STEL,NIPR,MAGDAS地磁気、SuperDARNデータ) 
-http://ergsc.stelab.nagoya-u.ac.jp/analysis/spedas/index.shtml のERGプラグインツールの**bleeding edge**
+https://ergsc.isee.nagoya-u.ac.jp/analysis/spedas/ のERGプラグインツールの**bleeding edge**
 
 * IUGONETプラグイン (UDAS)
 http://www.iugonet.org/software.html
@@ -66,12 +82,12 @@ ERG-SCプラグインもIUGONETプラグインも公式版SPEDASよりもずっ�
 
 ### CDFファイル読込のための修正パッチの適用
 
-詳細はCDFの本家サイト[http://cdf.gsfc.nasa.gov/html/cdf_patch_for_idl.html](http://cdf.gsfc.nasa.gov/html/cdf_patch_for_idl.html) を参照のこと。特にVAPデータを扱う場合、version 3.4.1 以降のCDF_TT2000 形式の時刻データに対応したバージョンが必須である。
+詳細はCDFの本家サイト[http://cdf.gsfc.nasa.gov/html/cdf_patch_for_idl.html](http://cdf.gsfc.nasa.gov/html/cdf_patch_for_idl.html) を参照のこと。特にVAP・MMS・ERG等の最新データを扱う場合、version 3.4.3.1かそれ以降のCDF_TT2000 形式の時刻データに対応したバージョンが必須である。version 3.4.3.1 or newerであれば、2017年1月1日に挿入されたうるう秒にも対応する。
 
 ### IDL_GEOPACKをインストールする
 
 JHU/APL のHaje Korth氏より、Tsyganenko model計算およびGEOPACK(地球物理系の座標変換、磁力線トレースツール)をIDL上で動かすためのdynamic link module (DLM) が提供されており、これをインストールするとTDASの中のTsyganenko model関係のprocedureが使用できるようになる。Tsyganenko model計算をするつもりがなければ、インストールする必要はない。
-このDLMを使うと、座標変換等の演算がIDL native版のプログラムを使う場合と比較して数十倍(!)速くなるので、必ずインストールするべし。
+このDLMを使うと、座標変換等の演算がIDL native版のプログラムを使う場合と比較して数十倍(!)速くなるので、必ずインストールするべし。なお2017年4月時点での最新バージョンはver. 9.4 である。
 
 Windows PC, Mac, Linuxマシーンどれでも簡単にインストールできる。以下のサイトに置かれているzipファイルをダウンロードして、適当な場所に展開する。
 
@@ -87,26 +103,23 @@ Mac-PPC, Mac-x86, Sun, Sun64, Linux32, Linux64 用のファイルが置いてあ
 
     IDL> geopack_help 
 
-    % IDL_GEOPACK Version 7.5. DLM Interface Copyright (c) 2010 Haje Korth, JHU/APL.
-    % Disclaimer: This free software comes with ABSOLUTELY NO WARRANTY. Please refer to the documentation     for "Rules of the Road".
+    % IDL_GEOPACK Version 9.4. DLM Interface Copyright (c) 2015 Haje Korth, JHU/APL.
+    % Disclaimer: This free software comes with ABSOLUTELY NO WARRANTY. Please refer to the documentation for
+    "Rules of the Road".
     % Loaded DLM: GEOPACK.
     % IDL Geopack Routines:
-    % GEOPACK_RECALC, year, doy, hh, mm, ss.
-    % GEOPACK_IGRF_GEO, r, theta, phi, br, btheta, bphi.
+    % GEOPACK_RECALC(_08), year, doy, hh, mm, ss.
+    % GEOPACK_IGRF_GEO(_08), r, theta, phi, br, btheta, bphi.
     % GEOPACK_IGRF_GSM, x, y, z, bx, by, bz.
-    % GEOPACK_DIP, x, y, z, bx, by, bz.
-    % GEOPACK_SPHCAR, r, theta, phi, x, y, z.
-    % GEOPACK_BSPCAR, theta, phi, br, btheta, bphi, bx, by, bz.
-    % GEOPACK_BCARSP, x, y, z, bx, by, bz, br, btheta, bphi.
-    % GEOPACK_CONV_COORD, x0, y0, z0, x1, y1, z1.
-    % GEOPACK_TRACE, xi, yi, zi, dir, par, xf, yf, zf.
-    % GEOPACK_T89, iopt, x, y, z, bx, by, bz.
-    % GEOPACK_T96, parmod, x, y, z, bx, by, bz.
-    % GEOPACK_T01, parmod, x, y, z, bx, by, bz.
-    % GEOPACK_TS04, parmod, x, y, z, bx, by, bz.
-    % GEOPACK_GETG, vsw, by, bz, w.
-    % GEOPACK_GETW, nsw, vsw, bz, w.
-    % GEOPACK_EPOCH, epoch, year, month, day, hour, minute, sec, msec.
+    % GEOPACK_IGRF_GSW_08, x, y, z, bx, by, bz.
+    % GEOPACK_DIP(_08), x, y, z, bx, by, bz.
+    % GEOPACK_SPHCAR(_08), r, theta, phi, x, y, z.
+    % GEOPACK_BSPCAR(_08), theta, phi, br, btheta, bphi, bx, by, bz.
+    % GEOPACK_BCARSP(_08), x, y, z, bx, by, bz, br, btheta, bphi.
+    % GEOPACK_CONV_COORD(_08), x0, y0, z0, x1, y1, z1.
+    .... .... 
+    .... .... 
+    ...
     IDL> 
 
 と入力して、GEOPACK DLMのバージョンとコマンドの使い方が表示されればインストールは成功している。
@@ -121,6 +134,9 @@ TDASの公式サイト [http://themis.ssl.berkeley.edu/software.shtml](http://th
 IUGONETプロジェクトが定期的に開催しているデータ解析講習会の資料には、TDASの初歩的な使い方を説明した講習資料がある。TDASの概要や、データ読込・プロット・加工のステップなどが平易に説明されている。以下のサイトから入手できる。
 
 [http://www.iugonet.org/software/documentation.html](http://www.iugonet.org/software/documentation.html)
+
+**ただし、実際にはIDLの基本的な文法やコマンドの知識が無いとどうにもならないので、IDLのマニュアルや市販されているテキスト本等である程度勉強しておくこと。**
+
 
 ## TDASでプロットを作る際の標準的な手順
 
