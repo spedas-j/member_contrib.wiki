@@ -21,15 +21,15 @@ SPEDASは単なるIDL procedure・function群なので、IDL ver. 8.2以降(2017
 
 #### Macにインストール際の注意点
 最近のOS XにはX-window serverが付属していないので、別途XQuartzというX-window serverアプリをインストールする。XQuartzをインストール後、さらに下記の設定をする必要がある。
-1 デフォルトの状態だとライブラリをうまく参照できなくてX windowが落ちるので、下記の１行を ~/.bash_profile に書いておく。
+* デフォルトの状態だとライブラリをうまく参照できなくてX windowが落ちるので、下記の１行を ~/.bash_profile に書いておく。
 
     export DYLD_LIBRARY_PATH=/opt/X11/lib/flat_namespace:$DYLD_LIBRARY_PATH
 
 また http://spedas.org/wiki/index.php?title=Known_Issues_macOS に書かれているようにlibXt.?.dylib を複製コピーしてもいい。
 
-2 XQuartzの環境設定画面を開いて、
-    1 「入力」パネル中の、3ボタンマウスをエミュレート、をON
-    2 「ウィンドウ」パネル中の、選択されていないウィンドウを直接クリック、をON
+* XQuartzの環境設定画面を開いて、
+    * 「入力」パネル中の、3ボタンマウスをエミュレート、をON
+    * 「ウィンドウ」パネル中の、選択されていないウィンドウを直接クリック、をON
 にしておく。
 
 
