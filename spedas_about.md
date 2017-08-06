@@ -19,13 +19,15 @@ SPEDAS を使うには、SPEDAS本体のインストールだけでなく、最�
 
 SPEDASは単なるIDL procedure・function群なので、IDL ver. 8.2以降(2017年4月現在、ver.7系のIDLでは動かないコマンドが出てきている)が動くWindows PC, Mac, Linux, Sunなら、どの環境でも動かすことができる。つまりSPEDASを入れる前に、まずIDLをインストールしておく必要がある。
 
-#### Macにインストール際の注意点
-最近のOS XにはX-window serverが付属していないので、別途XQuartzというX-window serverアプリをインストールする。XQuartzをインストール後、さらに下記の設定をする必要がある。
+#### Macにインストールする際の注意点
+IDLでプロット等を描画するにはX-window serverが動作していることが必要であるが、最近のOS XにはX-window serverが付属していないので、別途XQuartzというX-window serverアプリをインストールする。XQuartzをインストール後、さらに下記の設定をする必要がある。
 * デフォルトの状態だとライブラリをうまく参照できなくてX windowが落ちるので、下記の１行を ~/.bash_profile に書いておく。
 
-    export DYLD_LIBRARY_PATH=/opt/X11/lib/flat_namespace:$DYLD_LIBRARY_PATH
+     export DYLD_LIBRARY_PATH=/opt/X11/lib/flat_namespace:$DYLD_LIBRARY_PATH
 
-また http://spedas.org/wiki/index.php?title=Known_Issues_macOS に書かれているようにlibXt.?.dylib を複製コピーしてもいい。
+また http://spedas.org/wiki/index.php?title=Known_Issues_macOS に書かれているようにlibXt.?.dylib を所定の場所に複製コピーしてもいい。これでプロット等を描画できるようになる。
+
+しかしこの状態でもctime, tlimit 等のマウスクリックを用いるコマンドが正常に動作しないので、さらに下記の設定を行う。
 
 * XQuartzの環境設定画面を開いて、
     * 「入力」パネル中の、3ボタンマウスをエミュレート、をON
@@ -42,9 +44,9 @@ SPEDASには公式版(半年～1年に1回リリースされる安定版)と開�
 　日付が最新のものが最も新しいバージョン。単にそこにあるspdsw_latest.zip (その時点での最新版)をダウンロードしてもいい。
 ちなみに同じ場所に置いてあるsslgen_r?????_yyyy-mm-dd.zip はspdsw_r?????_yyyy-mm-ddの中のgeneralディレクトリのみを抜き出したもの。具体的にはTDASのCUIコマンド群である。
 
-開発版(bleeding edge)は最新のライブラリが収録されるが、デバッグが十分されていないこともある。初心者は公式版をインストールした方がいいだろう。ただしVan Allen Probes (VAP)やMAVENデータを解析したい場合は、プログラムが日々更新されている開発版を使うようにし、さらに定期的に最新のものに入れ替える方がいいだろう。
+開発版(bleeding edge)は最新のライブラリが収録されるが、デバッグが十分されていないこともある。初心者は公式版をインストールすることを推奨されているが、Van Allen Probes (VAP)、MAVEN、MMS、ERGデータなど最新の衛星データを解析したい場合は、プログラムが日々更新されている**開発版を使うようにし、さらに定期的に最新のものに入れ替える**方がいいだろう。
 
-公式版をインストールする場合、上記の spedas_?_?? (?_?? の部分がバージョン番号)というフォルダのうち一番新しいものインストールする。2014年9月現在、最新は spedas_1_00　となっている。 spedas_?_??.zip をダウンロードして、自分のPC上の適当なディレクトリ・フォルダの中で解凍する。解凍すると出てくる **idl** というディレクトリ以下が **再帰的に(つまりその下のサブディレクトリが全て)含まれるようにコマンド検索パスを設定** するだけ。コマンド検索パスはUnix版およびMac版IDLの場合は IDL_PATH という環境変数にディレクトリパスを書くことで設定するが、Windows版の場合はスタートメニューの中のIDLフォルダにあるIDL Workbench を起動し、[ウィンドウ]→[設定]→[IDL]→[パス] のところのIDLパスとして上記の **idl** フォルダを指定する。
+公式版をインストールする場合、上記の spedas_?_?? (?_?? の部分がバージョン番号)というフォルダのうち一番新しいものインストールする。2017年7月現在、最新は spedas_2_00　となっている。 spedas_?_??.zip をダウンロードして、自分のPC上の適当なディレクトリ・フォルダの中で解凍する。解凍すると出てくる **idl** というディレクトリ以下が **再帰的に(つまりその下のサブディレクトリが全て)含まれるようにコマンド検索パスを設定** するだけ。コマンド検索パスはUnix版およびMac版IDLの場合は IDL_PATH という環境変数にディレクトリパスを書くことで設定するが、Windows版の場合はスタートメニューの中のIDLフォルダにあるIDL Workbench を起動し、[ウィンドウ]→[設定]→[IDL]→[パス] のところのIDLパスとして上記の **idl** フォルダを指定する。
 
 その後IDLを起動してから、IDLのプロンプトのところで thm_init (テミス・イニットと呼ばれる)コマンドを実行する。
 
@@ -69,7 +71,7 @@ User Interface (GUI)ツールを使う場合は、 thm_gui コマンドのみを
 
 ### ERG-SC, IUGONETプラグインの開発版のインストール
 
-SPEDASの開発版にも各プロジェクトのプラグインが収録されているが、ERG-SCおよびIUGONETのプラグインの最新の開発版はそれぞれのプロジェクトのWebsiteから入手できる。SPEDAS収録版よりもどんどん先に更新されていくので、これらについてはプロジェクトWebsiteにある最新版をインストールした方がいい。基本的にはzipファイルをダウンロード・解凍してパスを通せばよいが、コマンド検索パスの順番がSPEDAS本体よりも先になるように設定する。逆にすると、SPEDAS本体の中にある同名のコマンド(半年~１年以上前のバージョン)をコンパイルしてしまう。
+SPEDASの開発版にも各プロジェクトのプラグインが収録されているが、ERG-SCおよびIUGONETのプラグインの最新の開発版はそれぞれのプロジェクトのWebsiteから入手できる。2017年8月現在、**ERG-SCプラグインは日々更新されていて、SPEDASに収録されているプログラムはどんどんobsoleteになっていくので、ERG-SC Websiteにある最新版をインストールして、かつ定期的にバージョンアップした方がよい**。基本的にはzipファイルをダウンロード・解凍してパスを通せばよいが、コマンド検索パスの順番がSPEDAS本体よりも先になるように設定する。逆にすると、SPEDAS本体の中にある同名のコマンド(半年~１年以上前のバージョン)をコンパイルしてしまう。
 
 * ERG-SCプラグイン (210MM,STEL,NIPR,MAGDAS地磁気、SuperDARNデータ) 
 https://ergsc.isee.nagoya-u.ac.jp/analysis/spedas/ のERGプラグインツールの**bleeding edge**
@@ -84,11 +86,11 @@ ERG-SCプラグインもIUGONETプラグインも公式版SPEDASよりもずっ�
 
 ### CDFファイル読込のための修正パッチの適用
 
-詳細はCDFの本家サイト[http://cdf.gsfc.nasa.gov/html/cdf_patch_for_idl.html](http://cdf.gsfc.nasa.gov/html/cdf_patch_for_idl.html) を参照のこと。特にVAP・MMS・ERG等の最新データを扱う場合、version 3.4.3.1かそれ以降のCDF_TT2000 形式の時刻データに対応したバージョンが必須である。version 3.4.3.1 or newerであれば、2017年1月1日に挿入されたうるう秒にも対応する。
+詳細はCDFの本家サイト[http://cdf.gsfc.nasa.gov/html/cdf_patch_for_idl.html](http://cdf.gsfc.nasa.gov/html/cdf_patch_for_idl.html) を参照のこと。特にVAP・MMS・ERG等の最新データを扱う場合、version 3.6.3.1かそれ以降のCDF_TT2000 形式の時刻データに対応したバージョンが必須である。version 3.6.3.1 or newerであれば、2017年1月1日に挿入されたうるう秒にも対応する。(2017年以降のデータを読み込む場合は必須)
 
 ### IDL_GEOPACKをインストールする
 
-JHU/APL のHaje Korth氏より、Tsyganenko model計算およびGEOPACK(地球物理系の座標変換、磁力線トレースツール)をIDL上で動かすためのdynamic link module (DLM) が提供されており、これをインストールするとTDASの中のTsyganenko model関係のprocedureが使用できるようになる。Tsyganenko model計算をするつもりがなければ、インストールする必要はない。
+JHU/APL のHaje Korth氏より、Tsyganenko model計算およびGEOPACK(地球物理系座標間の座標変換、磁力線トレースツール)をIDL上で動かすためのdynamic link module (DLM) が提供されており、これをインストールするとTDASの中のTsyganenko model関係のprocedureが使用できるようになる。Tsyganenko model計算をするつもりがなければ、インストールする必要はない。
 このDLMを使うと、座標変換等の演算がIDL native版のプログラムを使う場合と比較して数十倍(!)速くなるので、必ずインストールするべし。なお2017年4月時点での最新バージョンはver. 9.4 である。
 
 Windows PC, Mac, Linuxマシーンどれでも簡単にインストールできる。以下のサイトに置かれているzipファイルをダウンロードして、適当な場所に展開する。
@@ -127,20 +129,23 @@ Mac-PPC, Mac-x86, Sun, Sun64, Linux32, Linux64 用のファイルが置いてあ
 と入力して、GEOPACK DLMのバージョンとコマンドの使い方が表示されればインストールは成功している。
 
 
-## TDASのマニュアル等
+## SPEDAS・TDASのマニュアル等
+
+#### SPEDAS Wiki
+SPEDAS Wiki(http://spedas.org/wiki/index.php?title=Main_Page)のDocumentationのところに各種ガイド、説明へのリンクがまとめられている。
 
 #### UCBのWebサイトにあるTDASの公式ドキュメント
 TDASの公式サイト [http://themis.ssl.berkeley.edu/software.shtml](http://themis.ssl.berkeley.edu/software.shtml) の To begin: の 3. のところにあるQuick Reference Guide とUser's Guide。TDASを使う際には面倒でも一度目を通しておきたい。特にTHEMISデータ取り扱いを例にして書かれているので、THEMISデータを扱う場合は必読。
 
 #### IUGONETの解析講習会で使用された資料
-IUGONETプロジェクトが定期的に開催しているデータ解析講習会の資料には、TDASの初歩的な使い方を説明した講習資料がある。TDASの概要や、データ読込・プロット・加工のステップなどが平易に説明されている。以下のサイトから入手できる。
+IUGONETプロジェクトが定期的に開催しているデータ解析講習会の資料には、TDASの初歩的な使い方を説明した講習資料がある。SPEDASの概要や、データ読込・プロット・加工のステップなどが平易に説明されている。以下のサイトから入手できる。
 
 [http://www.iugonet.org/software/documentation.html](http://www.iugonet.org/software/documentation.html)
 
-**ただし、実際にはIDLの基本的な文法やコマンドの知識が無いとどうにもならないので、IDLのマニュアルや市販されているテキスト本等である程度勉強しておくこと。**
+**ただし、実際にはIDLの基本的な文法やコマンドの知識が無いとどうにもならないので、SPEDASだけでなく、IDLのマニュアルや市販されているテキスト本等である程度勉強しておくこと。**
 
 
-## TDASでプロットを作る際の標準的な手順
+## SPEDASでプロットを作る際の標準的な手順
 
 **1.	日時を指定**
 (GUI: time range をクリック, CUI: timespan )
@@ -155,9 +160,9 @@ IUGONETプロジェクトが定期的に開催しているデータ解析講習�
 
 #### tplot変数とはなんぞや？
 
-スカラー量またはベクトル量の時系列データと、そのデータについての情報(作成日時、作成者、単位、データ構造、プロット属性など)が入った構造体を指すタグのようなもの。IDL上では単なる文字列であるが、tplot変数を引数にとるIDL procedure (subroutineとかfunction、例えばtplot )に与えると、その文字列が指す構造体を参照して処理を行う。またIDL のメモリー上にある全てのtplot 変数には通し番号が振られており、tplot変数を引数にとるprocedureはその通し番号を引数としてとることもできる。
+スカラー量またはベクトル量の時系列データと、そのデータについての情報(作成日時、作成者、単位、データ構造、プロット属性など)が入った構造体を指すタグのようなもの。IDL上では単なる文字列であるが、tplot変数を引数にとるIDL procedure (subroutineとかfunction、例えばtplot )に与えると、その文字列が指す構造体を参照して処理を行う。またIDL のメモリー上にある全てのtplot 変数には通し番号が振られており、tplot変数を引数にとるprocedureはその通し番号を引数としてとることもできる。tplot変数の概要および取扱い方についてはSPEDAS wikiにも説明がある (http://spedas.org/wiki/index.php?title=Data_model)。
 
-時系列の時刻ラベルはTDAS内部での時刻表現、1970年1月1日00:00:00 UTからの秒数を倍精度小数(double)で表したもの、を使用している。自分で計算すると間違えやすいので、time_double() 関数を使って計算する方がよい。
+時系列の時刻ラベルはTDAS内部での時刻表現、1970年1月1日00:00:00 UTCからの秒数を倍精度小数(double)で表したもの、を使用している。自分で計算すると間違えやすいので、time_double() 関数を使って計算する方がよい。こちらについてもSPEDAS wikiに簡単な説明が書かれている(http://spedas.org/wiki/index.php?title=Time_handling)。
 
 tplot変数を文字列でtplot 等の引数にする場合case-sensitiveになるので、大文字・小文字を正確に書く必要がある。また*, ? などのワイルドカードが使える。例えばtha_dens, tha_temp, tha_vel_x, tha_vel_y, tha_vel_z という5つのtplot変数がある場合:
 
