@@ -13,11 +13,11 @@ IDLのメモリー上に読み込んだ各種データを **”tplot変数”と
 またTHEMISプロジェクトに合わせて、データファイルをネットワーク越しに自動でdownloadするprocedureが整備された。この恩恵は絶大で、データの在処を人づてに聞いたり、または計算機で検索したり、またそこからデータファイルをダウンロードしてローカルな計算機に整理整頓して置く(つまりDB化)という作業、さらにそこからデータを読み出すプログラムを自作するなど、データ解析にはいつも付きまとっていた一連の作業からユーザーを解放してくれる。
 
 ## インストールのやり方
-SPEDAS を使うには、SPEDAS本体のインストールだけでなく、最近ではCDF形式のデータファイルを読み込むための修正パッチを適用する必要がある。さらに地球磁気圏・電離圏のデータを取り扱う場合には、便利な座標変換・磁力線トレースライブラリを収録した IDL_GEOPACK モジュールを一緒にインストールした方がよい。
+SPEDAS を使うにはIDLがインストールされているPCが必要である。またSPEDAS本体のインストールだけでなく、最近ではCDF形式のデータファイルを読み込むための修正パッチを適用する必要がある。さらに地球磁気圏・電離圏のデータを取り扱う場合には、便利な座標変換・磁力線トレースライブラリを収録した IDL_GEOPACK モジュールを一緒にインストールした方がよい。
 
 ### IDLのインストール
 
-SPEDASは単なるIDL procedure・function群なので、IDL ver. 8.2以降(2017年4月現在、ver.7系のIDLでは動かないコマンドが出てきている)が動くWindows PC, Mac, Linux, Sunなら、どの環境でも動かすことができる。つまりSPEDASを入れる前に、まずIDLをインストールしておく必要がある。
+SPEDASは単なるIDL procedure・function群なので、動作させるためには当然IDLが適切にインストールされたPC,Mac,Linux機が必要である。IDL ver. 8.2以降(2017年4月現在、ver.7系のIDLでは動かないコマンドが出てきているのでver. 8.2 or newerがよい)が動くWindows PC, Mac, Linux, Sunなら、どの環境でも動かすことができる。つまりSPEDASを入れる前に、まずIDLをインストールしておく必要がある。
 
 #### Macにインストールする際の注意点
 IDLでプロット等を描画するにはX-window serverが動作していることが必要であるが、最近のOS XにはX-window serverが付属していないので、別途XQuartzというX-window serverアプリをインストールする。XQuartzをインストール後、さらに下記の設定をする必要がある。
@@ -39,8 +39,10 @@ IDLでプロット等を描画するにはX-window serverが動作している�
 
 SPEDASには公式版(半年～1年に1回リリースされる安定版)と開発版(bleeding edgeと呼ばれる。ほぼ毎日更新)の２種類がある。それぞれ、
 * 公式版: [http://themis.ssl.berkeley.edu/software.shtml]
-(http://themis.ssl.berkeley.edu/data/themis/socware/) の spedas_?_?? というフォルダ
-* 開発版: [http://themis.ssl.berkeley.edu/data/themis/socware/bleeding_edge/](http://themis.ssl.berkeley.edu/data/themis/socware/bleeding_edge/)のspdsw_r?????_yyyy-mm-dd.zip
+    (http://themis.ssl.berkeley.edu/data/themis/socware/) の spedas_?_?? というフォルダ
+* 開発版: [http://themis.ssl.berkeley.edu/data/themis/socware/bleeding_edge/]
+    (http://themis.ssl.berkeley.edu/data/themis/socware/bleeding_edge/)のspdsw_r?????_yyyy-mm-dd.zip
+
 　日付が最新のものが最も新しいバージョン。単にそこにあるspdsw_latest.zip (その時点での最新版)をダウンロードしてもいい。
 ちなみに同じ場所に置いてあるsslgen_r?????_yyyy-mm-dd.zip はspdsw_r?????_yyyy-mm-ddの中のgeneralディレクトリのみを抜き出したもの。具体的にはTDASのCUIコマンド群である。
 
