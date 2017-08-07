@@ -1,12 +1,14 @@
-# よく使うprocedure, 関数
+# よく使うコマンド、IDL,SPEDASの便利ワザ, tips
 
 ## 目次
+### よく使うprocedure, 関数
 * [min(), max(), minmax()](#min-max-minmax)
 * [total()](#total)
 * [n_elements()](#n_elements)
 * [where()](#where)
 * [sort()](#sort)
 * [compare_struct()](#compare_struct)
+### IDL, SPEDAS の便利ワザ, tips など
 * [1つのパネルの中に複数のtplot var.をプロットする](#section1)
 * [プロットの底のmajor ticksの下に軌道などを数値表示する](#section2)
 * [値が単調増加している配列の中から、指定した値を超えない中で最大となる値の配列番号を得るには？ (max()とwhere()を使った常套手段)](#section3)
@@ -31,7 +33,9 @@
 * [thm_initで色指定を再度行う](#thminit) 
 * [z-bufferの簡単な使い方](#zbuffer)
 * [ylim+マウスクリックで直感的にY軸範囲を変える](#ylim)
+* [SolarSoft(SSW)とSPEDASとのコンフリクト](#ssw)
 
+----
 
 ## min(), max(), minmax()
 
@@ -388,4 +392,3 @@ tplotでスタックプロットを出している状態で引数無しで ylim 
     * ssl_general/tplot/tplot.pro  *(minmax , time_stamp , box)*
     * ssl_general/tplot/mplot.pro  *(minmax , box)*
     * ssl_general/tplot/get_ylimits.pro  *(minmax)*
-
