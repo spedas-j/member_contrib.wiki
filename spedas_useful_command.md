@@ -28,6 +28,7 @@
 * [popen,  pclose](#popen--pclose)
 * [makepng](#makepng)
 * [cdf2tplot](#cdf2tplot)
+* [print_cdf_info](#print_cdf_info)
 * [split_vec, join_vec](#split_vec-join_vec)
 * [clean_spikes](#clean_spikes)
 * [tinterpol_mxn](#tinterpol_mxn)
