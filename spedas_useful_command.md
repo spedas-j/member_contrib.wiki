@@ -123,7 +123,7 @@ time_double()などで計算される倍精度小数Unix timeやTDAS標準の文
 
 変換処理はベクトル化されており、引数に配列を与えることもでき、高速に動く。TDASの時刻形式からyear, …, secなどの日時を求めたり、データ解析でよく使われる **day of year** (上記のtime構造体の DOY) や **second of day** (同 SOD) を計算するのにも使われる。
 
-##<a name="cdf_tt2000_memo"></a> CDF_TT2000形式の時刻データの取り扱い (メモ)
+## <a name="cdf_tt2000_memo"></a> CDF_TT2000形式の時刻データの取り扱い (メモ)
 
 Van Allen Probes衛星より、CDFデータフォーマットの新しい時刻形式である**CDF_TT2000**形式が採用され始めた。ERG衛星データのCDFファイルでもこの時刻形式を採用している。この実体は、64ビット整数(LONG64)でJ2000.0 (2000-01-01/12:00:00 TT) からのnanosecond換算での経過時間によって時刻を表したものである。またIDL用の最新バージョンのCDF dynamic link moduleをインストールすることで、leap secondの補正にも対応する。 
 
@@ -166,6 +166,19 @@ tplot変数の中身をファイルにascii dumpする。
 
 	Ex) tplot_ascii, ‘tha_state_pos’ 
 	->	tha_state_pos.txt　というファイルができる
+
+## print_tinfo
+
+tplot変数の中のデータ変数やメタデータを簡易表示する。**time**キーワードをセットすると、データの先頭・最後の時刻ラベルも表示される。
+
+    IDL> print_tinfo, 'OMNI_HRO_1min_BZ_GSM', /time
+    *** Variable: OMNI_HRO_1min_BZ_GSM
+    Start time: 2017-06-01/00:00:00
+    End time: 2017-06-30/23:59:00
+    ** Structure <16c9978>, 2 tags, length=518400, data length=518400, refs=1:
+       X               DOUBLE    Array[43200]
+       Y               FLOAT     Array[43200]
+
 
 # Tplot変数、tplot変数同士の演算、処理に関するprocedure
 
