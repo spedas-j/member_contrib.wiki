@@ -290,7 +290,7 @@ landscape キーワードをオンにする ( /landscape のように書く)と�
 	-> tha_fgs_plot.png というファイルに出力される。pngという拡張子が不要であることに注意。
 
 
-# CDFファイルの読み込み
+# CDFファイルの読み込み、中身のチェック
 
 ## cdf2tplot
 
@@ -301,6 +301,46 @@ Common Data Format (CDF)ファイルを読み込んで、時間変動する変�
 
 	cdf2tplot, ‘CDFファイル名’,/all ;CDFファイル内の全ての変数をtplot変数にする
 
+## print_cdf_info
+
+CDFファイルに格納されているメタデータ(g/v-属性)と、データ変数の配列構造などの一覧を画面に表示する。CDFファイルの中身のチェックをする際に非常に便利。
+
+     IDL> print_cdf_info, 'omni_hro_1min_20170601_v01.cdf'
+     File: /Users/horit/work/data/istp/omni/omni_cdaweb/hro_1min/2017/omni_hro_1min_20170601_v01.cdf
+     INFO = STRUCT   =  --(6 Tags/5408 Bytes)-->
+        FILENAME     = STRING   =       
+         'omni_hro_1min_20170601_v01.cdf'
+     INQ          = STRUCT   =  --(9 Tags/80 Bytes)-->
+     NDIMS    = LONG     = 0
+     DECODING = STRING   = 'HOST_DECODING'
+     ENCODING = STRING   = 'NETWORK_ENCODING'
+     MAJORITY = STRING   = 'ROW_MAJOR'
+     MAXREC   = LONG     = -1
+     NVARS    = LONG     = 0
+     NZVARS   = LONG     = 47
+     NATTS    = LONG     = 46
+     DIM      = LONG[1]  = [0]
+     G_ATTRIBUTES = STRUCT   =  --(27 Tags/736 Bytes)-->
+      PROJECT                    = STRING   = 'NSSDC'
+      DISCIPLINE                 = STRING   = 'Space Physics>Interplanetary Studies'
+      SOURCE_NAME                = STRING   = 'OMNI (1AU IP Data)>Merged 1 minute Interplantary OMNI data'
+      DATA_TYPE                  = STRING   = 'HRO>Definitive 1minute'
+      DESCRIPTOR                 = STRING   = 'IMF and Plasma data'
+      .... ....
+      .... ....
+     VARIABLES:
+           NAME NUM IS_ZVAR  DATATYPE TYPE NUMATTR NUMELEM RECVARY NUMREC NDIMEN D[0] D[1] D[2] D[3] D[4] D[5]
+          Epoch   0       1 CDF_EPOCH    5      -1       1       1  43200      0    0    0    0    0    0    0
+             YR   1       1  CDF_INT4    3      -1       1       1  43200      0    0    0    0    0    0    0
+            Day   2       1  CDF_INT4    3      -1       1       1  43200      0    0    0    0    0    0    0
+             HR   3       1  CDF_INT4    3      -1       1       1  43200      0    0    0    0    0    0    0
+         Minute   4       1  CDF_INT4    3      -1       1       1  43200      0    0    0    0    0    0    0
+       .... ....
+       .... ....
+
+G-属性名＋中身(ただし長い文字列は途中でtruncateされる)に引き続いて、各データ変数の名前、変数型(DATATYPE),時刻方向の配列数(NUMREC)、配列の次元(NDIMEN)の一覧が表示される。端末を横長にしておくと後半のデータ変数一覧表示が変な位置で改行されず見易くなる。
+
+なお/print_att を付けて実行すると、データ変数一覧のあとに、1) g-属性の完全リスト、2) v-属性のリストも表示される。
 
 # データ解析に有用なprocedure, 関数
 
