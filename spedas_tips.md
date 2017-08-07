@@ -359,10 +359,33 @@ z-bufferは仮想的な出力デバイスで、set_plot, 'z'と指定するこ�
 
 tplotでスタックプロットを出している状態で引数無しで ylim を実行すると、プロット上にカーソルが現れる。その状態で、スタックプロット中のあるパネル内で２点を左クリック、右クリックとすると、２点クリックしたY軸の上下限の値を使ってそのパネルの元データであるtplot変数にylimが実行される。つまりその直後にtplotを実行すると、Y軸範囲が変わったプロットが作成される。
 
+## <a name="ssw"></a> SolarSoft (SSW)とSPEDASとのコンフリクト
 
+太陽業界で広く使われているSolarSoft(SSW)とSPEDASとを同時にコマンド検索パスに入れて実行すると、両者に存在する同名のprocedure/function(しかし引数等が異なる)が誤って実行されエラーになることがある。有名な例としては、minmax()がその１つである。残念ながら簡単な回避策は無く、コンフリクトしているprocedure/functionを別名にして、かつ内部でそれを呼んでいる別コマンド・スクリプトを地道に書き換えていくしかない。
 
-    
+どのprocedure/functionがコンフリクトするかについて某氏より情報提供して頂いたので、それを以下に記載する。これ以外にももっと色々コンフリクトしていると思われるので、気がついたものから追記していく予定。
 
+* コンフリクトするprocedure/function
+    * ssl_general/tools/misc/average.pro
+    * ssl_general/misc/nn.pro
+    * ssl_general/misc/time_stamp.pro
+    * ssl_general/misc/time_struct.pro
+    * ssl_general/misc/minmax.pro
+    * ssl_general/misc/box.pro
+    * ssl_general/misc/oplot_err.pro
+    * ssl_general/misc/SSW/undefine.pro
+    * ssl_general/science/plot_map.pro
 
-
+* 内部で上記のコンフリクトするpro/funを呼んでいるprocedure/function。括弧内はコンフリクトの原因となるpro/fun。
+    * ssl_general/tools/tplot/avg_data.pro *(average , minmax)*
+    * ssl_general/misc/bytescale.pro  *(minmax)*
+    * ssl_general/misc/box.pro *(minmax)*
+    * ssl_general/misc/time_ticks.pro *(time_struct , minmax)*
+    * ssl_general/misc/time_double.pro  *(time_struct)*
+    * ssl_general/misc/time_string.pro  *(time_struct)*
+    * ssl_general/tplot/specplot.pro  *(minmax , box)*
+    * ssl_general/tplot/store_data.pro  *(minmax, undefine)*
+    * ssl_general/tplot/tplot.pro  *(minmax , time_stamp , box)*
+    * ssl_general/tplot/mplot.pro  *(minmax , box)*
+    * ssl_general/tplot/get_ylimits.pro  *(minmax)*
 
