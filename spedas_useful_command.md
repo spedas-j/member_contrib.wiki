@@ -12,6 +12,7 @@
 * [CDF_TT2000形式の時刻データの取り扱いについて (メモ)](#cdf_tt2000_memo)
 * [tplot_save,  tplot_restore](#tplot_save--tplot_restore)
 * [tplot_ascii](#tplot_ascii)
+* [print_tinfo](#print_tinfo)
 * [add_data  (ex, add_data, 'data1', 'data2', newname='data3' )](#add_data--ex-add_data-data1-data2-newnamedata3-)
 * [dif_data](#dif_data)
 * [mult_data](#mult_data)
@@ -167,7 +168,7 @@ tplot変数の中身をファイルにascii dumpする。
 	Ex) tplot_ascii, ‘tha_state_pos’ 
 	->	tha_state_pos.txt　というファイルができる
 
-## print_tinfo
+## <a name="print_tinfo"></a>　print_tinfo
 
 tplot変数の中のデータ変数やメタデータを簡易表示する。**time**キーワードをセットすると、データの先頭・最後の時刻ラベルも表示される。
 
@@ -556,4 +557,3 @@ Altitude-Adjusted GeoMagnetic Coordinates (AACGM) 座標系への変換を行う
 	;;AACGM MLT &#61664; AACGM経度への変換
 	;;経度として負の値が返ることがあるので、[0,360]の範囲に直したい場合は
 	;; mlon = (mlon+360) MOD 360. などとする
-
