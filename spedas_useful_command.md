@@ -125,7 +125,7 @@ time_double()などで計算される倍精度小数Unix timeやTDAS標準の文
 
 ##<a name="cdf_tt2000_memo"></a> CDF_TT2000形式の時刻データの取り扱い (メモ)
 
-Van Allen Probes衛星より、CDFデータフォーマットの新しい時刻形式である**CDF_TT2000**形式が採用され始めた。この実体は、64ビット整数(LONG64)でJ2000.0 (2000-01-01/12:00:00 TT) からのnanosecond換算での経過時間によって時刻を表したものである。またIDL用の最新バージョンのCDF dynamic link moduleをインストールすることで、leap secondの補正にも対応する。 
+Van Allen Probes衛星より、CDFデータフォーマットの新しい時刻形式である**CDF_TT2000**形式が採用され始めた。ERG衛星データのCDFファイルでもこの時刻形式を採用している。この実体は、64ビット整数(LONG64)でJ2000.0 (2000-01-01/12:00:00 TT) からのnanosecond換算での経過時間によって時刻を表したものである。またIDL用の最新バージョンのCDF dynamic link moduleをインストールすることで、leap secondの補正にも対応する。 
 
 CDF_TT2000形式の時刻をUnix time に変換するには、time_double()に**TT2000キーワード**をセットすればよい。また変換を行う前にcdf_leap_second_init を実行することで、最新のleap second table をNASA/CDFサイトからダウンロードした上で必要な環境変数の設定が自動的に行われる。
 
@@ -544,40 +544,3 @@ Altitude-Adjusted GeoMagnetic Coordinates (AACGM) 座標系への変換を行う
 	;;経度として負の値が返ることがあるので、[0,360]の範囲に直したい場合は
 	;; mlon = (mlon+360) MOD 360. などとする
 
-
-# STEL localなprocedure (今のところ堀の自作物多し。欲しい人は堀まで)
-
-
-## thm_mom_fx
-
-各s/cのモーメントをascii dump。引数なしで実行すればUsageが出る
-
-## thm_mom_plot
-
-モーメントプロット。引数なしで実行すればUsageが出る
-
-## thm_local
-
-THEMIS dataのダウンロード元をSTEL mirror serverに変更する。具体的にはIDL system変数 !themis.remote_data_dir を[http://gemsis01.stelab.nagoya-u.ac.jp/data/themis/](http://gemsis01.stelab.nagoya-u.ac.jp/data/themis/) に設定する
-
-## thm_ucb
-
-↑の設定をUCB master serverに戻す。GBO Imagerのfull resolution dataをダウンロードする場合など。!themis.remote_data_dir を[http://themis.ssl.berkeley.eud/data/themis/](http://themis.ssl.berkeley.eud/data/themis/) に設定する
-
-## istp_local
-
-ISTP関係のデータファイルのdownload元をSTEL mirror serverに変更する。実際は!istp.remote_data_dir を[http://gemsis01.stelab.nagoya-u.ac.jp/data/istp/](http://gemsis01.stelab.nagoya-u.ac.jp/data/istp/) に設定する。STEL serverでミラーリングしているのはACE SWE, MFI のkey-parameter (K0), L2 data (H0: SWE 64  sec value, MFI 16 sec value)のみ。
-LANL, GOES, Wind, OMNI2 data などをdownloadする場合は以下のistp_cdaweb でCDAWeb のサイトに変更する
-
-## istp_cdaweb
-
-ISTP dataのdownload元をCDAWebのサイトに変更する
-
-## kyoto_load_symasy
-
-timespanで指定した時間のSYM-H/ASY-H指数をロードしてtplot変数にするprocedure。ロードする元データはgemsis01:/data/GROUND/GEOMAG/geom._indices/1min/symasy 以下にある。gemsis01上のcronjobにより、新しいデータはWDC/Kyotoから自動でDownloadされ、ここに追加される。
-
-	Ex) timespan, ‘2006-12-13’, 4, /day  
-	    kyoto_load_symasy
-	
-	->	kyoto_symasyh というtplot変数に格納される。
