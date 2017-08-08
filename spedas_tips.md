@@ -339,6 +339,12 @@ tplotでプロットをした後にtimebarコマンドで特定時刻を示す�
     IDL> spd_graphics_config 
     IDL> thm_graphics_config 
 
+またERG(Arase)データ用の同様のコマンドが[ERG-SC plugin for SPEDAS](https://ergsc.isee.nagoya-u.ac.jp/analysis/spedas/)に収録されている。それらを使っても同じことができる。
+
+    IDL> erg_init, /reset 
+    IDL> erg_graphics_config 
+
+
 ## <a name="zbuffer"></a> z-bufferの簡単な使い方
 
 z-bufferは仮想的な出力デバイスで、set_plot, 'z'と指定することで、プロット等でウィンドウに描画されたピクセル情報がメモリー上にビットマップとして格納される。バックグランドのshellスクリプトでプロットを自動作成する等、X-window出力が使えない環境でプロットを行う場合に使用すると便利である。以下、z-bufferを使ってプロットを画像ファイルに保存するためのサンプルコマンドを示す。
