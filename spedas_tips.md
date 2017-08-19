@@ -34,6 +34,7 @@
 * [z-bufferの簡単な使い方](#zbuffer)
 * [ylim+マウスクリックで直感的にY軸範囲を変える](#ylim)
 * [SolarSoft(SSW)とSPEDASとのコンフリクト](#ssw)
+* [サブルーチン内で任意の変数を完全に消去する](#delvarx)
 
 ----
 
@@ -398,3 +399,15 @@ tplotでスタックプロットを出している状態で引数無しで ylim 
     * ssl_general/tplot/tplot.pro  *(minmax , time_stamp , box)*
     * ssl_general/tplot/mplot.pro  *(minmax , box)*
     * ssl_general/tplot/get_ylimits.pro  *(minmax)*
+
+## <a name="delvarx"></a> 変数を完全に消去する (delvarx)
+
+IDL上で変数を消去(undefinedに)するにはdelvarが使えるが、Mainレベルのみ実行可能で、各procedure/function内では使用できない。NASA Astrolib にあるdelvarx.pro (https://idlastro.gsfc.nasa.gov/ftp/pro/misc/delvarx.pro)はMainレベル以外でも使用でき、かつheep_free を使ってメモリー上の実体も解放できる。
+
+     IDL> a = 1 
+     IDL> delvarx, a
+     IDL> help, a
+     A               UNDEFINED = <Undefined>
+     IDL>
+
+
