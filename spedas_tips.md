@@ -402,9 +402,13 @@ tplotでスタックプロットを出している状態で引数無しで ylim 
 
 ## <a name="delvarx"></a> 変数を完全に消去する (delvarx)
 
-IDL上で変数を消去(undefinedに)するにはdelvarが使えるが、Mainレベルのみ実行可能で、各procedure/function内では使用できない。NASA Astrolib にあるdelvarx.pro (https://idlastro.gsfc.nasa.gov/ftp/pro/misc/delvarx.pro)はMainレベル以外でも使用でき、かつheep_free を使ってメモリー上の実体も解放できる。
+IDL上で変数を消去(undefinedに)するにはdelvarが使えるが、Mainレベルのみ実行可能で、各procedure/function内では使用できない。undefine を使えばサブルーチン内でも変数を削除することができる。またNASA Astrolib にあるdelvarx.pro (https://idlastro.gsfc.nasa.gov/ftp/pro/misc/delvarx.pro)も同様にMainレベル以外でも使用でき、かつheep_free を使って明示的にメモリー上の実体も解放できる。temporary()を内部で使うundefineとの細かい違いは不明（通常の用途ではどちらも全く同じと考えてよいだろう）。
 
      IDL> a = 1 
+     IDL> undefine, a
+     IDL> help, a
+     A               UNDEFINED = <Undefined>
+     IDL> a = 1.0
      IDL> delvarx, a
      IDL> help, a
      A               UNDEFINED = <Undefined>
