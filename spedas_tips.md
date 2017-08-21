@@ -30,7 +30,7 @@
 * [スペクトルプロットでのデータ欠損埋めの制御 (datagap)](#section13)
 * [プロットパネルの右端に別のY軸(Y2軸)を表示する](#y2axis)
 * [tplotを実行した時に特定の時刻に縦線を表示する](#timebar)
-* [thm_initで色指定を再度行う](#thminit) 
+* [thm_init, erg_initで色指定を再度行う](#thminit) 
 * [z-bufferの簡単な使い方](#zbuffer)
 * [ylim+マウスクリックで直感的にY軸範囲を変える](#ylim)
 * [SolarSoft(SSW)とSPEDASとのコンフリクト](#ssw)
@@ -330,11 +330,13 @@ tplotでプロットをした後にtimebarコマンドで特定時刻を示す�
       IDL> tplot_options, 'timebar', 'gmag_event_time' 
       IDL> tplot, 'gmag_bx' 
 
-## <a name="thminit"></a> thm_initで色指定を再度行う
+## <a name="thminit"></a> thm_init, erg_initで色指定を再度行う
 
-通常IDLセッション起動直後にthm_init を実行することで、!themisシステム変数及びカラーテーブル・foreground/backgroundカラー等の色指定を行うが、これを後で再度実行したい場合は、resetキーワードを付けて実行する。
+通常IDLセッション起動直後にthm_initを実行することで、!themis or !ergシステム変数及びカラーテーブル・foreground/backgroundカラー等の色指定を行うが、これを後で再度実行したい場合は、resetキーワードを付けて実行する。
 
     IDL> thm_init, /reset 
+    THEMIS>      <---- promptがTHEMISに変わる(ただし色設定等の効果とは関係ない)
+
 もし上記の色指定だけを行いたい場合は、spd_graphics_config のみを実行すればよい。ただしこのコマンドはかなり最近のバージョン(2016-10-06版)のSPEDAS bleeding edgeから集録されており、それ以前はthm_graphic_config という名前だった。古いバージョンのSPEDASを使っている人はこのthm_graphics_config を代わりに実行すればよい。
 
     IDL> spd_graphics_config 
@@ -343,7 +345,8 @@ tplotでプロットをした後にtimebarコマンドで特定時刻を示す�
 またERG(Arase)データ用の同様のコマンドが[ERG-SC plugin for SPEDAS](https://ergsc.isee.nagoya-u.ac.jp/analysis/spedas/)に収録されている。それらを使っても同じことができる。
 
     IDL> erg_init, /reset 
-    IDL> erg_graphics_config 
+    ERG>       <---- プロンプトが変わる
+    IDL> erg_graphics_config   (グラフィック設定のみ初期化したい場合)
 
 
 ## <a name="zbuffer"></a> z-bufferの簡単な使い方
