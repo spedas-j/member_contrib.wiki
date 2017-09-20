@@ -92,6 +92,8 @@ min(), max()は以下のように使うことができる。
 compare_struct()を使って、2つの構造体が同じメンバー及びメンバーの値を持っているか(つまり２つの構造体が完全に同一か)を調べることができる。同一の場合は１，異なる場合は０を返す。
 
         IDL> if compare_struct( struc1, struc2 ) eq 1 then print, 'they are identical!'
+これはIDLやSPEDASにはバンドルされておらず、ソースコードをIDL Astrolib @NASA から入手する必要がある。
+https://idlastro.gsfc.nasa.gov/ftp/pro/structure/compare_struct.pro
 
 # IDL, SPEDAS の便利ワザ, tips など
 
