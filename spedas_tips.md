@@ -35,6 +35,7 @@
 * [ylim+マウスクリックで直感的にY軸範囲を変える](#ylim)
 * [SolarSoft(SSW)とSPEDASとのコンフリクト](#ssw)
 * [サブルーチン内で任意の変数を完全に消去する](#delvarx)
+* [tplotに時間x3次元配列を与えると何がプロットされるか？](#specplot_with_4d_array)
 
 ----
 
@@ -419,4 +420,13 @@ IDL上で変数を消去(undefinedに)するにはdelvarが使えるが、Main�
      A               UNDEFINED = <Undefined>
      IDL>
 
+## <a name="specplot_with_4d_array"></a> tplotに時刻x3次元配列を与えると何がプロットされるか？
+
+tplotに時刻x3次元の配列(計4次元)を含むtplot変数を与えてスペクトルプロットをさせた場合、tplot変数の中身が {x: timearr, y:arr[ time(N), a(N1), b(N2), c(N3) ], v1:v1arr, v2:v2arr, v3:v3arr }  とすれば、
+* 2つ目の次元、a(N1) についてarr を積分、結果としてintg_arr[ time(N), b(N2), c(N3) ] という配列にする。
+* c = 0 の部分、つまり arr2 = intg_arr[ time(N), b(N2), 0 ] という２次元配列を作る。
+* この arr2 を 時刻-v2arr 平面上にスペクトル描画
+という処理がなされる。
+
+少なくとも Nov., 2017時点でのspecplot.pro では上記のような仕様になっている。
 
