@@ -324,7 +324,7 @@ optionsコマンドを使って、あるtplot変数に**axis**属性を追加す
 上記の例では、multi tplot変数 `gmag_combined` をプロットする際に、プロットパネルの右端に [-1, 1] の範囲のY2軸を描画している。ystyle=9 はプロットパネルの右側のY軸を描画しないようにするためで、そうしないと元々のY軸にY2軸を重ね描きすることになり見難くなる。axis属性に与える構造体については、AXIS procedureのマニュアルを参照のこと。同様の方法でX2軸やZ2軸を描画することもできるはず。
 
 
-## <a name="timebar"></a> tplotを実行した時に特定の時刻に縦線を表示する
+## <a name="timebar"></a> tplotを実行した時に特定の時刻に縦線を表示する (timebar属性) 
 
 tplotでプロットをした後にtimebarコマンドで特定時刻を示す縦線を追加することができるが、tplotを実行する度に毎回同じ縦線を表示させたい場合は、tplot_optionsでtimebarという属性を設定することでできる。以下で、gmag_event_time が縦軸を表示させたい時刻を示すtplot変数。通常のtplot変数のように、X,Yメンバーを持った構造体から作成する。そのうちXメンバーの時刻のみが縦線を引く際に参照され、Yメンバーに入っている配列は無視される。
 
@@ -333,6 +333,21 @@ tplotでプロットをした後にtimebarコマンドで特定時刻を示す�
       2 gmag_event_time
       IDL> tplot_options, 'timebar', 'gmag_event_time' 
       IDL> tplot, 'gmag_bx' 
+
+また特定のデータのみに縦線を描画したい場合は、optionsを使って個別のtplot変数にtimebar属性を与えて、かつそれらを一括描画するコマンド tplot_apply_timebar を実行する。このtimebar属性には単なる時刻配列 ( ['2008-03-01/11:00','2008-03-01/12:00', ...] とかSPEDASの時刻形式(decimal UNIX time)の配列) を与えてもいいし、下記の例のように時刻配列を含む構造体を与えて、描画する線の属性を指定することもできる。
+
+      IDL> event_times = ['2008-03-01/11:00','2008-03-01/12:00', '2008-03-01/13:00'] 
+      IDL> options, 'gmag_bx', 'timebar', event_times
+      IDL> tplot, 'gmag_bx' & tplot_apply_timebar 
+
+      IDL> options, 'gmag_bx', 'timebar', {time:event_times, linestyle=2, color=3, thick=2} 
+      IDL> tplot, 'gmag_bx' & tplot_apply_timebar 
+
+      IDL> tplot_apply_timebar, /clear   ;;縦線を消す
+      IDL> tplot_apply_timebar, 'gmag_bx', /clear  ;;特定のtplot変数のパネルのみ縦線を消す
+
+またこの機能の親戚で、パネル内に横線を引く機能もある。その機能の属性名は databar で、構造体で横線の指定をする場合は、{yval:[..,.., ], linestyle=2} のように yval という構造体メンバーに入れるようにする。
+
 
 ## <a name="thminit"></a> thm_init, erg_initで色指定を再度行う
 
