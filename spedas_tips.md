@@ -334,7 +334,7 @@ tplotでプロットをした後にtimebarコマンドで特定時刻を示す�
       IDL> tplot_options, 'timebar', 'gmag_event_time' 
       IDL> tplot, 'gmag_bx' 
 
-また特定のデータのみに縦線を描画したい場合は、optionsを使って個別のtplot変数にtimebar属性を与えて、かつそれらを一括描画するコマンド tplot_apply_timebar を実行する。このtimebar属性には単なる時刻配列 ( ['2008-03-01/11:00','2008-03-01/12:00', ...] とかSPEDASの時刻形式(decimal UNIX time)の配列) を与えてもいいし、下記の例のように時刻配列を含む構造体を与えて、描画する線の属性を指定することもできる。
+また特定のデータのみに縦線を描画したい場合は、optionsを使って個別のtplot変数に**timebar属性**を与えて、かつそれらを一括描画するコマンド tplot_apply_timebar を実行する。このtimebar属性には単なる時刻配列 ( ['2008-03-01/11:00','2008-03-01/12:00', ...] とかSPEDASの時刻形式(decimal UNIX time)の配列) を与えてもいいし、下記の例のように時刻配列を含む構造体を与えて、描画する線の属性を指定することもできる。
 
       IDL> event_times = ['2008-03-01/11:00','2008-03-01/12:00', '2008-03-01/13:00'] 
       IDL> options, 'gmag_bx', 'timebar', event_times
@@ -346,7 +346,7 @@ tplotでプロットをした後にtimebarコマンドで特定時刻を示す�
       IDL> tplot_apply_timebar, /clear   ;;縦線を消す
       IDL> tplot_apply_timebar, 'gmag_bx', /clear  ;;特定のtplot変数のパネルのみ縦線を消す
 
-またこの機能の親戚で、パネル内に横線を引く機能もある。その機能の属性名は databar で、構造体で横線の指定をする場合は、{yval:[..,.., ], linestyle=2} のように yval という構造体メンバーに入れるようにする。
+またこの機能の親戚で、パネル内に横線を引く機能もある。その機能の属性名は **databar** で、構造体で横線の指定をする場合は、{yval:[..,.., ], linestyle=2} のように yval という構造体メンバーに入れるようにする。また横線を消すコマンドは **tplot_apply_databar** であり、使い方は tplot_apply_timebar と同様である。
 
 
 ## <a name="thminit"></a> thm_init, erg_initで色指定を再度行う
