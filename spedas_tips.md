@@ -424,7 +424,7 @@ tplotでスタックプロットを出している状態で引数無しで ylim 
 
 なお、某氏のご厚意により、コンフリクトを起こすpro/funのコンプリートリストを提供して頂いたので、member_contribリポジトリに置かせてもらっている。( https://github.com/spedas-j/member_contrib/blob/master/misc/spedas2ssw/SPEDAS_SSW_conflicts.txt )
 
-また上記とは別に、UCBの原氏よりSSWやSPEDASのpro/funのコンフリクトを認識して自動でコンパイルし直すスクリプトを提供して戴いたので、合わせて同じディレクトリに置かせて頂いている(https://github.com/spedas-j/member_contrib/blob/master/misc/spedas2ssw/spedas2ssw.pro)。
+また上記とは別に、UCBの原氏よりSSWやSPEDASのpro/funのコンフリクトを認識して自動でコンパイルし直すスクリプトを提供して戴いたので、合わせて同じディレクトリに置かせて頂いている( https://github.com/spedas-j/member_contrib/blob/master/misc/spedas2ssw/spedas2ssw.pro )。
 自己責任で使用して頂く分には構わないとのこと。もし更新や更新希望(新たなコンフリクトが見つかったなど?)があった場合は、ぜひお知らせください。
 
 
