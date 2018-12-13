@@ -394,7 +394,7 @@ tplotでスタックプロットを出している状態で引数無しで ylim 
 
 ## <a name="ssw"></a> SolarSoft (SSW)とSPEDASとのコンフリクト
 
-太陽業界で広く使われているSolarSoft(SSW)とSPEDASとを同時にコマンド検索パスに入れて実行すると、両者に存在する同名のprocedure/function(しかし引数等が異なる)が誤って実行されエラーになることがある。有名な例としては、minmax()がその１つである。残念ながら簡単な回避策は無く、コンフリクトしているprocedure/functionを別名にして、かつ内部でそれを呼んでいる別コマンド・スクリプトを地道に書き換えていくしかない。
+太陽業界で広く使われているSolarSoft(SSW)とSPEDASとを同時にコマンド検索パスに入れて実行すると、両者に存在する同名のprocedure/function(しかし引数等が異なる)が誤って実行されエラーになることがある。有名な例としては、minmax()などである。両者を一緒にコマンド検索パスに入れた状態で使う場合、コンフリクトしているprocedure/functionを毎回コンパイルし直すしかない。
 
 どのprocedure/functionがコンフリクトするかについて某氏より情報提供して頂いたので、それを以下に記載する。これ以外にももっと色々コンフリクトしていると思われるので、気がついたものから追記していく予定。
 
@@ -421,6 +421,11 @@ tplotでスタックプロットを出している状態で引数無しで ylim 
     * ssl_general/tplot/tplot.pro  *(minmax , time_stamp , box)*
     * ssl_general/tplot/mplot.pro  *(minmax , box)*
     * ssl_general/tplot/get_ylimits.pro  *(minmax)*
+
+なお、某氏のご厚意により、コンフリクトを起こすpro/funのコンプリートリストを提供して頂いたので、member_contribリポジトリに置かせてもらっている。( https://github.com/spedas-j/member_contrib/blob/master/misc/spedas2ssw/SPEDAS_SSW_conflicts.txt )
+
+また上記とは別に、UCBの原氏よりSSWやSPEDASのpro/funのコンフリクトを認識して自動でコンパイルし直すスクリプトを提供して戴いたので、合わせて同じディレクトリに置かせて頂いている(https://github.com/spedas-j/member_contrib/blob/master/misc/spedas2ssw/spedas2ssw.pro)。自己責任で使用して頂く分には構わないとのこと。もし更新や更新希望(新たなコンフリクトが見つかったなど?)があった場合は、ぜひお知らせください。
+
 
 ## <a name="delvarx"></a> 変数を完全に消去する (undefine, delvarx)
 
@@ -455,4 +460,3 @@ tplotに時刻x3次元の配列(計4次元)を含むtplot変数を与えてス�
        1 2 3 4 5 6 7 
 
 内部で単に `return, arr[  uniq( arr, sort(arr) )  ]` を実行しているだけである。
-
