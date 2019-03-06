@@ -124,6 +124,8 @@ store_dataで複数のtplot var.を1つにまとめたtplot var.を作ってtplo
 	    tplot_options, var_label=var_label_str 
 	    tplot
 
+一度指定したvar_labelを非表示にしたい場合は、tplot_options, var_label=0 とする。
+
 ## <a name="section3"></a> 値が単調増加している配列の中から、指定した値を超えない中で最大となる値の配列番号を得るには？ (max()とwhere()を使った常套手段)
 
 例えばエネルギーbinのような配列から、該当binの番号を計算したりするのに使う方法。
