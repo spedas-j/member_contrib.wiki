@@ -37,6 +37,7 @@
 * [サブルーチン内で任意の変数を完全に消去する](#delvarx)
 * [tplotに時間x3次元配列を与えると何がプロットされるか？](#specplot_with_4d_array)
 * [配列をソートしてユニーク要素を抜き出す (spd_uniq) ](#spd_uniq)
+* [ベクトル量の各成分を別のlinestyleで表示する (linestyles属性) ](#linestyles)
 
 ----
 
@@ -463,3 +464,12 @@ tplotに時刻x3次元の配列(計4次元)を含むtplot変数を与えてス�
        1 2 3 4 5 6 7 
 
 内部で単に `return, arr[  uniq( arr, sort(arr) )  ]` を実行しているだけである。
+
+
+## <a name="linestyles"></a> ベクトル量の各成分を別のlinestyleで表示する (linestyles属性)
+
+IDLのplotコマンドでは、linestyleキーワードに適当な数字を与えることで線種を実線・破線・点線にすることができる。tplotコマンドでベクトル量(例えば磁場3成分の時系列データのtplot変数)を線プロットする際に、linestyles属性に整数の配列を設定することで、各成分をそれぞれ指定した線種でプロットすることができる。
+
+     IDL> options, 'erg_mgf_l2_mag_8sec_sm', linestyles=[0, 1, 2]
+     IDL> tplot, 'erg_mgf_l2_mag_8sec_sm'
+
