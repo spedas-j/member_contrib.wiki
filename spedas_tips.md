@@ -38,6 +38,7 @@
 * [tplotに時間x3次元配列を与えると何がプロットされるか？](#specplot_with_4d_array)
 * [配列をソートしてユニーク要素を抜き出す (spd_uniq) ](#spd_uniq)
 * [ベクトル量の各成分を別のlinestyleで表示する (linestyles属性) ](#linestyles)
+* [var_labelで指定した値と日時ラベルの順番を入れ替える (version) ](#tplot_options_version)
 
 ----
 
@@ -473,3 +474,16 @@ IDLのplotコマンドでは、linestyleキーワードに適当な数字を与�
      IDL> options, 'erg_mgf_l2_mag_8sec_sm', linestyles=[0, 1, 2]
      IDL> tplot, 'erg_mgf_l2_mag_8sec_sm'
 
+## <a name="tplot_options_version"></a> var_labelで指定した値と日時ラベルの順番を入れ替える (version)
+
+プロットの下に衛星の位置等を表示させるにはtplot_options でvar_labelを指定するが、通常はvar_labelの値が上になり、一番底に時刻ラベルが付く。このvar_label + 時刻ラベルの表示の仕方を、versionという属性の値を変えることで何パターンか変えることができる。
+
+     IDL> tplot_options, version=0  ;; version=3と同じ。
+     IDL> tplot_options, version=1  ;; Time (UT) hours after YYYY-MM-DD、var_labelは非表示  
+     IDL> tplot_options, version=2  ;; 時刻ラベル、var_labelの順に表示(しかし表示がバグってる！)
+     IDL> tplot_options, version=3  ;; デフォルト (var_label, 時刻ラベルの順に表示)
+     IDL> tplot_options, version=4  ;; Seconds after launch、var_labelは非表示
+     IDL> tplot_options, version=5  ;; var_labelのみ表示、時刻ラベルは表示しない
+     IDL> tplot_options, version=6  ;; 時刻ラベル、var_labelの順に表示(こっちはちゃんと動く)
+
+特に指定しないとversion=3としてtplotの描画がなされる。時刻ラベルをvar_labelより上に表示したければ、version=6 と指定すればよい。
