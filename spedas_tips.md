@@ -493,18 +493,18 @@ IDLのplotコマンドでは、linestyleキーワードに適当な数字を与�
 
 tplot変数をtplotコマンドでプロットすると、線プロットの場合は、tplot変数の時刻ラベルが示す時刻の位置を節点とする線が描画され、スペクトルタイプのプロットの場合は、ピクセルの横軸方向の中心が時刻ラベルが示す時刻の位置になるようにスペクトルが描画される。しかし時刻ラベルが観測積分時間の先頭になっている場合は、その先頭時刻ではなくそこから観測積分時間の半分だけずらしたところを節点・中心とする線プロット・スペクトルプロットを描画したい場合がよくある。そのような時は、tplot変数構造体に**tshift**という要素を入れて、そこにプロットの時刻シフト値を入れておけばよい。
 
-    IDL> get_data, 'test', data=d 
+    IDL> get_data, 'test', data=d   ;; 例として、何かの1分値の3次元ベクトル時系列データとする
     IDL> help, d
     ** Structure <1714828>, 2 tags, length=345984, data length=345984, refs=1:
-    X               DOUBLE    Array[10812]
-    Y               DOUBLE    Array[10812, 3]
-    IDL> str_element, d, 'tshift', 30.D, /add_replace
+    X               DOUBLE    Array[1440]
+    Y               DOUBLE    Array[1440, 3]
+    IDL> str_element, d, 'tshift', 30.D, /add_replace  ;; 30秒後ろにずらしてプロット点を描画する設定
     IDL> help, d
     ** Structure <1714828>, 2 tags, length=345984, data length=345984, refs=1:
-    X               DOUBLE    Array[10812]
-    Y               DOUBLE    Array[10812, 3]
+    X               DOUBLE    Array[1440]
+    Y               DOUBLE    Array[1440, 3]
     TSHIFT          DOUBLE    30.000000
     IDL> store_data, 'test_shifted', data=d
-    IDL> tplot, [ 'test', 'test_shift' ] 
+    IDL> tplot, [ 'test', 'test_shift' ] ;; 元データのプロットと30秒後ろにずらしたプロットとを一緒に描画
 
  
