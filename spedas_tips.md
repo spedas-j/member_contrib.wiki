@@ -39,6 +39,7 @@
 * [配列をソートしてユニーク要素を抜き出す (spd_uniq) ](#spd_uniq)
 * [ベクトル量の各成分を別のlinestyleで表示する (linestyles属性) ](#linestyles)
 * [var_labelで指定した値と日時ラベルの順番を入れ替える (version) ](#tplot_options_version)
+* [時刻を固定幅分ずらしてプロットするには？ (tshift) ](#tshift)
 
 ----
 
@@ -487,3 +488,23 @@ IDLのplotコマンドでは、linestyleキーワードに適当な数字を与�
      IDL> tplot_options, version=6  ;; 時刻ラベル、var_labelの順に表示(こっちはちゃんと動く)
 
 特に指定しないとversion=3としてtplotの描画がなされる。時刻ラベルをvar_labelより上に表示したければ、version=6 と指定すればよい。
+
+## <a name="tshift"></a> 時刻を固定幅分ずらしてプロットするには？ (tshift)
+
+tplot変数をtplotコマンドでプロットすると、線プロットの場合は、tplot変数の時刻ラベルが示す時刻の位置を節点とする線が描画され、スペクトルタイプのプロットの場合は、ピクセルの横軸方向の中心が時刻ラベルが示す時刻の位置になるようにスペクトルが描画される。しかし時刻ラベルが観測積分時間の先頭になっている場合は、その先頭時刻ではなくそこから観測積分時間の半分だけずらしたところを節点・中心とする線プロット・スペクトルプロットを描画したい場合がよくある。そのような時は、tplot変数構造体に**tshift**という要素を入れて、そこにプロットの時刻シフト値を入れておけばよい。
+
+    IDL> get_data, 'test', data=d 
+    IDL> help, d
+    ** Structure <1714828>, 2 tags, length=345984, data length=345984, refs=1:
+    X               DOUBLE    Array[10812]
+    Y               DOUBLE    Array[10812, 3]
+    IDL> str_element, d, 'tshift', 30.D, /add_replace
+    IDL> help, d
+    ** Structure <1714828>, 2 tags, length=345984, data length=345984, refs=1:
+    X               DOUBLE    Array[10812]
+    Y               DOUBLE    Array[10812, 3]
+    TSHIFT          DOUBLE    30.000000
+    IDL> store_data, 'test_shifted', data=d
+    IDL> tplot, [ 'test', 'test_shift' ] 
+
+ 
