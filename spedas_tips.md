@@ -41,6 +41,8 @@
 * [var_labelで指定した値と日時ラベルの順番を入れ替える (version) ](#tplot_options_version)
 * [時刻を固定幅分ずらしてプロットするには？ (tshift) ](#tshift)
 * [Tsyganenko-Sitnov 2005 磁場モデルのW parameter ](#ts05model)
+* [Y,Z軸に表示される数値をべき乗で表示するには? ](#scientific) 
+
 
 ----
 
@@ -515,5 +517,13 @@ tplot変数をtplotコマンドでプロットすると、線プロットの場�
 W parameterはSPEDASに集録されているライブラリを使って計算することもできるし、Tsyganenko氏自身のwebsite( http://geo.phys.spbu.ru/~tsyganenko/modeling.html )やVan Allen Probes衛星のECT/HOPEチームのwebsiteからも取得できる(QinDenton parameterに集録)。しかしながら、これらの計算結果は厳密には一致しない。以下に、ある期間のW parameterをSPEDAS+IDL-GEOPACKを使って計算したもの(SPEDAS corrected)、QinDenton parameterに含まれている値(QD_params)、及びTsyganenko氏のwebsiteから取得したテキストファイルの値(by N.A.Tsyg.)を一緒にプロットする。ただし、SPEDASで計算したものは、そのままだと値が他の２つから大きくずれてしまうので、実際に下図に示しているのは、入力観測値にある補正を加えて計算した結果である。6つのW parameterの中では、W2 が一番Tsyganenko氏の計算値からのずれが大きい。補正したSPEDAS計算値は、W2以外の5つのparameterは概ねTsyganenko氏の計算値と合っている。一方で、QinDenton parameterに含まれている値は、他２つからのずれが大きい。
 
 ![](https://96482e89-a-62cb3a1a-s-sites.googlegroups.com/site/ergsuperdarn/Home/images/comp_ts05_w_params.png?attachauth=ANoY7cqbe7kvPFuBtOxCM5w6HtGrcuKXoXLcQn97PQB293QmU_448t-ZqMwoMRCwvfpoLqvpyz2itWobWQpAmp9kckTPrr-Bek3jEKYWe-PGwgTb0gAVcI7fLeV4J8_zlvCfr0erlFB0C2DFi_1M5XDOzy8DtG9mEqqyvoXxsbQt9Eletl-Jtee6Bf_XR1w9lb2jXrFyGMtBpVeyncVJQTYjQF07V_M9SP5tDNut-S4Boq9_fiwylKBIad2cUNdhljh78WOU3-6W&attredirects=0)
+
+
+## <a name="scientific"></a> Y,Z軸に表示される数値をべき乗で表示するには? 
+
+tplotで作成する線プロットやスペクトルプロットで、縦軸(Y軸)やカラースケール(Z軸)の数値をべき乗表示するには、数値を引数にしてべき乗表示の文字列を返すような関数を定義して、その関数名をytickformat, ztickformat 属性に入れる必要がある。ERG-SC plug-inに含まれているpwr10tick もそのような目的で作られた関数である。しかしy/ztickunits に単に 'scientific' という文字列を入れておくだけで、同様の表示ができるらしい。確かにやってみると、できる。
+
+    options, 'tplot_var1', ytickunits='scientific'  ;; 縦軸の数値をべき乗表示
+    options, 'tplot_var2', ztickunits='scientific'  ;; スペクトルプロットのカラースケールの数値をべき乗表示
 
 
