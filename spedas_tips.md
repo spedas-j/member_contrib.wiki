@@ -507,4 +507,8 @@ tplot変数をtplotコマンドでプロットすると、線プロットの場�
     IDL> store_data, 'test_shifted', data=d
     IDL> tplot, [ 'test', 'test_shift' ] ;; 元データのプロットと30秒後ろにずらしたプロットとを一緒に描画
 
+## <a name="ts05model"></a> Tsyganenko-Sitnov 2005 磁場モデルのW parameter
+
+
+![](https://96482e89-a-62cb3a1a-s-sites.googlegroups.com/site/ergsuperdarn/Home/images/comp_ts05_w_params.png?attachauth=ANoY7cqbe7kvPFuBtOxCM5w6HtGrcuKXoXLcQn97PQB293QmU_448t-ZqMwoMRCwvfpoLqvpyz2itWobWQpAmp9kckTPrr-Bek3jEKYWe-PGwgTb0gAVcI7fLeV4J8_zlvCfr0erlFB0C2DFi_1M5XDOzy8DtG9mEqqyvoXxsbQt9Eletl-Jtee6Bf_XR1w9lb2jXrFyGMtBpVeyncVJQTYjQF07V_M9SP5tDNut-S4Boq9_fiwylKBIad2cUNdhljh78WOU3-6W&attredirects=0)
  
