@@ -518,6 +518,9 @@ W parameterはSPEDASに集録されているライブラリを使って計算す
 
 ![](https://96482e89-a-62cb3a1a-s-sites.googlegroups.com/site/ergsuperdarn/Home/images/comp_ts05_w_params.png?attachauth=ANoY7cqbe7kvPFuBtOxCM5w6HtGrcuKXoXLcQn97PQB293QmU_448t-ZqMwoMRCwvfpoLqvpyz2itWobWQpAmp9kckTPrr-Bek3jEKYWe-PGwgTb0gAVcI7fLeV4J8_zlvCfr0erlFB0C2DFi_1M5XDOzy8DtG9mEqqyvoXxsbQt9Eletl-Jtee6Bf_XR1w9lb2jXrFyGMtBpVeyncVJQTYjQF07V_M9SP5tDNut-S4Boq9_fiwylKBIad2cUNdhljh78WOU3-6W&attredirects=0)
 
+W parameterの計算について、どうやったらTsyganenko氏の計算を再現できるのかわからない。わかった人は教えてください。
+差し当たって、SPEDASで計算した値をTsyganenko氏謹製のテキストファイルと比較してみて大体合っていることを確認してから、実際のモデル磁場値計算は磁力線トレースをやるようにするしかないかも。
+
 
 ## <a name="scientific"></a> Y,Z軸に表示される数値をべき乗で表示するには? 
 
