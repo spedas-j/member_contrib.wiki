@@ -40,6 +40,7 @@
 * [ベクトル量の各成分を別のlinestyleで表示する (linestyles属性) ](#linestyles)
 * [var_labelで指定した値と日時ラベルの順番を入れ替える (version) ](#tplot_options_version)
 * [時刻を固定幅分ずらしてプロットするには？ (tshift) ](#tshift)
+* [Tsyganenko-Sitnov 2005 磁場モデルのW parameter ](#ts05model)
 
 ----
 
@@ -509,6 +510,10 @@ tplot変数をtplotコマンドでプロットすると、線プロットの場�
 
 ## <a name="ts05model"></a> Tsyganenko-Sitnov 2005 磁場モデルのW parameter
 
+2019年時点でTS07D modelなどの新しいモデルもあるが、地磁気・太陽風データから自分で必要なパラメータを計算してモデル値を導出できる、Tsyganenko-Sitnov 2005 (TS05) 地球磁気圏磁場モデル ( https://doi.org/10.1029/2004JA010798 )はよく利用されている。このモデルを使うためには、W parameterという6つの値を計算して、それをGEOPACK 等のルーチンに与える必要がある。
+
+W parameterはSPEDASに集録されているライブラリを使って計算することもできるし、Tsyganenko氏自身のwebsite( http://geo.phys.spbu.ru/~tsyganenko/modeling.html )やVan Allen Probes衛星のECT/HOPEチームのwebsiteからも取得できる(QinDenton parameterに集録)。しかしながら、これらの計算結果は厳密には一致しない。以下に、ある期間のW parameterをSPEDAS+IDL-GEOPACKを使って計算したもの(SPEDAS corrected)、QinDenton parameterに含まれている値(QD_params)、及びTsyganenko氏のwebsiteから取得したテキストファイルの値(by N.A.Tsyg.)を一緒にプロットする。ただし、SPEDASで計算したものは、そのままだと値が他の２つから大きくずれてしまうので、実際に下図に示しているのは、入力観測値にある補正を加えて計算した結果である。6つのW parameterの中では、W2 が一番Tsyganenko氏の計算値からのずれが大きい。補正したSPEDAS計算値は、W2以外の5つのparameterは概ねTsyganenko氏の計算値と合っている。一方で、QinDenton parameterに含まれている値は、他２つからのずれが大きい。
 
 ![](https://96482e89-a-62cb3a1a-s-sites.googlegroups.com/site/ergsuperdarn/Home/images/comp_ts05_w_params.png?attachauth=ANoY7cqbe7kvPFuBtOxCM5w6HtGrcuKXoXLcQn97PQB293QmU_448t-ZqMwoMRCwvfpoLqvpyz2itWobWQpAmp9kckTPrr-Bek3jEKYWe-PGwgTb0gAVcI7fLeV4J8_zlvCfr0erlFB0C2DFi_1M5XDOzy8DtG9mEqqyvoXxsbQt9Eletl-Jtee6Bf_XR1w9lb2jXrFyGMtBpVeyncVJQTYjQF07V_M9SP5tDNut-S4Boq9_fiwylKBIad2cUNdhljh78WOU3-6W&attredirects=0)
- 
+
+
