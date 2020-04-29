@@ -514,7 +514,7 @@ tplot変数をtplotコマンドでプロットすると、線プロットの場�
 
 2019年時点でTS07D modelなどの新しいモデルもあるが、地磁気・太陽風データから自分で必要なパラメータを計算してモデル値を導出できる、Tsyganenko-Sitnov 2005 (TS05) 地球磁気圏磁場モデル ( https://doi.org/10.1029/2004JA010798 )は依然よく利用されている。このモデルを使うためには、W parameterという6つの値を計算して、それをGEOPACK 等のルーチンに与える必要がある。
 
-W parameterは、SPEDASに集録されているライブラリ (get_tsy_params + geopack_getw) を使って計算することもできるし、Dr. N. Tsyganenko自身のwebsite( http://geo.phys.spbu.ru/~tsyganenko/modeling.html , 2018年分までしか無い? )やVan Allen Probes衛星のECT/HOPEチームのwebsiteからも取得できる(QinDenton parameterに集録)。しかしながら、これらの値はちゃんと一致してはいない。以下に、ある期間のW parameterをSPEDASを使って計算したもの(by SPEDAS, オレンジ線)、QinDenton parameterに含まれている値(QD_params, 緑線)、及びDr. Tsyganenkoのwebsiteから取得したテキストファイルの値(by N.A.Tsyg., 黒線)を一緒にプロットする。
+W parameterは、SPEDASに集録されているライブラリ (get_tsy_params + geopack_getw) を使って計算することもできるし、Dr. N. Tsyganenko自身のwebsite( http://geo.phys.spbu.ru/~tsyganenko/modeling.html )やVan Allen Probes衛星のECT/HOPEチームのwebsiteからも取得できる(QinDenton parameterに集録)。しかしながら、これらの値はちゃんと一致してはいない。以下に、ある期間のW parameterをSPEDASを使って計算したもの(by SPEDAS, オレンジ線)、QinDenton parameterに含まれている値(QD_params, 緑線)、及びDr. Tsyganenkoのwebsiteから取得したテキストファイルの値(by N.A.Tsyg., 黒線)を一緒にプロットする。
 
 Dr. Tsyganenkoによるinput parameter fileの値が正解だと思われるので、それと比較すると、SPEDASのものもQinDenton parameterのものも、正しい値からずれている。6つのW parameterの中では W2 が一番ずれが大きく、次いでW1, W4のずれが大きい。SPEDASのものはトレンドとしてはDr. Tsyganenko謹製パラメータをfollowしているが、QinDenton parameterのものは、特に磁気嵐のピーク辺りで変な変動をしており、他２つとの違いが大きくなっている。
 
