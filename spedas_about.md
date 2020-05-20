@@ -48,7 +48,7 @@ SPEDASには公式版(半年～1年に1回リリースされる安定版)と開�
 
 開発版(bleeding edge)は最新のライブラリが収録されるが、デバッグが十分されていないこともある。初心者は公式版をインストールすることを推奨されているが、Van Allen Probes (VAP)、MAVEN、MMS、ERGデータなど最新の衛星データを解析したい場合は、プログラムが日々更新されている**開発版を使うようにし、さらに定期的に最新のものに入れ替える**方がいいだろう。
 
-公式版をインストールする場合、上記の spedas_?_?? (?_?? の部分がバージョン番号)というフォルダのうち一番新しいものインストールする。2017年7月現在、最新は spedas_2_00　となっている。 spedas_?_??.zip をダウンロードして、自分のPC上の適当なディレクトリ・フォルダの中で解凍する。解凍すると出てくる **idl** というディレクトリ以下が **再帰的に(つまりその下のサブディレクトリが全て)含まれるようにコマンド検索パスを設定** するだけ。コマンド検索パスはUnix版およびMac版IDLの場合は IDL_PATH という環境変数にディレクトリパスを書くことで設定するが、Windows版の場合はスタートメニューの中のIDLフォルダにあるIDL Workbench を起動し、[ウィンドウ]→[設定]→[IDL]→[パス] のところのIDLパスとして上記の **idl** フォルダを指定する。
+公式版をインストールする場合、上記の spedas_?_?? (?_?? の部分がバージョン番号)というフォルダのうち一番新しいものインストールする。2020年5月現在、最新は spedas_3_20　となっている。 spedas_?_??.zip をダウンロードして、自分のPC上の適当なディレクトリ・フォルダの中で解凍する。解凍すると出てくる **idl** というディレクトリ以下が **再帰的に(つまりその下のサブディレクトリが全て)含まれるようにコマンド検索パスを設定** するだけ。コマンド検索パスはUnix版およびMac版IDLの場合は IDL_PATH という環境変数にディレクトリパスを書くことで設定するが、Windows版の場合はスタートメニューの中のIDLフォルダにあるIDL Workbench を起動し、[ウィンドウ]→[設定]→[IDL]→[パス] のところのIDLパスとして上記の **idl** フォルダを指定する。
 
 その後IDLを起動してから、IDLのプロンプトのところで thm_init (テミス・イニットと呼ばれる)コマンドを実行する。
 
@@ -88,12 +88,12 @@ ERG-SCプラグインもIUGONETプラグインも公式版SPEDASよりもずっ�
 
 ### CDFファイル読込のための修正パッチの適用
 
-詳細はCDFの本家サイト[http://cdf.gsfc.nasa.gov/html/cdf_patch_for_idl.html](http://cdf.gsfc.nasa.gov/html/cdf_patch_for_idl.html) を参照のこと。特にVAP・MMS・ERG等の最新データを扱う場合、version 3.6.3.1かそれ以降のCDF_TT2000 形式の時刻データに対応したバージョンが必須である。version 3.6.3.1 or newerであれば、2017年1月1日に挿入されたうるう秒にも対応する。(2017年以降のデータを読み込む場合は必須)
+詳細はCDFの本家サイト[http://cdf.gsfc.nasa.gov/html/cdf_patch_for_idl.html](http://cdf.gsfc.nasa.gov/html/cdf_patch_for_idl.html) を参照のこと。特にVAP・MMS・ERG等の最新データを扱う場合、version 3.6.3.1かそれ以降のCDF_TT2000 形式の時刻データに対応したバージョンが必須である。また、最新のうるう秒にも順次対応していくので、なるべく新しいversionをインストールするべきである。(2020年5月時点での最新versionは 3.7.1 )
 
 ### IDL_GEOPACKをインストールする
 
 JHU/APL のHaje Korth氏より、Tsyganenko model計算およびGEOPACK(地球物理系座標間の座標変換、磁力線トレースツール)をIDL上で動かすためのdynamic link module (DLM) が提供されており、これをインストールするとTDASの中のTsyganenko model関係のprocedureが使用できるようになる。Tsyganenko model計算をするつもりがなければ、インストールする必要はない。
-このDLMを使うと、座標変換等の演算がIDL native版のプログラムを使う場合と比較して数十倍(!)速くなるので、必ずインストールするべし。なお2017年4月時点での最新バージョンはver. 9.4 である。
+このDLMを使うと、座標変換等の演算がIDL native版のプログラムを使う場合と比較して数十倍(!)速くなるので、必ずインストールするべし。なお2020年5月時点での最新バージョンはver. 10.6 であり、IGRF-13に対応している。
 
 Windows PC, Mac, Linuxマシーンどれでも簡単にインストールできる。以下のサイトに置かれているzipファイルをダウンロードして、適当な場所に展開する。
 
@@ -109,9 +109,9 @@ Mac-PPC, Mac-x86, Sun, Sun64, Linux32, Linux64 用のファイルが置いてあ
 
     IDL> geopack_help 
 
-    % IDL_GEOPACK Version 9.4. DLM Interface Copyright (c) 2015 Haje Korth, JHU/APL.
-    % Disclaimer: This free software comes with ABSOLUTELY NO WARRANTY. Please refer to the documentation for
-    "Rules of the Road".
+    % IDL_GEOPACK Version 10.6. DLM Interface Copyright (c) 2020 Haje Korth, JHU/APL.
+    % Disclaimer: This free software comes with ABSOLUTELY NO WARRANTY. Please refer 
+    % to the documentation for "Rules of the Road".
     % Loaded DLM: GEOPACK.
     % IDL Geopack Routines:
     % GEOPACK_RECALC(_08), year, doy, hh, mm, ss.
