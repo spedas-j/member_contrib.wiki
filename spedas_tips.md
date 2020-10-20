@@ -42,6 +42,7 @@
 * [時刻を固定幅分ずらしてプロットするには？ (tshift) ](#tshift)
 * [Tsyganenko-Sitnov 2005 磁場モデルのW parameter ](#ts05model)
 * [Y,Z軸に表示される数値をべき乗で表示するには? ](#scientific) 
+* [プロット中の一部の時間帯をhatchするには? ](#highlight) 
 
 
 ----
@@ -532,3 +533,23 @@ tplotで作成する線プロットやスペクトルプロットで、縦軸(Y�
     options, 'tplot_var2', ztickunits='scientific'  ;; スペクトルプロットのカラースケールの数値をべき乗表示
 
 
+## <a name="highlight"></a> プロット中の一部の時間帯をhatchするには?
+
+`highlight_time_interval`というコマンドを使うと、tplot変数のパネル内で、ある時間帯を指定した色で塗りつぶしたり、斜線をかけたりすることができる。これはtplot変数にtime_fill_intv属性を設定することで実現されている。手動でtime_fill_intv属性を設定してもいいがちょっと面倒なので、`highlight_time_interval`コマンドを使う方がわかりやすいと思われる。
+
+    tplot, 'erg_hep_l2_FEDO_L' 
+    highlight_time_interval, 'erg_hep_l2_FEDO_L', color = 5
+    tplot  ;;replot the previous panels
+これでctimeが動いて、マウスクリック2回でプロット上でhatchしたい時間帯の最初と終わり指定すると、そこがcolorで指定した色(FAST-specialカラーテーブルだと5番はyellow)で塗りつぶされる。また以下のようにキーワードを使って明示的にhatched intervalを指定することもできる。
+
+    highlight_time_interval, 'erg_hep_l2_FEDO_L', time_interval='2017-03-27/'+['06:00','08:00'], color = 5
+
+さらに、line_fillキーワードをセットすれば塗りつぶしではなく網掛けをすることもできる。以下は斜め線で網掛けをする例。
+
+    highlight_time_interval, 'erg_hep_l2_FEDO_L', time_interval='2017-03-27/'+['06:00','08:00'], color = 0, line_fill=1, orientation = 45. 
+
+deleteキーワードをセットすれば、highlight設定を削除することができる。
+
+    highlight_time_interval, 'erg_hep_l2_FEDO_L', /delete 
+
+上記の例の他に、複数の時間帯を指定して塗り潰し・網掛けすることもできるし、line_fillの方はlinestyle, thick等のお馴染みの属性もそのまま渡せるようである。詳細は spdsw/general/examples/crib_highlight_time_interval.pro を参照のこと。
