@@ -519,7 +519,7 @@ W parameterは、SPEDASに集録されているライブラリ (get_tsy_params +
 
 Dr. Tsyganenkoによるinput parameter fileの値が正解だと思われるので、それと比較すると、SPEDASのものもQinDenton parameterのものも、正しい値からずれている。6つのW parameterの中では W2 が一番ずれが大きく、次いでW1, W4のずれが大きい。SPEDASのものはトレンドとしてはDr. Tsyganenko謹製パラメータをfollowしているが、QinDenton parameterのものは、特に磁気嵐のピーク辺りで変な変動をしており、他２つとの違いが大きくなっている。
 
-![](https://96482e89-a-62cb3a1a-s-sites.googlegroups.com/site/ergsuperdarn/Home/images/comp_ts05_w_params.png?attachauth=ANoY7cqbe7kvPFuBtOxCM5w6HtGrcuKXoXLcQn97PQB293QmU_448t-ZqMwoMRCwvfpoLqvpyz2itWobWQpAmp9kckTPrr-Bek3jEKYWe-PGwgTb0gAVcI7fLeV4J8_zlvCfr0erlFB0C2DFi_1M5XDOzy8DtG9mEqqyvoXxsbQt9Eletl-Jtee6Bf_XR1w9lb2jXrFyGMtBpVeyncVJQTYjQF07V_M9SP5tDNut-S4Boq9_fiwylKBIad2cUNdhljh78WOU3-6W&attredirects=0)
+![](https://github.com/spedas-j/member_contrib/blob/master/misc/img/comp_ts05_w_params.png)
 
 SPEDAS内で計算エンジンとして用いているIDL_GEOPACKのgeopack_getwが、どうも間違ったW parameter値を出力するらしい。正しい値を計算するには、Tsyganenko and Sitnov [2005]に記載されている計算式及びパラメータを使って自力で頑張るしかない。他に楽して正しいパラメータを計算できるプログラム等の在り処を知っている人がいたら、ぜひ教えてください。
 差し当たって、SPEDASで計算した値をDr. Tsyganenko謹製のテキストファイルと比較して大体合っていることを確認してから、実際のモデル磁場値計算は磁力線トレースをやるようにするしかないかも。
